@@ -147,7 +147,7 @@
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.76rem;
     font-weight: 500;
-    transition: all 0.2s ease;
+    transition: color 0.2s ease;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     position: relative;
@@ -158,18 +158,20 @@
     position: absolute;
     bottom: 0;
     left: 0;
-    width: 0;
+    width: 100%;
     height: 1.5px;
     background: var(--ac);
     box-shadow: 0 0 8px var(--ac);
-    transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     border-radius: 2px;
   }
   .nav-link:hover {
     color: #ffffff;
   }
   .nav-link:hover::after {
-    width: 100%;
+    transform: scaleX(1);
   }
   .nav-contact-icon {
     display: none;
@@ -332,9 +334,7 @@
     align-items: center;
     gap: 0.85rem;
     padding: 0.72rem 1.4rem;
-    background: rgba(10, 12, 24, 0.72);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background: rgba(10, 12, 24, 0.86);
     border: 1px solid rgba(136, 170, 255, 0.18);
     border-radius: 12px;
     max-width: 680px;
@@ -374,12 +374,10 @@
   /* ABOUT */
   .about-section { padding: 1rem 2.5rem 3rem; }
   .glass-effect {
-    background: var(--glass-bg);
+    background: rgba(10, 12, 24, 0.86);
     border: 1px solid var(--glass-border);
     border-radius: var(--radius);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   }
   .about-content {
     text-align: center; max-width: 860px;
@@ -409,11 +407,10 @@
   .file-list .card {
     flex-direction: row; align-items: center;
     padding: 0.75rem 1.2rem; border-radius: 10px; gap: 1rem;
-    background: rgba(10, 12, 24, 0.88);
+    background: rgba(10, 12, 24, 0.9);
     border: 1px solid rgba(136, 170, 255, 0.22);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    contain: layout style paint;
   }
   .file-list .card-icon { width: 32px; height: 32px; border-radius: 8px; margin-bottom: 0; flex-shrink: 0; }
   .file-list .card-icon svg { width: 16px; height: 16px; }
@@ -428,19 +425,18 @@
     display: flex; flex-direction: column;
     text-decoration: none; color: inherit;
     border-radius: var(--radius); padding: 1.5rem;
-    background: rgba(10, 12, 24, 0.88);
+    background: rgba(10, 12, 24, 0.9);
     border: 1px solid rgba(136, 170, 255, 0.22);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    transition: transform 0.25s, border-color 0.25s, background 0.25s, box-shadow 0.25s;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease, background-color 0.22s ease;
     cursor: pointer;
+    contain: layout style paint;
   }
   .card:hover {
-    transform: translateY(-4px);
-    background: rgba(18, 22, 44, 0.88);
+    transform: translate3d(0, -4px, 0);
+    background: rgba(18, 22, 44, 0.92);
     border-color: rgba(136,170,255,0.45);
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75), 0 0 20px rgba(136,170,255,0.15);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65), 0 0 18px rgba(136,170,255,0.14);
   }
   .card-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.1rem; }
   .card-icon svg { width: 22px; height: 22px; }
@@ -553,8 +549,9 @@
     left: 50%;
     top: 0;
     width: 2px;
-    height: 0%;
-    transform: translateX(-50%);
+    height: 100%;
+    transform-origin: top center;
+    transform: translate3d(-50%, 0, 0) scaleY(0);
     background: linear-gradient(
       180deg,
       rgba(136, 170, 255, 0.3) 0%,
@@ -562,23 +559,27 @@
       var(--ac3) 75%,
       #ffffff 100%
     );
-    box-shadow: 0 0 10px rgba(0, 255, 209, 0.5), 0 0 20px rgba(136, 170, 255, 0.3);
+    box-shadow: 0 0 10px rgba(0, 255, 209, 0.45), 0 0 18px rgba(136, 170, 255, 0.25);
     z-index: 1;
     pointer-events: none;
-    will-change: height, opacity;
+    will-change: transform, opacity;
     transition: opacity 0.2s ease;
   }
-  .thread-spine-fill::after {
-    content: '';
+  .thread-spine-head {
     position: absolute;
-    bottom: -4px;
+    top: -4px;
     left: 50%;
-    transform: translateX(-50%);
     width: 8px;
     height: 8px;
     border-radius: 50%;
     background: #ffffff;
-    box-shadow: 0 0 10px #ffffff, 0 0 18px var(--ac3);
+    box-shadow: 0 0 10px #ffffff, 0 0 16px var(--ac3);
+    transform: translate3d(-50%, 0, 0);
+    opacity: 0;
+    z-index: 2;
+    pointer-events: none;
+    will-change: transform, opacity;
+    transition: opacity 0.2s ease;
   }
 
   .thread-start-node,
@@ -635,12 +636,11 @@
     position: relative;
     padding: 1.65rem 1.85rem;
     border-radius: var(--radius);
-    background: rgba(10, 12, 24, 0.84);
+    background: rgba(10, 12, 24, 0.88);
     border: 1px solid rgba(136, 170, 255, 0.17);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
     transform-style: preserve-3d;
+    contain: layout style paint;
     z-index: 3;
   }
   .card-interactive.tilting,
@@ -652,12 +652,12 @@
   .masonry-card.card-formed .card-interactive.tilting,
   .left-col .masonry-card.card-formed .card-interactive.tilting,
   .right-col .masonry-card.card-formed .card-interactive.tilting {
-    transition: box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease !important;
+    transition: border-color 0.22s ease, background-color 0.22s ease !important;
   }
   .masonry-card.card-formed:hover .card-interactive {
     border-color: rgba(136, 170, 255, 0.45);
-    background: rgba(16, 20, 42, 0.88);
-    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.75), 0 0 25px rgba(136, 170, 255, 0.18);
+    background: rgba(16, 20, 42, 0.92);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.68), 0 0 22px rgba(136, 170, 255, 0.16);
   }
 
   /* Card Attachment Joint */
@@ -680,7 +680,7 @@
     height: 2px;
     z-index: 2;
     pointer-events: none;
-    will-change: transform, width, opacity;
+    will-change: transform, opacity;
   }
   .card-branch-node {
     position: absolute;
@@ -1390,24 +1390,23 @@
   /* ── 0. OPENING DISSOLVE TRANSITION (Smooth parting & exit of non-skills cards) ── */
   .thread-masonry-wrapper.skills-opening .left-col .masonry-card {
     opacity: 0 !important;
-    transform: scale(0.93) translateX(-36px) translateY(-8px) !important;
-    filter: blur(8px) !important;
-    transition: opacity 0.32s cubic-bezier(0.4, 0, 0.2, 1), transform 0.34s cubic-bezier(0.16, 1, 0.3, 1), filter 0.32s ease !important;
+    transform: translate3d(-36px, -8px, 0) scale(0.94) !important;
+    transition: opacity 0.28s cubic-bezier(0.4, 0, 0.2, 1), transform 0.32s cubic-bezier(0.16, 1, 0.3, 1) !important;
     pointer-events: none !important;
   }
   .thread-masonry-wrapper.skills-opening .right-col .masonry-card:not(#skills-element-box) {
     opacity: 0 !important;
-    transform: scale(0.93) translateX(36px) translateY(-8px) !important;
-    filter: blur(8px) !important;
-    transition: opacity 0.32s cubic-bezier(0.4, 0, 0.2, 1), transform 0.34s cubic-bezier(0.16, 1, 0.3, 1), filter 0.32s ease !important;
+    transform: translate3d(36px, -8px, 0) scale(0.94) !important;
+    transition: opacity 0.28s cubic-bezier(0.4, 0, 0.2, 1), transform 0.32s cubic-bezier(0.16, 1, 0.3, 1) !important;
     pointer-events: none !important;
   }
   .thread-masonry-wrapper.skills-opening .thread-spine-track,
   .thread-masonry-wrapper.skills-opening .thread-spine-fill,
+  .thread-masonry-wrapper.skills-opening .thread-spine-head,
   .thread-masonry-wrapper.skills-opening .thread-start-node,
   .thread-masonry-wrapper.skills-opening .thread-end-node {
     opacity: 0 !important;
-    transition: opacity 0.28s ease !important;
+    transition: opacity 0.25s ease !important;
   }
   .thread-masonry-wrapper.skills-opening #skills-element-box .card-interactive {
     border-color: var(--ac3) !important;
@@ -1685,8 +1684,9 @@
     left: 50%;
     top: 0;
     width: 2.5px;
-    height: 0%;
-    transform: translateX(-50%);
+    height: 100%;
+    transform-origin: top center;
+    transform: translate3d(-50%, 0, 0) scaleY(0);
     background: linear-gradient(
       180deg,
       rgba(136, 170, 255, 0.4) 0%,
@@ -1694,33 +1694,15 @@
       var(--ac3) 65%,
       #ffffff 100%
     );
-    box-shadow: 0 0 12px rgba(0, 255, 209, 0.6), 0 0 24px rgba(136, 170, 255, 0.35);
+    box-shadow: 0 0 12px rgba(0, 255, 209, 0.5), 0 0 22px rgba(136, 170, 255, 0.3);
     z-index: 2;
     pointer-events: none;
-    transition: height 0.2s ease 0s;
+    will-change: transform;
+    transition: transform 0.2s ease 0s;
   }
   .thread-masonry-wrapper.skills-mode-active .skills-tree-spine-fill {
-    height: 100%;
-    transition: height 0.58s cubic-bezier(0.2, 0.9, 0.3, 1) 0.08s;
-  }
-  /* Traveling Head Dot on New Spine */
-  .skills-tree-spine-fill::after {
-    content: '';
-    position: absolute;
-    left: 50%;
-    bottom: -4px;
-    transform: translateX(-50%);
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #ffffff;
-    box-shadow: 0 0 12px #ffffff, 0 0 20px var(--ac3);
-    opacity: 0;
-    transition: opacity 0.2s ease;
-  }
-  .thread-masonry-wrapper.skills-mode-active .skills-tree-spine-fill::after {
-    opacity: 1;
-    transition: opacity 0.2s ease 0.08s;
+    transform: translate3d(-50%, 0, 0) scaleY(1);
+    transition: transform 0.58s cubic-bezier(0.2, 0.9, 0.3, 1) 0.08s;
   }
   .skills-tree-spine-top,
   .skills-tree-spine-bottom {
@@ -1771,11 +1753,10 @@
     border-radius: var(--radius);
     padding: 1.5rem 1.65rem;
     border: 1px solid rgba(136, 170, 255, 0.17);
-    background: rgba(10, 12, 24, 0.84);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-    transition: box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    background: rgba(10, 12, 24, 0.88);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    contain: layout style paint;
+    transition: border-color 0.22s ease, background-color 0.22s ease;
   }
   .category-meta {
     display: flex;
@@ -1980,12 +1961,11 @@
   .thread-masonry-wrapper.skills-retracting .skills-bridge-thread,
   .thread-masonry-wrapper.skills-retracting .tab-bridge-node,
   .thread-masonry-wrapper.skills-retracting .skills-tree-header {
-    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1) 0s !important;
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1) 0s, opacity 0.2s ease 0s !important;
   }
   .thread-masonry-wrapper.skills-retracting .skills-category-card {
     opacity: 0 !important;
-    transform: translateY(28px) scale(0.9) !important;
-    filter: blur(6px) !important;
+    transform: translate3d(0, 24px, 0) scale(0.92) !important;
   }
   .thread-masonry-wrapper.skills-retracting .category-branch-arm {
     transform: scaleX(0) !important;
@@ -1996,7 +1976,7 @@
     opacity: 0 !important;
   }
   .thread-masonry-wrapper.skills-retracting .skills-tree-spine-fill {
-    height: 0% !important;
+    transform: translate3d(-50%, 0, 0) scaleY(0) !important;
   }
   .thread-masonry-wrapper.skills-retracting .skills-tree-spine-top,
   .thread-masonry-wrapper.skills-retracting .skills-tree-spine-bottom {
@@ -2010,32 +1990,31 @@
   }
   .thread-masonry-wrapper.skills-retracting .skills-tree-header {
     opacity: 0 !important;
-    transform: translateY(-12px) !important;
+    transform: translate3d(0, -12px, 0) !important;
   }
 
   /* ── 3. RESTORING STATE (Smooth fade and glide back for main timeline cards) ── */
   .thread-masonry-wrapper.skills-restoring .left-col .masonry-card,
   .thread-masonry-wrapper.skills-restoring .right-col .masonry-card:not(#skills-element-box) {
-    animation: timelineCardsRestore 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: timelineCardsRestore 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
   @keyframes timelineCardsRestore {
     0% {
       opacity: 0;
-      transform: scale(0.96) translateY(14px);
-      filter: blur(4px);
+      transform: translate3d(0, 14px, 0) scale(0.96);
     }
     100% {
       opacity: 1;
-      transform: scale(1) translateY(0);
-      filter: blur(0);
+      transform: translate3d(0, 0, 0) scale(1);
     }
   }
   .thread-masonry-wrapper.skills-restoring .thread-spine-track,
   .thread-masonry-wrapper.skills-restoring .thread-spine-fill,
+  .thread-masonry-wrapper.skills-restoring .thread-spine-head,
   .thread-masonry-wrapper.skills-restoring .thread-start-node,
   .thread-masonry-wrapper.skills-restoring .thread-end-node {
     opacity: 1 !important;
-    transition: opacity 0.32s ease !important;
+    transition: opacity 0.3s ease !important;
   }
 
   .skills-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; }
@@ -2046,7 +2025,7 @@
     padding: 0.28rem 0.65rem;
     border-radius: 6px; font-size: 0.75rem; font-weight: 600;
     letter-spacing: 0.01em;
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
     cursor: default;
     user-select: none;
   }
@@ -2518,6 +2497,7 @@
     <div class="thread-masonry-wrapper">
       <div class="thread-spine-track"></div>
       <div class="thread-spine-fill"></div>
+      <div class="thread-spine-head"></div>
       <div class="thread-start-node"></div>
 
       <!-- LEFT COLUMN -->
@@ -3170,12 +3150,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 100);
   }, { passive: true });
 
-  // ── REACTBITS DOT GRID BACKGROUND (Minimal, Zero-Lag 2D Canvas) ──
+  // ── REACTBITS DOT GRID BACKGROUND (Cached-Texture + Spatial O(k) 2D Canvas) ──
   (function initDotGrid() {
     const canvas = document.getElementById('dotgrid-canvas');
     if (!canvas) return;
     const ctx = canvas.getContext('2d', { alpha: true, desynchronized: true });
     if (!ctx) return;
+
+    const cacheCanvas = document.createElement('canvas');
+    const cacheCtx = cacheCanvas.getContext('2d', { alpha: true });
 
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const TAU = Math.PI * 2;
@@ -3191,6 +3174,11 @@ document.addEventListener('DOMContentLoaded', () => {
     let width = 0;
     let height = 0;
     let dpr = 1;
+    let gap = 30;
+    let offsetX = 15;
+    let offsetY = 15;
+    let cols = 0;
+    let rows = 0;
     let dots = [];
     let rafId = null;
     let lastTime = 0;
@@ -3199,37 +3187,52 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const pointer = { x: -9999, y: -9999, targetX: -9999, targetY: -9999, vx: 0, vy: 0, active: false };
     const shockwaves = [];
+    const displacedIndices = new Set();
+    const activeMap = new Map();
 
     const buildGrid = () => {
       width = window.innerWidth || 1;
       height = window.innerHeight || 1;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const gap = width <= 768 ? 32 : 28;
-      const offsetX = (width % gap) * 0.5 || gap * 0.5;
-      const offsetY = (height % gap) * 0.5 || gap * 0.5;
-      dots = [];
-      for (let x = offsetX; x < width; x += gap) {
-        for (let y = offsetY; y < height; y += gap) {
-          dots.push({ ox: x, oy: y, x, y, vx: 0, vy: 0 });
+      cacheCanvas.width = canvas.width;
+      cacheCanvas.height = canvas.height;
+      cacheCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      gap = width <= 768 ? 34 : 30;
+      offsetX = (width % gap) * 0.5 || gap * 0.5;
+      offsetY = (height % gap) * 0.5 || gap * 0.5;
+      cols = Math.max(1, Math.ceil((width - offsetX) / gap));
+      rows = Math.max(1, Math.ceil((height - offsetY) / gap));
+
+      dots = new Array(cols * rows);
+      displacedIndices.clear();
+      activeMap.clear();
+
+      cacheCtx.clearRect(0, 0, width, height);
+      cacheCtx.fillStyle = 'rgb(136, 170, 255)';
+      cacheCtx.beginPath();
+      const r = cfg.dotRadius;
+      for (let c = 0; c < cols; c++) {
+        const x = offsetX + c * gap;
+        for (let row = 0; row < rows; row++) {
+          const y = offsetY + row * gap;
+          dots[c * rows + row] = { ox: x, oy: y, x, y, vx: 0, vy: 0 };
+          cacheCtx.moveTo(x + r, y);
+          cacheCtx.arc(x, y, r, 0, TAU);
         }
       }
+      cacheCtx.fill();
     };
 
     const drawStaticGrid = () => {
       ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = 'rgba(136, 170, 255, 0.2)';
-      ctx.beginPath();
-      const r = cfg.dotRadius;
-      for (let i = 0; i < dots.length; i++) {
-        const d = dots[i];
-        ctx.moveTo(d.ox + r, d.oy);
-        ctx.arc(d.ox, d.oy, r, 0, TAU);
-      }
-      ctx.fill();
+      ctx.globalAlpha = 0.2;
+      ctx.drawImage(cacheCanvas, 0, 0, width, height);
+      ctx.globalAlpha = 1;
     };
 
     buildGrid();
@@ -3244,6 +3247,21 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const proxSq = cfg.proximity * cfg.proximity;
+    const clearPad = cfg.dotRadius + 1.5;
+    const clearSize = clearPad * 2;
+
+    const addWindowIndices = (cx, cy, radius, fn) => {
+      const minC = Math.max(0, Math.floor((cx - offsetX - radius) / gap));
+      const maxC = Math.min(cols - 1, Math.ceil((cx - offsetX + radius) / gap));
+      const minR = Math.max(0, Math.floor((cy - offsetY - radius) / gap));
+      const maxR = Math.min(rows - 1, Math.ceil((cy - offsetY + radius) / gap));
+      for (let c = minC; c <= maxC; c++) {
+        const baseIdx = c * rows;
+        for (let r = minR; r <= maxR; r++) {
+          fn(baseIdx + r);
+        }
+      }
+    };
 
     const renderFrame = (now) => {
       rafId = requestAnimationFrame(renderFrame);
@@ -3253,17 +3271,19 @@ document.addEventListener('DOMContentLoaded', () => {
       lastTime = now;
       elapsed += dt * 0.016;
 
-      // Smooth pointer tracking
+      // Smooth frame-rate independent pointer tracking
       if (pointer.active) {
-        const nextX = pointer.x + (pointer.targetX - pointer.x) * Math.min(1, 0.28 * dt);
-        const nextY = pointer.y + (pointer.targetY - pointer.y) * Math.min(1, 0.28 * dt);
+        const pLerp = 1 - Math.exp(-18 * dt * 0.016);
+        const nextX = pointer.x + (pointer.targetX - pointer.x) * pLerp;
+        const nextY = pointer.y + (pointer.targetY - pointer.y) * pLerp;
         pointer.vx = nextX - pointer.x;
         pointer.vy = nextY - pointer.y;
         pointer.x = nextX;
         pointer.y = nextY;
       } else {
-        pointer.vx *= 0.8;
-        pointer.vy *= 0.8;
+        const decay = Math.pow(0.8, dt);
+        pointer.vx *= decay;
+        pointer.vy *= decay;
       }
 
       // Advance shockwaves
@@ -3276,100 +3296,102 @@ document.addEventListener('DOMContentLoaded', () => {
 
       ctx.clearRect(0, 0, width, height);
 
-      // Subtle minimal cursor aura
-      if (pointer.active) {
-        const aura = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, cfg.proximity * 1.15);
-        aura.addColorStop(0, 'rgba(136, 170, 255, 0.075)');
-        aura.addColorStop(0.55, 'rgba(0, 255, 209, 0.025)');
-        aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
-        ctx.fillStyle = aura;
-        ctx.fillRect(pointer.x - cfg.proximity * 1.15, pointer.y - cfg.proximity * 1.15, cfg.proximity * 2.3, cfg.proximity * 2.3);
-      }
-
-      const rBase = cfg.dotRadius;
+      // 1 GPU texture blit for all resting base dots
       const baseAlpha = 0.19 + 0.045 * Math.sin(elapsed * 1.1);
-      const damp = Math.pow(cfg.damping, dt);
-      const hasShock = shockwaves.length > 0;
-      const activeDots = [];
+      ctx.globalAlpha = baseAlpha;
+      ctx.drawImage(cacheCanvas, 0, 0, width, height);
+      ctx.globalAlpha = 1;
 
-      // Batch all resting base dots into a single draw call
-      ctx.beginPath();
-      for (let i = 0; i < dots.length; i++) {
-        const d = dots[i];
-        let isActive = false;
-        let intensity = 0;
+      activeMap.clear();
 
-        // Cursor proximity
-        if (pointer.active) {
+      // Spatial O(k) cursor proximity pass
+      if (pointer.active) {
+        addWindowIndices(pointer.x, pointer.y, cfg.proximity, (idx) => {
+          const d = dots[idx];
           const dx = pointer.x - d.x;
           const dy = pointer.y - d.y;
           const dSq = dx * dx + dy * dy;
           if (dSq < proxSq) {
-            const dist = Math.sqrt(dSq);
-            intensity = 1 - dist / cfg.proximity;
-            isActive = true;
+            const intensity = 1 - Math.sqrt(dSq) / cfg.proximity;
             d.vx += pointer.vx * intensity * 0.24 * dt;
             d.vy += pointer.vy * intensity * 0.24 * dt;
+            activeMap.set(idx, intensity);
+            displacedIndices.add(idx);
           }
-        }
+        });
+      }
 
-        // Click shockwaves
-        if (hasShock) {
-          for (let s = 0; s < shockwaves.length; s++) {
-            const sw = shockwaves[s];
-            const sdx = d.x - sw.x;
-            const sdy = d.y - sw.y;
-            const sDist = Math.sqrt(sdx * sdx + sdy * sdy);
-            const band = 34;
-            const diff = Math.abs(sDist - sw.radius);
-            if (diff < band && sDist > 0.001) {
-              const falloff = (1 - diff / band) * (1 - sw.radius / cfg.shockRadius);
-              const push = falloff * cfg.shockStrength * 0.35 * dt;
-              d.vx += (sdx / sDist) * push;
-              d.vy += (sdy / sDist) * push;
-              intensity = Math.max(intensity, falloff * 0.85);
-              isActive = true;
-            }
+      // Spatial O(k) shockwave pass
+      for (let s = 0; s < shockwaves.length; s++) {
+        const sw = shockwaves[s];
+        const band = 34;
+        addWindowIndices(sw.x, sw.y, sw.radius + band, (idx) => {
+          const d = dots[idx];
+          const sdx = d.x - sw.x;
+          const sdy = d.y - sw.y;
+          const sDist = Math.sqrt(sdx * sdx + sdy * sdy);
+          const diff = Math.abs(sDist - sw.radius);
+          if (diff < band && sDist > 0.001) {
+            const falloff = (1 - diff / band) * (1 - sw.radius / cfg.shockRadius);
+            const push = falloff * cfg.shockStrength * 0.35 * dt;
+            d.vx += (sdx / sDist) * push;
+            d.vy += (sdy / sDist) * push;
+            const prev = activeMap.get(idx) || 0;
+            activeMap.set(idx, Math.max(prev, falloff * 0.85));
+            displacedIndices.add(idx);
           }
-        }
+        });
+      }
 
-        const displaced = Math.abs(d.ox - d.x) > 0.06 || Math.abs(d.oy - d.y) > 0.06 || Math.abs(d.vx) > 0.03 || Math.abs(d.vy) > 0.03;
-        if (displaced) {
+      // Spring integration only for displaced / active dots
+      const damp = Math.pow(cfg.damping, dt);
+      const rBase = cfg.dotRadius;
+      displacedIndices.forEach((idx) => {
+        const d = dots[idx];
+        const moving = Math.abs(d.ox - d.x) > 0.06 || Math.abs(d.oy - d.y) > 0.06 || Math.abs(d.vx) > 0.03 || Math.abs(d.vy) > 0.03;
+        if (moving) {
           d.vx = (d.vx + (d.ox - d.x) * cfg.tension * dt) * damp;
           d.vy = (d.vy + (d.oy - d.y) * cfg.tension * dt) * damp;
           d.x += d.vx * dt;
           d.y += d.vy * dt;
-          isActive = true;
+          if (!activeMap.has(idx)) activeMap.set(idx, 0);
         } else {
           d.x = d.ox;
           d.y = d.oy;
           d.vx = 0;
           d.vy = 0;
+          displacedIndices.delete(idx);
         }
+      });
 
-        if (isActive) {
-          activeDots.push(d, intensity);
-        } else {
-          ctx.moveTo(d.ox + rBase, d.oy);
-          ctx.arc(d.ox, d.oy, rBase, 0, TAU);
-        }
+      // Draw only the active/displaced dots (~30-60 max)
+      if (activeMap.size > 0) {
+        activeMap.forEach((t, idx) => {
+          const d = dots[idx];
+          ctx.clearRect(d.ox - clearPad, d.oy - clearPad, clearSize, clearSize);
+          const r = rBase + t * 0.95;
+          const cr = Math.round(136 * (1 - t));
+          const cg = Math.round(170 + (255 - 170) * t);
+          const cb = Math.round(255 + (209 - 255) * t);
+          const alpha = baseAlpha + t * 0.58;
+          ctx.fillStyle = `rgba(${cr},${cg},${cb},${alpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, r, 0, TAU);
+          ctx.fill();
+        });
       }
-      ctx.fillStyle = `rgba(136, 170, 255, ${baseAlpha.toFixed(3)})`;
-      ctx.fill();
 
-      // Draw active / glowing dots with smooth #88aaff -> #00ffd1 interpolation
-      for (let i = 0; i < activeDots.length; i += 2) {
-        const d = activeDots[i];
-        const t = activeDots[i + 1];
-        const r = rBase + t * 0.95;
-        const cr = Math.round(136 * (1 - t));
-        const cg = Math.round(170 + (255 - 170) * t);
-        const cb = Math.round(255 + (209 - 255) * t);
-        const alpha = baseAlpha + t * 0.58;
-        ctx.fillStyle = `rgba(${cr},${cg},${cb},${alpha.toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(d.x, d.y, r, 0, TAU);
-        ctx.fill();
+      // Subtle minimal cursor aura behind dots
+      if (pointer.active) {
+        const auraR = cfg.proximity * 1.15;
+        ctx.globalCompositeOperation = 'destination-over';
+        const aura = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, auraR);
+        aura.addColorStop(0, 'rgba(136, 170, 255, 0.075)');
+        aura.addColorStop(0.55, 'rgba(0, 255, 209, 0.025)');
+        aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = aura;
+        ctx.fillRect(pointer.x - auraR, pointer.y - auraR, auraR * 2, auraR * 2);
+        ctx.globalCompositeOperation = 'source-over';
       }
     };
 
@@ -3551,16 +3573,17 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (err) {}
   })();
 
-  // Scroll-Driven Central Thread & Panel Formation Animation
+  // Scroll-Driven Central Thread & Panel Formation Animation (100% GPU Compositor Driven)
   const threadWrapper = document.querySelector('.thread-masonry-wrapper');
   const threadSpineFill = document.querySelector('.thread-spine-fill');
+  const threadSpineHead = document.querySelector('.thread-spine-head');
   const allMasonryCards = document.querySelectorAll('.masonry-card');
 
   if (threadWrapper && threadSpineFill) {
     let ticking = false;
     let threadTopDoc = 0;
     let threadHeightDoc = 1;
-    let lastSpineHeight = '';
+    let lastSpineScale = '';
     let lastSpineOpacity = '';
 
     const cachedCardItems = [];
@@ -3601,16 +3624,21 @@ document.addEventListener('DOMContentLoaded', () => {
       const relativeY = horizonY - (threadTopDoc - scrollY);
       
       const progress = Math.max(0, Math.min(1, relativeY / threadHeightDoc));
-      const hStr = `${(progress * 100).toFixed(1)}%`;
+      const scaleStr = progress.toFixed(4);
       const opStr = progress <= 0.005 ? '0' : '1';
 
-      if (hStr !== lastSpineHeight) {
-        lastSpineHeight = hStr;
-        threadSpineFill.style.height = hStr;
+      if (scaleStr !== lastSpineScale) {
+        lastSpineScale = scaleStr;
+        threadSpineFill.style.transform = `translate3d(-50%, 0, 0) scaleY(${scaleStr})`;
+        if (threadSpineHead) {
+          const headY = progress * threadHeightDoc;
+          threadSpineHead.style.transform = `translate3d(-50%, ${headY.toFixed(1)}px, 0)`;
+        }
       }
       if (opStr !== lastSpineOpacity) {
         lastSpineOpacity = opStr;
         threadSpineFill.style.opacity = opStr;
+        if (threadSpineHead) threadSpineHead.style.opacity = opStr;
       }
 
       // Dual scroll-driven formation & retraction using pure algebraic offsets (ZERO layout reads)
@@ -3645,7 +3673,6 @@ document.addEventListener('DOMContentLoaded', () => {
               }
               if (item.arm) {
                 item.arm.classList.remove('stretching');
-                item.arm.style.width = '';
                 item.arm.style.transform = '';
               }
             }
@@ -3716,12 +3743,17 @@ document.addEventListener('DOMContentLoaded', () => {
       return baseArmWidth;
     };
 
-    const LERP_FACTOR = 0.12; // Luxury Apple/Linear inertial damping
+    let lastPhysTime = 0;
+    const LERP_SPEED = 11; // Frame-rate independent inertial damping (60Hz-144Hz+)
 
-    const updatePhysics = () => {
-      currentTiltX += (targetTiltX - currentTiltX) * LERP_FACTOR;
-      currentTiltY += (targetTiltY - currentTiltY) * LERP_FACTOR;
-      currentTranslateY += (targetTranslateY - currentTranslateY) * LERP_FACTOR;
+    const updatePhysics = (now) => {
+      const dtSec = lastPhysTime ? Math.min((now - lastPhysTime) / 1000, 0.05) : (1 / 60);
+      lastPhysTime = now;
+      const lerp = 1 - Math.exp(-LERP_SPEED * dtSec);
+
+      currentTiltX += (targetTiltX - currentTiltX) * lerp;
+      currentTiltY += (targetTiltY - currentTiltY) * lerp;
+      currentTranslateY += (targetTranslateY - currentTranslateY) * lerp;
 
       if (!isHovered && 
           Math.abs(currentTiltX) < 0.04 && 
@@ -3731,22 +3763,23 @@ document.addEventListener('DOMContentLoaded', () => {
         currentTiltY = 0;
         currentTranslateY = 0;
         cardInner.style.transform = '';
-        arm.style.width = '';
         arm.style.transform = '';
         cardInner.classList.remove('tilting');
         arm.classList.remove('stretching');
         card.classList.remove('card-hovered');
+        lastPhysTime = 0;
         rafId = null;
         return;
       }
 
-      cardInner.style.transform = `translateY(${currentTranslateY.toFixed(2)}px) perspective(850px) rotateX(${currentTiltX.toFixed(2)}deg) rotateY(${currentTiltY.toFixed(2)}deg)`;
+      cardInner.style.transform = `translate3d(0, ${currentTranslateY.toFixed(2)}px, 0) perspective(850px) rotateX(${currentTiltX.toFixed(2)}deg) rotateY(${currentTiltY.toFixed(2)}deg)`;
 
-      // Pure local geometric tilt tracking: zero getBoundingClientRect, zero scroll desynchronization
+      // Pure GPU compositor tracking: zero layout writes, zero scroll desynchronization
       const bw = getBaseArmWidth();
       const dy = Math.max(-12, Math.min(12, currentTranslateY));
       const dist = Math.hypot(bw, dy);
       const reachDist = Math.max(bw - 1, Math.min(bw + 6, dist));
+      const scaleX = reachDist / bw;
 
       let angle;
       if (isLeftCol) {
@@ -3758,8 +3791,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       const safeAngle = Math.max(-10, Math.min(10, angle));
 
-      arm.style.width = `${reachDist.toFixed(2)}px`;
-      arm.style.transform = `rotate(${safeAngle.toFixed(2)}deg)`;
+      arm.style.transform = `rotate(${safeAngle.toFixed(2)}deg) scaleX(${scaleX.toFixed(4)})`;
 
       rafId = requestAnimationFrame(updatePhysics);
     };
@@ -3770,6 +3802,7 @@ document.addEventListener('DOMContentLoaded', () => {
       card.classList.add('card-hovered');
 
       if (!rafId) {
+        lastPhysTime = 0;
         rafId = requestAnimationFrame(updatePhysics);
       }
     };
@@ -3779,6 +3812,7 @@ document.addEventListener('DOMContentLoaded', () => {
     card._cancelHover = () => {
       isHovered = false;
       cachedRect = null;
+      lastPhysTime = 0;
       activeHoveredCards.delete(card);
       if (rafId) {
         cancelAnimationFrame(rafId);
@@ -3794,7 +3828,6 @@ document.addEventListener('DOMContentLoaded', () => {
       arm.classList.remove('stretching');
       card.classList.remove('card-hovered');
       cardInner.style.transform = '';
-      arm.style.width = '';
       arm.style.transform = '';
     };
 
