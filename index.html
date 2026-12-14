@@ -521,32 +521,31 @@
     transform: translateY(-2px);
   }
 
-  /* Central Thread & Masonry Container */
+  /* Editorial Tracing-Beam Timeline Container */
   .thread-masonry-wrapper {
     position: relative;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 7.5rem;
-    margin-top: 1.4rem;
-    align-items: start;
+    display: flex;
+    flex-direction: column;
+    gap: 3.4rem;
+    margin-top: 2rem;
+    padding: 0.5rem 0 1.25rem;
   }
 
-  /* Authentic Scroll-Driven Spine Path */
+  /* Aceternity-Inspired Scroll-Driven Tracing Beam */
   .thread-spine-track {
     position: absolute;
-    left: 50%;
+    left: 230px;
     top: 0;
     bottom: 0;
-    width: 2px;
+    width: 1.5px;
     transform: translateX(-50%);
-    background: rgba(136, 170, 255, 0.12);
-    box-shadow: 0 0 6px rgba(136, 170, 255, 0.08);
+    background: linear-gradient(180deg, rgba(136, 170, 255, 0.05) 0%, rgba(136, 170, 255, 0.16) 15%, rgba(136, 170, 255, 0.16) 85%, rgba(136, 170, 255, 0.05) 100%);
     z-index: 1;
     pointer-events: none;
   }
   .thread-spine-fill {
     position: absolute;
-    left: 50%;
+    left: 230px;
     top: 0;
     width: 2px;
     height: 100%;
@@ -554,12 +553,12 @@
     transform: translate3d(-50%, 0, 0) scaleY(0);
     background: linear-gradient(
       180deg,
-      rgba(136, 170, 255, 0.3) 0%,
+      rgba(136, 170, 255, 0.18) 0%,
       var(--ac) 35%,
-      var(--ac3) 75%,
+      var(--ac3) 80%,
       #ffffff 100%
     );
-    box-shadow: 0 0 10px rgba(0, 255, 209, 0.45), 0 0 18px rgba(136, 170, 255, 0.25);
+    box-shadow: 0 0 12px rgba(0, 255, 209, 0.42), 0 0 20px rgba(136, 170, 255, 0.22);
     z-index: 1;
     pointer-events: none;
     will-change: transform, opacity;
@@ -568,12 +567,12 @@
   .thread-spine-head {
     position: absolute;
     top: -4px;
-    left: 50%;
+    left: 230px;
     width: 8px;
     height: 8px;
     border-radius: 50%;
     background: #ffffff;
-    box-shadow: 0 0 10px #ffffff, 0 0 16px var(--ac3);
+    box-shadow: 0 0 10px #ffffff, 0 0 18px var(--ac3);
     transform: translate3d(-50%, 0, 0);
     opacity: 0;
     z-index: 2;
@@ -585,292 +584,334 @@
   .thread-start-node,
   .thread-end-node {
     position: absolute;
-    left: 50%;
+    left: 230px;
     transform: translateX(-50%);
-    width: 10px;
-    height: 10px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
-    background: var(--ac3);
-    box-shadow: 0 0 10px var(--ac3), 0 0 20px rgba(0, 255, 209, 0.4);
+    background: #090a12;
+    border: 1.5px solid var(--ac3);
+    box-shadow: 0 0 10px rgba(0, 255, 209, 0.45);
     z-index: 2;
   }
   .thread-start-node { top: -4px; }
   .thread-end-node { bottom: -4px; }
 
-  /* Masonry Columns */
-  .masonry-col {
-    display: flex;
-    flex-direction: column;
-    gap: 3.1rem;
+  /* ── EDITORIAL CHAPTER ROWS ── */
+  .timeline-chapter {
     position: relative;
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: start;
     z-index: 2;
+    transition: opacity 0.28s ease;
+  }
+  @media (hover: hover) {
+    .thread-masonry-wrapper:not(.skills-mode-active):has(.timeline-chapter:hover) .timeline-chapter:not(:hover) {
+      opacity: 0.72;
+    }
   }
 
-  /* Masonry Card Wrapper */
-  .masonry-card {
-    position: relative;
-    padding: 0;
-    background: transparent;
-    border: none;
-    box-shadow: none;
-    border-radius: var(--radius);
-    pointer-events: none;
-  }
-  .masonry-card.card-formed {
+  /* Left Sticky Chapter Rail */
+  .chapter-rail {
+    position: sticky;
+    top: 5.5rem;
+    padding-right: 2rem;
+    text-align: right;
+    align-self: start;
     pointer-events: auto;
   }
-  /* Invisible hit buffer so 3D elevated card never causes edge flicker */
-  .masonry-card::before {
-    content: '';
-    position: absolute;
-    top: -24px;
-    bottom: -24px;
-    left: -24px;
-    right: -24px;
-    pointer-events: auto;
-    z-index: 0;
+  .chapter-era {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(176, 188, 219, 0.65);
+    margin-bottom: 0.35rem;
+    transition: color 0.3s ease;
+  }
+  .chapter-name {
+    font-family: 'Raleway', sans-serif;
+    font-size: 1.18rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: rgba(255, 255, 255, 0.52);
+    transition: color 0.3s ease;
+  }
+  .chapter-sub {
+    font-size: 0.76rem;
+    color: rgba(176, 188, 219, 0.5);
+    margin-top: 0.32rem;
+    line-height: 1.45;
+    transition: color 0.3s ease;
+  }
+  .timeline-chapter.card-formed .chapter-era {
+    color: var(--ac3);
+  }
+  .timeline-chapter.card-formed .chapter-name {
+    color: #ffffff;
+  }
+  .timeline-chapter.card-formed .chapter-sub {
+    color: var(--text-secondary);
   }
 
-  /* Interactive Card Body with 3D Depth */
-  .card-interactive {
-    position: relative;
-    padding: 1.65rem 1.85rem;
-    border-radius: var(--radius);
-    background: rgba(10, 12, 24, 0.88);
-    border: 1px solid rgba(136, 170, 255, 0.17);
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-    transform-style: preserve-3d;
-    contain: layout style paint;
-    z-index: 3;
-  }
-  .card-interactive.tilting,
-  .masonry-card.card-forming .card-interactive {
-    will-change: transform;
-  }
-  .card-interactive.tilting,
-  .masonry-card .card-interactive.tilting,
-  .masonry-card.card-formed .card-interactive.tilting,
-  .left-col .masonry-card.card-formed .card-interactive.tilting,
-  .right-col .masonry-card.card-formed .card-interactive.tilting {
-    transition: border-color 0.22s ease, background-color 0.22s ease !important;
-  }
-  .masonry-card.card-formed:hover .card-interactive {
-    border-color: rgba(136, 170, 255, 0.45);
-    background: rgba(16, 20, 42, 0.92);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.68), 0 0 22px rgba(136, 170, 255, 0.16);
-  }
-
-  /* Card Attachment Joint */
-  .card-branch-joint {
+  /* Rail Intersection Node */
+  .chapter-node {
     position: absolute;
-    top: calc(2.05rem - 1px);
-    width: 2px;
-    height: 2px;
-    opacity: 0;
-    pointer-events: none;
-    z-index: 5;
-  }
-  .left-col .card-branch-joint { right: 0; }
-  .right-col .card-branch-joint { left: 0; }
-
-  /* Branch Connecting Arms to Central Thread */
-  .card-branch-arm {
-    position: absolute;
-    top: calc(2.05rem - 1px);
-    height: 2px;
-    z-index: 2;
-    pointer-events: none;
-    will-change: transform, opacity;
-  }
-  .card-branch-node {
-    position: absolute;
-    top: 2.05rem;
+    left: 230px;
+    top: 0.38rem;
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background: #0a0a12;
-    border: 2px solid var(--ac);
-    box-shadow: 0 0 8px rgba(136, 170, 255, 0.45);
-    z-index: 4;
+    background: #090a12;
+    border: 1.5px solid rgba(136, 170, 255, 0.3);
+    transform: translate3d(-50%, 0, 0) scale(0.85);
     display: flex;
     align-items: center;
     justify-content: center;
+    z-index: 4;
     pointer-events: none;
-    will-change: transform, opacity;
-    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-                border-color 0.35s ease,
-                box-shadow 0.35s ease,
-                opacity 0.3s ease;
+    transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
   }
-  .card-branch-node::after {
+  .chapter-node::after {
     content: '';
     width: 4px;
     height: 4px;
     border-radius: 50%;
-    background: var(--ac);
-    transition: all 0.25s ease;
+    background: rgba(136, 170, 255, 0.45);
+    transition: background-color 0.3s ease, transform 0.3s ease;
   }
-
-  /* Left Column Branches */
-  .left-col .card-branch-arm {
-    right: -3.75rem;
-    width: 3.75rem;
-    background: linear-gradient(90deg, rgba(136, 170, 255, 0.16), var(--ac));
-    transform-origin: 100% 50%;
-    box-shadow: 0 0 5px rgba(136, 170, 255, 0.25);
-  }
-  .left-col .card-branch-node {
-    right: -3.75rem;
-    transform: translate(50%, -50%);
-  }
-
-  /* Right Column Branches */
-  .right-col .card-branch-arm {
-    left: -3.75rem;
-    width: 3.75rem;
-    background: linear-gradient(90deg, var(--ac), rgba(136, 170, 255, 0.16));
-    transform-origin: 0% 50%;
-    box-shadow: 0 0 5px rgba(136, 170, 255, 0.25);
-  }
-  .right-col .card-branch-node {
-    left: -3.75rem;
-    transform: translate(-50%, -50%);
-  }
-
-  /* ── SCROLL-DRIVEN FORMATION ANIMATION (Apple / Linear Grade Dual Direction) ── */
-  /* Base / Exit State (When scrolling UP: panel glides outward -> arm retracts -> node shrinks) */
-  .left-col .masonry-card .card-branch-node {
-    opacity: 0;
-    transform: translate(50%, -50%) scale(0);
-    transition: transform 0.28s cubic-bezier(0.25, 1, 0.5, 1) 0s, 
-                opacity 0.22s ease 0s;
-  }
-  .right-col .masonry-card .card-branch-node {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0);
-    transition: transform 0.28s cubic-bezier(0.25, 1, 0.5, 1) 0s, 
-                opacity 0.22s ease 0s;
-  }
-
-  .left-col .masonry-card .card-branch-arm {
-    opacity: 0;
-    transform: scaleX(0);
-    transform-origin: 100% 50%;
-    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1) 0s, 
-                opacity 0.22s ease 0s,
-                width 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-                background 0.25s ease,
-                box-shadow 0.25s ease;
-  }
-  .right-col .masonry-card .card-branch-arm {
-    opacity: 0;
-    transform: scaleX(0);
-    transform-origin: 0% 50%;
-    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1) 0s, 
-                opacity 0.22s ease 0s,
-                width 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-                background 0.25s ease,
-                box-shadow 0.25s ease;
-  }
-
-  .left-col .masonry-card .card-interactive {
-    opacity: 0;
-    transform: translateX(-48px) scale(0.97);
-    transition: transform 0.42s cubic-bezier(0.25, 1, 0.5, 1) 0s,
-                opacity 0.32s ease 0s,
-                box-shadow 0.25s ease,
-                border-color 0.25s ease,
-                background 0.25s ease;
-  }
-  .right-col .masonry-card .card-interactive {
-    opacity: 0;
-    transform: translateX(48px) scale(0.97);
-    transition: transform 0.42s cubic-bezier(0.25, 1, 0.5, 1) 0s,
-                opacity 0.32s ease 0s,
-                box-shadow 0.25s ease,
-                border-color 0.25s ease,
-                background 0.25s ease;
-  }
-
-  /* Formed & Connected State (Resting / Hover Return in Synchronized Lockstep) */
-  .left-col .masonry-card.card-formed .card-branch-node {
-    opacity: 1;
-    transform: translate(50%, -50%) scale(1);
-    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0s,
-                opacity 0.3s ease 0s;
-  }
-  .right-col .masonry-card.card-formed .card-branch-node {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0s,
-                opacity 0.3s ease 0s;
-  }
-  .left-col .masonry-card.card-formed .card-branch-arm,
-  .right-col .masonry-card.card-formed .card-branch-arm {
-    opacity: 1;
-    transform: none;
-    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0s, 
-                opacity 0.28s ease 0s,
-                width 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0s,
-                background 0.25s ease,
-                box-shadow 0.25s ease;
-  }
-  .left-col .masonry-card.card-formed .card-interactive,
-  .right-col .masonry-card.card-formed .card-interactive {
-    opacity: 1;
-    transform: none;
-    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0s,
-                opacity 0.5s ease 0s,
-                box-shadow 0.25s ease,
-                border-color 0.25s ease,
-                background 0.25s ease;
-  }
-
-  /* Formation entrance - zero artificial delay, immediate crisp response */
-  .left-col .masonry-card.card-forming.card-formed .card-branch-arm,
-  .right-col .masonry-card.card-forming.card-formed .card-branch-arm {
-    transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0s, 
-                opacity 0.28s ease 0s,
-                width 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-                background 0.25s ease,
-                box-shadow 0.25s ease;
-  }
-  .left-col .masonry-card.card-forming.card-formed .card-interactive,
-  .right-col .masonry-card.card-forming.card-formed .card-interactive {
-    transition: transform 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0s,
-                opacity 0.38s ease 0s,
-                box-shadow 0.25s ease,
-                border-color 0.25s ease,
-                background 0.25s ease;
-  }
-
-  /* Stretching override - zero lag cursor tracking */
-  .card-branch-arm.stretching,
-  .masonry-card .card-branch-arm.stretching,
-  .masonry-card.card-formed .card-branch-arm.stretching,
-  .left-col .masonry-card.card-formed .card-branch-arm.stretching,
-  .right-col .masonry-card.card-formed .card-branch-arm.stretching {
-    transition: background 0.25s ease, box-shadow 0.25s ease !important;
-  }
-
-  /* Hover States on Formed Connectors */
-  .masonry-card.card-formed:hover .card-branch-arm {
-    background: var(--ac3);
-    box-shadow: 0 0 12px var(--ac3);
-  }
-  .left-col .masonry-card.card-formed:hover .card-branch-node {
+  .timeline-chapter.card-formed .chapter-node {
+    transform: translate3d(-50%, 0, 0) scale(1);
     border-color: var(--ac3);
-    box-shadow: 0 0 16px var(--ac3);
-    transform: translate(50%, -50%) scale(1.25);
+    box-shadow: 0 0 12px rgba(0, 255, 209, 0.45);
   }
-  .right-col .masonry-card.card-formed:hover .card-branch-node {
-    border-color: var(--ac3);
-    box-shadow: 0 0 16px var(--ac3);
-    transform: translate(-50%, -50%) scale(1.25);
-  }
-  .masonry-card.card-formed:hover .card-branch-node::after {
+  .timeline-chapter.card-formed .chapter-node::after {
     background: var(--ac3);
-    box-shadow: 0 0 6px var(--ac3);
+  }
+  .timeline-chapter:hover .chapter-node {
+    transform: translate3d(-50%, 0, 0) scale(1.22);
+    box-shadow: 0 0 16px rgba(0, 255, 209, 0.65);
+  }
+
+  /* Right Content Stage */
+  .chapter-stage {
+    position: relative;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+    opacity: 0.22;
+    transform: translate3d(0, 18px, 0);
+    transition: opacity 0.44s cubic-bezier(0.16, 1, 0.3, 1), transform 0.46s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+  .timeline-chapter.card-formed .chapter-stage {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* ── SPOTLIGHT BENTO CARD SYSTEM ── */
+  .bento-card {
+    position: relative;
+    padding: 1.55rem 1.75rem;
+    border-radius: 14px;
+    background: rgba(11, 14, 26, 0.88);
+    border: 1px solid rgba(136, 170, 255, 0.14);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, background-color 0.25s ease;
+    contain: layout style paint;
+    overflow: hidden;
+  }
+  .bento-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(
+      400px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(0, 255, 209, 0.55),
+      rgba(136, 170, 255, 0.32) 38%,
+      transparent 72%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .bento-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      360px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(136, 170, 255, 0.075),
+      transparent 65%
+    );
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .bento-card:hover {
+    transform: translate3d(0, -2px, 0);
+    background: rgba(15, 19, 36, 0.94);
+    border-color: rgba(136, 170, 255, 0.28);
+  }
+  .bento-card:hover::before,
+  .bento-card:hover::after {
+    opacity: 1;
+  }
+  .bento-card > * {
+    position: relative;
+    z-index: 3;
+  }
+
+  /* Bento Grid Layouts */
+  .bento-grid-edu {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 1rem;
+  }
+  .bento-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .bento-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.95rem;
+  }
+  .bento-skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin-top: 0.85rem;
+  }
+  .bento-cell {
+    background: rgba(7, 9, 18, 0.65);
+    border: 1px solid rgba(136, 170, 255, 0.11);
+    border-radius: 10px;
+    padding: 0.88rem 1rem;
+  }
+  .focus-pillars {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 1.15rem;
+  }
+  .focus-pillar {
+    background: rgba(7, 9, 18, 0.62);
+    border: 1px solid rgba(136, 170, 255, 0.13);
+    border-radius: 10px;
+    padding: 0.72rem 0.88rem;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .focus-pillar:hover {
+    border-color: rgba(0, 255, 209, 0.38);
+    transform: translate3d(0, -1px, 0);
+  }
+  .focus-pillar-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--ac3);
+    letter-spacing: 0.12em;
+    margin-bottom: 0.2rem;
+  }
+  .focus-pillar-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .focus-pillar-sub {
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    margin-top: 0.12rem;
+  }
+  .metric-readout {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    margin-bottom: 0.55rem;
+  }
+  .metric-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+    background: linear-gradient(120deg, #ffffff 20%, var(--ac3) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .metric-unit {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .proj-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.55rem;
+  }
+  .proj-card-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    flex-shrink: 0;
+  }
+  .proj-gh-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.66rem;
+    font-weight: 600;
+    color: #a8c4ff;
+    text-decoration: none;
+    padding: 0.24rem 0.58rem;
+    border-radius: 6px;
+    background: rgba(136, 170, 255, 0.08);
+    border: 1px solid rgba(136, 170, 255, 0.22);
+    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+  }
+  .proj-gh-link:hover {
+    color: #ffffff;
+    border-color: var(--ac3);
+    background: rgba(0, 255, 209, 0.1);
+  }
+  .milestone-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    border-top: 2px solid rgba(136, 170, 255, 0.25);
+  }
+  .milestone-card.accent-teal {
+    border-top-color: rgba(0, 255, 209, 0.55);
+  }
+  .milestone-card.accent-pink {
+    border-top-color: rgba(255, 92, 122, 0.55);
+  }
+  .creative-bento-tile {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.85rem;
   }
 
   /* Card Headings & Metadata */
@@ -878,6 +919,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
     margin-bottom: 0.85rem;
   }
   .card-tag {
@@ -1282,12 +1325,12 @@
     color: #ffa5b9;
   }
 
-  /* Repositories in Branch */
+  /* Repositories Bento Grid */
   .repo-branch-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    margin-top: 0.8rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin-top: 0.85rem;
   }
   .repo-branch-item {
     display: block;
@@ -1387,16 +1430,10 @@
   /* FOOTER */
   footer { text-align: center; padding: 2.5rem; color: var(--text-secondary); font-size: 0.82rem; border-top: 1px solid var(--glass-border); margin-top: 2rem; }
 
-  /* ── 0. OPENING DISSOLVE TRANSITION (Smooth parting & exit of non-skills cards) ── */
-  .thread-masonry-wrapper.skills-opening .left-col .masonry-card {
+  /* ── 0. OPENING DISSOLVE TRANSITION (Smooth parting & exit of non-skills chapters) ── */
+  .thread-masonry-wrapper.skills-opening .timeline-chapter:not(#chapter-skills) {
     opacity: 0 !important;
-    transform: translate3d(-36px, -8px, 0) scale(0.94) !important;
-    transition: opacity 0.28s cubic-bezier(0.4, 0, 0.2, 1), transform 0.32s cubic-bezier(0.16, 1, 0.3, 1) !important;
-    pointer-events: none !important;
-  }
-  .thread-masonry-wrapper.skills-opening .right-col .masonry-card:not(#skills-element-box) {
-    opacity: 0 !important;
-    transform: translate3d(36px, -8px, 0) scale(0.94) !important;
+    transform: translate3d(0, 18px, 0) scale(0.97) !important;
     transition: opacity 0.28s cubic-bezier(0.4, 0, 0.2, 1), transform 0.32s cubic-bezier(0.16, 1, 0.3, 1) !important;
     pointer-events: none !important;
   }
@@ -1404,21 +1441,23 @@
   .thread-masonry-wrapper.skills-opening .thread-spine-fill,
   .thread-masonry-wrapper.skills-opening .thread-spine-head,
   .thread-masonry-wrapper.skills-opening .thread-start-node,
-  .thread-masonry-wrapper.skills-opening .thread-end-node {
+  .thread-masonry-wrapper.skills-opening .thread-end-node,
+  .thread-masonry-wrapper.skills-opening #chapter-skills .chapter-rail,
+  .thread-masonry-wrapper.skills-opening #chapter-skills .chapter-node {
     opacity: 0 !important;
-    transition: opacity 0.25s ease !important;
+    transition: opacity 0.22s ease !important;
   }
-  .thread-masonry-wrapper.skills-opening #skills-element-box .card-interactive {
+  .thread-masonry-wrapper.skills-opening #skills-element-box {
     border-color: var(--ac3) !important;
-    box-shadow: 0 0 36px rgba(0, 255, 209, 0.45), 0 8px 32px rgba(0, 0, 0, 0.8) !important;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease !important;
+    box-shadow: 0 0 36px rgba(0, 255, 209, 0.35), 0 8px 32px rgba(0, 0, 0, 0.75) !important;
+    transition: border-color 0.28s ease, box-shadow 0.28s ease !important;
   }
   .skills-explore-btn.btn-pulse {
     animation: btnPulseGlow 0.45s ease;
   }
   @keyframes btnPulseGlow {
     0% { transform: scale(1); }
-    50% { transform: scale(1.04); box-shadow: 0 0 20px var(--ac3); }
+    50% { transform: scale(1.03); box-shadow: 0 0 20px var(--ac3); }
     100% { transform: scale(1); }
   }
 
@@ -1427,41 +1466,53 @@
     display: flex;
     flex-direction: row;
     align-items: flex-start;
-    gap: 3.5rem;
+    gap: 2.5rem;
     position: relative;
   }
 
   /* Main Spine shifts left */
   .thread-masonry-wrapper.skills-mode-active .thread-spine-track,
   .thread-masonry-wrapper.skills-mode-active .thread-spine-fill,
+  .thread-masonry-wrapper.skills-mode-active .thread-spine-head,
   .thread-masonry-wrapper.skills-mode-active .thread-start-node,
   .thread-masonry-wrapper.skills-mode-active .thread-end-node {
-    left: 14px !important;
-    transform: none !important;
+    left: 10px !important;
     transition: none !important;
   }
 
-  /* Hide other elements in active mode */
-  .thread-masonry-wrapper.skills-mode-active .left-col {
-    display: none !important;
-  }
-  .thread-masonry-wrapper.skills-mode-active .right-col .masonry-card:not(#skills-element-box) {
+  /* Hide other chapters in active mode */
+  .thread-masonry-wrapper.skills-mode-active .timeline-chapter:not(#chapter-skills) {
     display: none !important;
   }
 
-  /* The Root Anchor Element (#skills-element-box) */
-  .thread-masonry-wrapper.skills-mode-active .right-col {
-    width: 360px;
+  /* The Root Anchor Element (#chapter-skills -> #skills-element-box) */
+  .thread-masonry-wrapper.skills-mode-active #chapter-skills {
+    display: block;
+    width: 330px;
     flex-shrink: 0;
-    margin-left: 2rem;
+    margin-left: 1.5rem;
     order: 1;
-    position: relative;
-  }
-  .thread-masonry-wrapper.skills-mode-active #skills-element-box {
     position: sticky;
     top: 5.5rem;
     z-index: 10;
+  }
+  .thread-masonry-wrapper.skills-mode-active #chapter-skills .chapter-rail,
+  .thread-masonry-wrapper.skills-mode-active #chapter-skills .chapter-node {
+    display: none !important;
+  }
+  .thread-masonry-wrapper.skills-mode-active #chapter-skills .chapter-stage {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .thread-masonry-wrapper.skills-mode-active #skills-element-box {
+    border-color: rgba(136, 170, 255, 0.55);
+    background: rgba(16, 22, 46, 0.94);
+    box-shadow: 0 0 28px rgba(136, 170, 255, 0.25), 0 12px 32px rgba(0, 0, 0, 0.7);
     animation: skillsBoxDock 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .thread-masonry-wrapper.skills-mode-active #skills-element-box .bento-skills-grid {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
   }
   @keyframes skillsBoxDock {
     0% {
@@ -1472,29 +1523,6 @@
       opacity: 1;
       transform: translateX(0);
     }
-  }
-  .thread-masonry-wrapper.skills-mode-active #skills-element-box .card-interactive {
-    border-color: var(--ac);
-    background: rgba(18, 24, 52, 0.94);
-    box-shadow: 0 0 30px rgba(136, 170, 255, 0.35), 0 8px 32px rgba(0, 0, 0, 0.7);
-  }
-  .thread-masonry-wrapper.skills-mode-active #skills-element-box .card-branch-arm {
-    left: -2rem !important;
-    right: auto !important;
-    width: 2rem !important;
-    transform: scaleX(1) !important;
-    opacity: 1 !important;
-    background: var(--ac) !important;
-    box-shadow: 0 0 10px var(--ac) !important;
-  }
-  .thread-masonry-wrapper.skills-mode-active #skills-element-box .card-branch-node {
-    left: -2rem !important;
-    right: auto !important;
-    transform: translate(-50%, -50%) scale(1.2) !important;
-    border-color: #ffffff !important;
-    background: var(--ac) !important;
-    box-shadow: 0 0 12px var(--ac) !important;
-    opacity: 1 !important;
   }
 
   /* Tab Bridge Port right on #skills-element-box */
@@ -1524,8 +1552,8 @@
   .skills-bridge-thread {
     position: absolute;
     top: 3.2rem;
-    left: -3.5rem;
-    width: 3.5rem;
+    left: -2.5rem;
+    width: 2.5rem;
     height: 2px;
     background: linear-gradient(90deg, var(--ac), var(--ac3));
     box-shadow: 0 0 10px var(--ac3);
@@ -1563,7 +1591,7 @@
   /* The Sub-Thread Container & Canvas */
   .skills-subthread-system {
     display: none;
-    flex: 1;
+    flex: 1 1 0%;
     min-width: 0;
     order: 2;
     position: relative;
@@ -1736,13 +1764,14 @@
   /* Categories 2-Column Grid with Branching Threads */
   .skills-categories-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2.2rem 4.5rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.65rem 3.2rem;
     position: relative;
     z-index: 3;
   }
   .skills-category-card {
     position: relative;
+    min-width: 0;
     opacity: 0;
     transform: translateY(48px) scale(0.84);
     will-change: transform, opacity;
@@ -1751,7 +1780,7 @@
 
   .category-card-inner {
     border-radius: var(--radius);
-    padding: 1.5rem 1.65rem;
+    padding: 1.3rem 1.4rem;
     border: 1px solid rgba(136, 170, 255, 0.17);
     background: rgba(10, 12, 24, 0.88);
     box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
@@ -1851,27 +1880,27 @@
 
   /* Left column categories (1, 3, 5): arm points rightward to center spine */
   .skills-categories-grid .skills-category-card:nth-child(odd) .category-branch-arm {
-    right: -2.3rem;
-    width: 2.3rem;
+    right: -1.6rem;
+    width: 1.6rem;
     background: linear-gradient(90deg, rgba(136, 170, 255, 0.2), var(--ac3));
     transform-origin: 100% 50%;
     box-shadow: 0 0 6px rgba(0, 255, 209, 0.35);
   }
   .skills-categories-grid .skills-category-card:nth-child(odd) .category-branch-node {
-    right: -2.3rem;
+    right: -1.6rem;
     transform: translate(50%, -50%) scale(0);
   }
 
   /* Right column categories (2, 4, 6): arm points leftward to center spine */
   .skills-categories-grid .skills-category-card:nth-child(even) .category-branch-arm {
-    left: -2.3rem;
-    width: 2.3rem;
+    left: -1.6rem;
+    width: 1.6rem;
     background: linear-gradient(90deg, var(--ac3), rgba(136, 170, 255, 0.2));
     transform-origin: 0% 50%;
     box-shadow: 0 0 6px rgba(0, 255, 209, 0.35);
   }
   .skills-categories-grid .skills-category-card:nth-child(even) .category-branch-node {
-    left: -2.3rem;
+    left: -1.6rem;
     transform: translate(-50%, -50%) scale(0);
   }
 
@@ -1993,9 +2022,8 @@
     transform: translate3d(0, -12px, 0) !important;
   }
 
-  /* ── 3. RESTORING STATE (Smooth fade and glide back for main timeline cards) ── */
-  .thread-masonry-wrapper.skills-restoring .left-col .masonry-card,
-  .thread-masonry-wrapper.skills-restoring .right-col .masonry-card:not(#skills-element-box) {
+  /* ── 3. RESTORING STATE (Smooth fade and glide back for main timeline chapters) ── */
+  .thread-masonry-wrapper.skills-restoring .timeline-chapter:not(#chapter-skills) {
     animation: timelineCardsRestore 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
   @keyframes timelineCardsRestore {
@@ -2081,90 +2109,42 @@
     background: rgba(54, 28, 84, 0.92); border-color: rgba(180,130,255,0.55); color: #ffffff;
   }
 
-  /* RESUME RESPONSIVE (THREAD & MASONRY) */
+  /* RESUME RESPONSIVE (EDITORIAL TRACING BEAM & BENTO TIMELINE) */
   @media (max-width: 860px) {
     .thread-masonry-wrapper {
-      grid-template-columns: 1fr;
-      gap: 2rem;
-      padding-left: 2rem;
+      gap: 2.25rem;
+      padding-left: 1.75rem;
     }
     .thread-spine-track,
-    .thread-spine-fill {
-      left: 12px !important;
-      transform: none !important;
-    }
-    .thread-spine-fill::after {
-      left: 0 !important;
-      transform: translate(-50%, -50%) !important;
-    }
+    .thread-spine-fill,
+    .thread-spine-head,
     .thread-start-node,
     .thread-end-node {
-      left: 12px !important;
-      transform: none !important;
+      left: 10px !important;
     }
-    .left-col .card-branch-joint {
-      left: 0 !important;
-      right: auto !important;
+    .timeline-chapter {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
     }
-    .left-col .card-branch-arm,
-    .right-col .card-branch-arm {
-      left: -1.25rem !important;
-      right: auto !important;
-      width: 1.25rem !important;
-      transform-origin: 0% 50% !important;
-      background: linear-gradient(90deg, var(--ac), rgba(136, 170, 255, 0.2)) !important;
+    .chapter-rail {
+      position: static;
+      padding-right: 0;
+      text-align: left;
     }
-    .left-col .card-branch-node,
-    .right-col .card-branch-node {
-      left: -1.25rem !important;
-      right: auto !important;
-      transform: translate(-50%, -50%) scale(0) !important;
+    .chapter-node {
+      left: calc(-1.75rem + 10px) !important;
+      top: 0.28rem;
     }
-    .left-col .masonry-card.card-formed .card-branch-node,
-    .right-col .masonry-card.card-formed .card-branch-node {
-      transform: translate(-50%, -50%) scale(1) !important;
+    .bento-grid-edu,
+    .bento-grid-2,
+    .bento-grid-3,
+    .bento-skills-grid,
+    .focus-pillars,
+    .repo-branch-list {
+      grid-template-columns: 1fr;
     }
-    .left-col .masonry-card.card-formed:hover .card-branch-node,
-    .right-col .masonry-card.card-formed:hover .card-branch-node {
-      transform: translate(-50%, -50%) scale(1.2) !important;
-    }
-    .left-col .masonry-card .card-branch-arm,
-    .right-col .masonry-card .card-branch-arm {
-      opacity: 0 !important;
-      transform: scaleX(0) !important;
-    }
-    .left-col .masonry-card.card-formed .card-branch-arm,
-    .right-col .masonry-card.card-formed .card-branch-arm {
-      opacity: 1 !important;
-      transform: scaleX(1) !important;
-    }
-    .left-col .masonry-card .card-interactive,
-    .right-col .masonry-card .card-interactive {
-      transform: translateY(28px) scale(0.97) !important;
-      opacity: 0 !important;
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
-      background: rgba(11, 14, 28, 0.94) !important;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
-      transform-style: flat !important;
-    }
-    .left-col .masonry-card.card-formed .card-interactive,
-    .right-col .masonry-card.card-formed .card-interactive {
-      transform: none !important;
-      opacity: 1 !important;
-    }
-    .category-card-inner,
-    .resume-branch-intro,
-    .glass-effect,
-    .file-list .card,
-    .card {
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
-      background: rgba(11, 14, 28, 0.94) !important;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
-    }
-    .masonry-col {
-      gap: 2rem;
+    .bento-card {
+      padding: 1.25rem 1.3rem;
     }
     .resume-header-wrap {
       flex-direction: column;
@@ -2179,10 +2159,12 @@
     .thread-masonry-wrapper.skills-mode-active {
       flex-direction: column !important;
       gap: 1.8rem !important;
+      padding-left: 0 !important;
     }
-    .thread-masonry-wrapper.skills-mode-active .right-col {
+    .thread-masonry-wrapper.skills-mode-active #chapter-skills {
       width: 100% !important;
       margin-left: 0 !important;
+      position: static !important;
     }
     .skills-bridge-thread,
     .skills-tab-bridge-connector {
@@ -2208,7 +2190,6 @@
     .skills-tree-spine-track,
     .skills-tree-spine-fill {
       left: 10px !important;
-      transform: none !important;
     }
     .skills-tree-spine-top,
     .skills-tree-spine-bottom {
@@ -2493,270 +2474,163 @@
       </p>
     </div>
 
-    <!-- CENTRAL THREAD WITH MASONRY LAYOUT -->
-    <div class="thread-masonry-wrapper">
+    <!-- EDITORIAL TRACING-BEAM & BENTO TIMELINE -->
+    <div class="thread-masonry-wrapper" id="thread-masonry-wrapper">
       <div class="thread-spine-track"></div>
       <div class="thread-spine-fill"></div>
       <div class="thread-spine-head"></div>
       <div class="thread-start-node"></div>
 
-      <!-- LEFT COLUMN -->
-      <div class="masonry-col left-col">
-
-        <!-- CARD 1: Career Objective -->
-        <div class="masonry-card">
-          <div class="card-branch-arm"></div>
-          <div class="card-branch-node"></div>
-          <div class="card-interactive glass-effect">
-            <span class="card-branch-joint"></span>
+      <!-- CHAPTER 01: CAREER FOCUS -->
+      <div class="timeline-chapter card-formed">
+        <div class="chapter-rail">
+          <span class="chapter-era">01 · 2026 — Present</span>
+          <h4 class="chapter-name">Career Focus</h4>
+          <p class="chapter-sub">Backend Engineering &amp; Scalable APIs</p>
+        </div>
+        <div class="chapter-node"></div>
+        <div class="chapter-stage">
+          <div class="bento-card">
             <div class="card-meta">
               <span class="card-tag">01 // OBJECTIVE</span>
-              <span class="card-badge">Career Focus</span>
-            </div>
-            <h4 class="card-title">Career Objective</h4>
-            <p class="card-desc">
-              Focused on <strong>Java backend engineering</strong> and scalable API design. Experienced in building authenticated REST services with <strong>Spring Boot, Spring Security, and MongoDB</strong> using layered architecture, transactions, and core DSA principles.
-            </p>
-            <div class="card-pills">
-              <span class="pill-chip highlight">Java Backend Dev</span>
-              <span class="pill-chip highlight">Software Developer</span>
-              <span class="pill-chip highlight">Game Developer</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- CARD 2: Education -->
-        <div class="masonry-card">
-          <div class="card-branch-arm"></div>
-          <div class="card-branch-node"></div>
-          <div class="card-interactive glass-effect">
-            <span class="card-branch-joint"></span>
-            <div class="card-meta">
-              <span class="card-tag">02 // EDUCATION</span>
-              <span class="card-badge">B.Tech CSE</span>
-            </div>
-            <h4 class="card-title">Bachelor of Technology in CSE</h4>
-            <div class="card-institution">Aditya College of Engineering &amp; Technology (ACET)</div>
-            <div class="edu-tags-row">
-              <span class="edu-pill highlight">Batch 2024 – 2028 (3rd Year)</span>
-              <span class="edu-pill">CGPA: 7.9</span>
+              <span class="branch-status-tag"><span class="status-live-dot"></span>Active Focus</span>
             </div>
             <p class="card-desc">
-              Coursework: Data Structures &amp; Algorithms, OOP, DBMS, Operating Systems, Computer Networks, and layered backend architecture.
+              Focused on <strong>Java backend engineering</strong> and scalable API design. Experienced in building authenticated REST services with <strong>Spring Boot, Spring Security, and MongoDB</strong> using layered architecture, ACID transactions, and core DSA principles.
             </p>
-
-            <div class="edu-languages-section">
-              <div class="edu-lang-label">Languages Known</div>
-              <div class="lang-list">
-                <div class="lang-item">
-                  <span class="lang-name">English</span>
-                  <span class="lang-val val-en">· Fluent</span>
-                </div>
-                <div class="lang-item">
-                  <span class="lang-name">Hindi</span>
-                  <span class="lang-val val-hi">· Native</span>
-                </div>
-                <div class="lang-item" title="Prepared for JLPT N5 · Appearing for certification soon">
-                  <span class="lang-name">Japanese</span>
-                  <span class="lang-val val-ja">· JLPT N5 Candidate</span>
-                </div>
+            <div class="focus-pillars">
+              <div class="focus-pillar">
+                <div class="focus-pillar-num">TRACK 01</div>
+                <div class="focus-pillar-title">Java Backend Dev</div>
+                <div class="focus-pillar-sub">Spring Boot · REST · Security</div>
+              </div>
+              <div class="focus-pillar">
+                <div class="focus-pillar-num">TRACK 02</div>
+                <div class="focus-pillar-title">Software Developer</div>
+                <div class="focus-pillar-sub">DSA · OOP · Concurrency</div>
+              </div>
+              <div class="focus-pillar">
+                <div class="focus-pillar-num">TRACK 03</div>
+                <div class="focus-pillar-title">Game Developer</div>
+                <div class="focus-pillar-sub">Unreal Engine · Godot · 3D</div>
               </div>
             </div>
           </div>
         </div>
-
-        <!-- CARD 3: Featured Projects -->
-        <div class="masonry-card">
-          <div class="card-branch-arm"></div>
-          <div class="card-branch-node"></div>
-          <div class="card-interactive glass-effect">
-            <span class="card-branch-joint"></span>
-            <div class="card-meta">
-              <span class="card-tag">03 // FEATURED PROJECTS</span>
-              <span class="card-badge">Backend &amp; Systems</span>
-            </div>
-            <h4 class="card-title">Featured Projects</h4>
-
-            <!-- PROJECT 1: SkillBridge -->
-            <div class="project-mini-item">
-              <div class="proj-head">
-                <div class="proj-head-top">
-                  <span class="proj-name">SkillBridge</span>
-                  <span class="proj-telemetry-tag">Enterprise Backend</span>
-                </div>
-                <span class="proj-stack">Java 21 · Spring Boot · MongoDB · Spring Security</span>
-              </div>
-              <p class="card-desc">
-                Industry–student collaboration backend with role-differentiated workflows and layered REST architecture.
-              </p>
-              <ul class="proj-features-list">
-                <li><strong>RBAC &amp; Security</strong>: Spring Security filter chain with BCrypt-encrypted credentials.</li>
-                <li><strong>Relational NoSQL</strong>: Normalized schemas using MongoDB <code>DBRef</code> references.</li>
-                <li><strong>Workflows &amp; DTOs</strong>: Application lifecycle pipelines with Controller ➔ Service ➔ Repository isolation.</li>
-              </ul>
-              <div class="arch-flow-box">
-                <div class="arch-flow-header">
-                  <span class="arch-flow-pip"></span>
-                  <span>Pipeline</span>
-                </div>
-                <div class="arch-flow-pipeline">
-                  <span class="arch-node">Client</span>
-                  <span class="arch-arrow">→</span>
-                  <span class="arch-node">Spring Security</span>
-                  <span class="arch-arrow">→</span>
-                  <span class="arch-node">REST Controllers</span>
-                  <span class="arch-arrow">→</span>
-                  <span class="arch-node">Service</span>
-                  <span class="arch-arrow">→</span>
-                  <span class="arch-node">MongoDB</span>
-                </div>
-              </div>
-              <div class="repo-meta-row" style="margin-top:0.55rem;">
-                <a href="https://github.com/Aditya-Vishwakarma722/SkillBridge-student-industry-collaboration" target="_blank" rel="noopener noreferrer" class="repo-link-arrow" style="text-decoration:none;">View on GitHub ↗</a>
-              </div>
-            </div>
-
-            <!-- PROJECT 2: Journal Prototype API -->
-            <div class="project-mini-item">
-              <div class="proj-head">
-                <div class="proj-head-top">
-                  <span class="proj-name">Journal Prototype API</span>
-                  <span class="proj-telemetry-tag">Transactional API</span>
-                </div>
-                <span class="proj-stack">Java 21 · Spring Boot 4.0.7 · MongoDB Transactions · Maven</span>
-              </div>
-              <p class="card-desc">
-                RESTful journaling backend implementing multi-document ACID transactions and strict user ownership isolation.
-              </p>
-              <ul class="proj-features-list">
-                <li><strong>ACID Transactions</strong>: Atomic multi-collection persistence via <code>@Transactional</code> &amp; MongoTransactionManager.</li>
-                <li><strong>Ownership &amp; RBAC</strong>: HTTP Basic Auth + BCrypt isolating USER/ADMIN scopes and entry access.</li>
-                <li><strong>Validation &amp; CRUD</strong>: Centralized exception handling and standardized HTTP status responses.</li>
-              </ul>
-              <div class="arch-flow-box">
-                <div class="arch-flow-header">
-                  <span class="arch-flow-pip"></span>
-                  <span>Pipeline</span>
-                </div>
-                <div class="arch-flow-pipeline">
-                  <span class="arch-node">REST Client</span>
-                  <span class="arch-arrow">→</span>
-                  <span class="arch-node">BasicAuthFilter</span>
-                  <span class="arch-arrow">→</span>
-                  <span class="arch-node">Controllers</span>
-                  <span class="arch-arrow">→</span>
-                  <span class="arch-node">@Transactional Svc</span>
-                  <span class="arch-arrow">→</span>
-                  <span class="arch-node">MongoRepo</span>
-                </div>
-              </div>
-              <div class="proj-endpoints-row">
-                <span class="endpoint-badge"><span class="ep-method">POST</span>/public/user</span>
-                <span class="endpoint-badge"><span class="ep-method">GET</span>/journal</span>
-                <span class="endpoint-badge"><span class="ep-method">POST</span>/journal</span>
-                <span class="endpoint-badge"><span class="ep-method">DELETE</span>/journal/id/{id}</span>
-              </div>
-              <div class="repo-meta-row" style="margin-top:0.55rem;">
-                <a href="https://github.com/Aditya-Vishwakarma722/Journal-Prototype" target="_blank" rel="noopener noreferrer" class="repo-link-arrow" style="text-decoration:none;">View on GitHub ↗</a>
-              </div>
-            </div>
-
-            <!-- PROJECT 3: AniTracker -->
-            <div class="project-mini-item">
-              <div class="proj-head">
-                <div class="proj-head-top">
-                  <span class="proj-name">AniTracker</span>
-                  <span class="proj-telemetry-tag">Media Catalog</span>
-                </div>
-                <span class="proj-stack">Java · Spring Boot · MongoDB · REST API</span>
-              </div>
-              <p class="card-desc">
-                Media catalog backend for tracking anime, movies, and series collections with structured status workflows.
-              </p>
-              <ul class="proj-features-list">
-                <li><strong>Unified Catalog</strong>: Schema managing anime, films, and series with studio &amp; genre metadata.</li>
-                <li><strong>State &amp; Metrics</strong>: Watchlist progression, episode counters, and user rating aggregations.</li>
-                <li><strong>Indexed Queries</strong>: Paginated REST endpoints backed by MongoDB index lookups.</li>
-              </ul>
-              <div class="arch-flow-box">
-                <div class="arch-flow-header">
-                  <span class="arch-flow-pip"></span>
-                  <span>Pipeline</span>
-                </div>
-                <div class="arch-flow-pipeline">
-                  <span class="arch-node">Client</span>
-                  <span class="arch-arrow">→</span>
-                  <span class="arch-node">Media Controllers</span>
-                  <span class="arch-arrow">→</span>
-                  <span class="arch-node">Catalog Service</span>
-                  <span class="arch-arrow">→</span>
-                  <span class="arch-node">MongoDB Query Engine</span>
-                </div>
-              </div>
-              <div class="repo-meta-row" style="margin-top:0.55rem;">
-                <a href="https://github.com/Aditya-Vishwakarma722/AniTracker" target="_blank" rel="noopener noreferrer" class="repo-link-arrow" style="text-decoration:none;">View on GitHub ↗</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
       </div>
 
-      <!-- RIGHT COLUMN -->
-      <div class="masonry-col right-col">
+      <!-- CHAPTER 02: EDUCATION -->
+      <div class="timeline-chapter">
+        <div class="chapter-rail">
+          <span class="chapter-era">02 · 2024 — 2028</span>
+          <h4 class="chapter-name">Education</h4>
+          <p class="chapter-sub">Aditya College of Engineering &amp; Technology</p>
+        </div>
+        <div class="chapter-node"></div>
+        <div class="chapter-stage">
+          <div class="bento-grid-edu">
+            <div class="bento-card">
+              <div class="card-meta">
+                <span class="card-tag">02 // DEGREE</span>
+                <span class="card-badge">B.Tech CSE</span>
+              </div>
+              <h4 class="card-title">Bachelor of Technology in CSE</h4>
+              <div class="card-institution">Aditya College of Engineering &amp; Technology (ACET)</div>
+              <p class="card-desc">
+                Coursework: Data Structures &amp; Algorithms, OOP, DBMS, Operating Systems, Computer Networks, and layered backend architecture.
+              </p>
+            </div>
+            <div class="bento-card" style="display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <div class="card-meta" style="margin-bottom:0.55rem;">
+                  <span class="card-tag">METRICS</span>
+                  <span class="edu-pill highlight" style="margin:0;">3rd Year · 2024–2028</span>
+                </div>
+                <div class="metric-readout">
+                  <span class="metric-num">7.9</span>
+                  <span class="metric-unit">/ 10 CGPA</span>
+                </div>
+              </div>
+              <div class="edu-languages-section" style="margin-top:0.65rem; padding-top:0.75rem;">
+                <div class="edu-lang-label">Languages Known</div>
+                <div class="lang-list" style="gap:0.38rem 0.9rem;">
+                  <div class="lang-item">
+                    <span class="lang-name">English</span>
+                    <span class="lang-val val-en">· Fluent</span>
+                  </div>
+                  <div class="lang-item">
+                    <span class="lang-name">Hindi</span>
+                    <span class="lang-val val-hi">· Native</span>
+                  </div>
+                  <div class="lang-item" title="Prepared for JLPT N5 · Appearing for certification soon">
+                    <span class="lang-name">Japanese</span>
+                    <span class="lang-val val-ja">· JLPT N5</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
-        <!-- CARD 1: Technical Skills Box (Requested element box!) -->
-        <div class="masonry-card" id="skills-element-box">
-          <div class="card-branch-arm"></div>
-          <div class="card-branch-node"></div>
-          <div class="card-interactive glass-effect">
-            <span class="card-branch-joint"></span>
-            <div class="card-meta">
+      <!-- CHAPTER 03: TECHNICAL SKILLS -->
+      <div class="timeline-chapter" id="chapter-skills">
+        <div class="chapter-rail">
+          <span class="chapter-era">03 · Core Stack</span>
+          <h4 class="chapter-name">Technical Skills</h4>
+          <p class="chapter-sub">Backend, Databases, Tooling &amp; 3D</p>
+        </div>
+        <div class="chapter-node"></div>
+        <div class="chapter-stage">
+          <div class="bento-card" id="skills-element-box">
+            <div class="card-meta" style="margin-bottom:0.4rem;">
               <span class="card-tag">SKILLS // MATRIX</span>
               <span class="card-badge">Core Stack</span>
             </div>
-            <h4 class="card-title">Technical Skills</h4>
+            <h4 class="card-title">Technical Capabilities</h4>
 
-            <div class="skills-mini-group">
-              <div class="skills-mini-label">Languages</div>
-              <div class="skills-chips">
-                <span class="skill-tag lang">Java</span>
-                <span class="skill-tag lang">C</span>
-                <span class="skill-tag lang">C++</span>
-                <span class="skill-tag lang">Python</span>
-                <span class="skill-tag lang">HTML / CSS</span>
+            <div class="bento-skills-grid">
+              <div class="bento-cell">
+                <div class="skills-mini-label">Languages</div>
+                <div class="skills-chips">
+                  <span class="skill-tag lang">Java</span>
+                  <span class="skill-tag lang">C</span>
+                  <span class="skill-tag lang">C++</span>
+                  <span class="skill-tag lang">Python</span>
+                  <span class="skill-tag lang">HTML / CSS</span>
+                </div>
               </div>
-            </div>
 
-            <div class="skills-mini-group">
-              <div class="skills-mini-label">Backend &amp; Frameworks</div>
-              <div class="skills-chips">
-                <span class="skill-tag fw">Spring Boot</span>
-                <span class="skill-tag fw">Spring MVC</span>
-                <span class="skill-tag fw">Spring Security</span>
-                <span class="skill-tag fw">REST APIs</span>
-                <span class="skill-tag fw">JPA / Hibernate</span>
+              <div class="bento-cell">
+                <div class="skills-mini-label">Backend &amp; Frameworks</div>
+                <div class="skills-chips">
+                  <span class="skill-tag fw">Spring Boot</span>
+                  <span class="skill-tag fw">Spring MVC</span>
+                  <span class="skill-tag fw">Spring Security</span>
+                  <span class="skill-tag fw">REST APIs</span>
+                  <span class="skill-tag fw">JPA / Hibernate</span>
+                </div>
               </div>
-            </div>
 
-            <div class="skills-mini-group">
-              <div class="skills-mini-label">Databases &amp; Tooling</div>
-              <div class="skills-chips">
-                <span class="skill-tag db">MongoDB</span>
-                <span class="skill-tag db">MySQL</span>
-                <span class="skill-tag tool">Maven</span>
-                <span class="skill-tag tool">Git / GitHub</span>
-                <span class="skill-tag tool">Postman</span>
+              <div class="bento-cell">
+                <div class="skills-mini-label">Databases &amp; Tooling</div>
+                <div class="skills-chips">
+                  <span class="skill-tag db">MongoDB</span>
+                  <span class="skill-tag db">MySQL</span>
+                  <span class="skill-tag tool">Maven</span>
+                  <span class="skill-tag tool">Git / GitHub</span>
+                  <span class="skill-tag tool">Postman</span>
+                </div>
               </div>
-            </div>
 
-            <div class="skills-mini-group">
-              <div class="skills-mini-label">Core CS &amp; 3D</div>
-              <div class="skills-chips">
-                <span class="skill-tag cs">DSA &amp; OOP</span>
-                <span class="skill-tag cs">Concurrency</span>
-                <span class="skill-tag creative">Blender 3D</span>
-                <span class="skill-tag creative">Unreal Engine</span>
+              <div class="bento-cell">
+                <div class="skills-mini-label">Core CS &amp; 3D</div>
+                <div class="skills-chips">
+                  <span class="skill-tag cs">DSA &amp; OOP</span>
+                  <span class="skill-tag cs">Concurrency</span>
+                  <span class="skill-tag creative">Blender 3D</span>
+                  <span class="skill-tag creative">Unreal Engine</span>
+                </div>
               </div>
             </div>
 
@@ -2765,23 +2639,166 @@
               <span class="arrow">→</span>
             </button>
           </div>
-          <!-- Sub-Thread Bridge Port (from this tab) -->
           <div class="skills-tab-bridge-connector">
             <div class="tab-bridge-node"></div>
           </div>
         </div>
+      </div>
 
-        <!-- CARD 2: Repositories Branch -->
-        <div class="masonry-card">
-          <div class="card-branch-arm"></div>
-          <div class="card-branch-node"></div>
-          <div class="card-interactive glass-effect">
-            <span class="card-branch-joint"></span>
-            <div class="card-meta">
-              <span class="card-tag">04 // REPOSITORIES</span>
+      <!-- CHAPTER 04: FEATURED PROJECTS -->
+      <div class="timeline-chapter">
+        <div class="chapter-rail">
+          <span class="chapter-era">04 · Production APIs</span>
+          <h4 class="chapter-name">Featured Projects</h4>
+          <p class="chapter-sub">Spring Boot, Security &amp; Transactional Systems</p>
+        </div>
+        <div class="chapter-node"></div>
+        <div class="chapter-stage">
+
+          <!-- PROJECT 1: SkillBridge -->
+          <div class="bento-card">
+            <div class="proj-card-header">
+              <div>
+                <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap; margin-bottom:0.2rem;">
+                  <span class="proj-name">SkillBridge</span>
+                  <span class="proj-telemetry-tag">Enterprise Backend</span>
+                </div>
+                <div class="proj-stack">Java 21 · Spring Boot · MongoDB · Spring Security</div>
+              </div>
+              <div class="proj-card-actions">
+                <a href="https://github.com/Aditya-Vishwakarma722/SkillBridge-student-industry-collaboration" target="_blank" rel="noopener noreferrer" class="proj-gh-link">View on GitHub ↗</a>
+              </div>
+            </div>
+            <p class="card-desc">
+              Industry–student collaboration backend with role-differentiated workflows and layered REST architecture.
+            </p>
+            <ul class="proj-features-list">
+              <li><strong>RBAC &amp; Security</strong>: Spring Security filter chain with BCrypt-encrypted credentials.</li>
+              <li><strong>Relational NoSQL</strong>: Normalized schemas using MongoDB <code>DBRef</code> references.</li>
+              <li><strong>Workflows &amp; DTOs</strong>: Application lifecycle pipelines with Controller ➔ Service ➔ Repository isolation.</li>
+            </ul>
+            <div class="arch-flow-box" style="margin-bottom:0;">
+              <div class="arch-flow-header">
+                <span class="arch-flow-pip"></span>
+                <span>Architecture Pipeline</span>
+              </div>
+              <div class="arch-flow-pipeline">
+                <span class="arch-node">Client</span>
+                <span class="arch-arrow">→</span>
+                <span class="arch-node">Spring Security</span>
+                <span class="arch-arrow">→</span>
+                <span class="arch-node">REST Controllers</span>
+                <span class="arch-arrow">→</span>
+                <span class="arch-node">Service</span>
+                <span class="arch-arrow">→</span>
+                <span class="arch-node">MongoDB</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- PROJECT 2: Journal Prototype API -->
+          <div class="bento-card">
+            <div class="proj-card-header">
+              <div>
+                <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap; margin-bottom:0.2rem;">
+                  <span class="proj-name">Journal Prototype API</span>
+                  <span class="proj-telemetry-tag">Transactional API</span>
+                </div>
+                <div class="proj-stack">Java 21 · Spring Boot 4.0.7 · MongoDB Transactions · Maven</div>
+              </div>
+              <div class="proj-card-actions">
+                <a href="https://github.com/Aditya-Vishwakarma722/Journal-Prototype" target="_blank" rel="noopener noreferrer" class="proj-gh-link">View on GitHub ↗</a>
+              </div>
+            </div>
+            <p class="card-desc">
+              RESTful journaling backend implementing multi-document ACID transactions and strict user ownership isolation.
+            </p>
+            <ul class="proj-features-list">
+              <li><strong>ACID Transactions</strong>: Atomic multi-collection persistence via <code>@Transactional</code> &amp; MongoTransactionManager.</li>
+              <li><strong>Ownership &amp; RBAC</strong>: HTTP Basic Auth + BCrypt isolating USER/ADMIN scopes and entry access.</li>
+              <li><strong>Validation &amp; CRUD</strong>: Centralized exception handling and standardized HTTP status responses.</li>
+            </ul>
+            <div class="arch-flow-box">
+              <div class="arch-flow-header">
+                <span class="arch-flow-pip"></span>
+                <span>Architecture Pipeline</span>
+              </div>
+              <div class="arch-flow-pipeline">
+                <span class="arch-node">REST Client</span>
+                <span class="arch-arrow">→</span>
+                <span class="arch-node">BasicAuthFilter</span>
+                <span class="arch-arrow">→</span>
+                <span class="arch-node">Controllers</span>
+                <span class="arch-arrow">→</span>
+                <span class="arch-node">@Transactional Svc</span>
+                <span class="arch-arrow">→</span>
+                <span class="arch-node">MongoRepo</span>
+              </div>
+            </div>
+            <div class="proj-endpoints-row">
+              <span class="endpoint-badge"><span class="ep-method">POST</span>/public/user</span>
+              <span class="endpoint-badge"><span class="ep-method">GET</span>/journal</span>
+              <span class="endpoint-badge"><span class="ep-method">POST</span>/journal</span>
+              <span class="endpoint-badge"><span class="ep-method">DELETE</span>/journal/id/{id}</span>
+            </div>
+          </div>
+
+          <!-- PROJECT 3: AniTracker -->
+          <div class="bento-card">
+            <div class="proj-card-header">
+              <div>
+                <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap; margin-bottom:0.2rem;">
+                  <span class="proj-name">AniTracker</span>
+                  <span class="proj-telemetry-tag">Media Catalog</span>
+                </div>
+                <div class="proj-stack">Java · Spring Boot · MongoDB · REST API</div>
+              </div>
+              <div class="proj-card-actions">
+                <a href="https://github.com/Aditya-Vishwakarma722/AniTracker" target="_blank" rel="noopener noreferrer" class="proj-gh-link">View on GitHub ↗</a>
+              </div>
+            </div>
+            <p class="card-desc">
+              Media catalog backend for tracking anime, movies, and series collections with structured status workflows.
+            </p>
+            <ul class="proj-features-list">
+              <li><strong>Unified Catalog</strong>: Schema managing anime, films, and series with studio &amp; genre metadata.</li>
+              <li><strong>State &amp; Metrics</strong>: Watchlist progression, episode counters, and user rating aggregations.</li>
+              <li><strong>Indexed Queries</strong>: Paginated REST endpoints backed by MongoDB index lookups.</li>
+            </ul>
+            <div class="arch-flow-box" style="margin-bottom:0;">
+              <div class="arch-flow-header">
+                <span class="arch-flow-pip"></span>
+                <span>Architecture Pipeline</span>
+              </div>
+              <div class="arch-flow-pipeline">
+                <span class="arch-node">Client</span>
+                <span class="arch-arrow">→</span>
+                <span class="arch-node">Media Controllers</span>
+                <span class="arch-arrow">→</span>
+                <span class="arch-node">Catalog Service</span>
+                <span class="arch-arrow">→</span>
+                <span class="arch-node">MongoDB Query Engine</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- CHAPTER 05: LATEST REPOSITORIES -->
+      <div class="timeline-chapter">
+        <div class="chapter-rail">
+          <span class="chapter-era">05 · Open Source</span>
+          <h4 class="chapter-name">Latest Repositories</h4>
+          <p class="chapter-sub">Live GitHub Activity</p>
+        </div>
+        <div class="chapter-node"></div>
+        <div class="chapter-stage">
+          <div class="bento-card">
+            <div class="card-meta" style="margin-bottom:0.45rem;">
+              <span class="card-tag">05 // REPOSITORIES</span>
               <span class="card-badge">GitHub Live</span>
             </div>
-            <h4 class="card-title">Latest Repositories</h4>
             <p class="card-desc">
               Recent public repositories and active backend builds.
             </p>
@@ -2817,84 +2834,109 @@
             </a>
           </div>
         </div>
+      </div>
 
-        <!-- CARD 3: Blender 3D Branch -->
-        <div class="masonry-card">
-          <div class="card-branch-arm"></div>
-          <div class="card-branch-node"></div>
-          <div class="card-interactive glass-effect">
-            <span class="card-branch-joint"></span>
-            <div class="card-meta">
-              <span class="card-tag">05 // CREATIVE SUITE</span>
-              <span class="card-badge">3D CGI &amp; Visuals</span>
-            </div>
-            <h4 class="card-title">Blender 3D &amp; Creative Portfolio</h4>
-            <p class="card-desc">
-              Hard-surface 3D modeling, procedural node shaders, Cycles lighting, and motion edits.
-            </p>
-            <div class="blender-branch-features">
-              <span class="pill-chip highlight">3D Modeling</span>
-              <span class="pill-chip highlight">Cycles / Eevee</span>
-              <span class="pill-chip">Procedural Shaders</span>
-              <span class="pill-chip">After Effects VFX</span>
-            </div>
-            <div style="display:flex; gap:0.65rem; flex-wrap:wrap; margin-top:1rem;">
-              <a href="Blender 3D/blenderAssets.html" class="repo-more-btn" style="flex:1; min-width:140px; margin-top:0;">
+      <!-- CHAPTER 06: CREATIVE SUITE -->
+      <div class="timeline-chapter">
+        <div class="chapter-rail">
+          <span class="chapter-era">06 · 3D &amp; Motion</span>
+          <h4 class="chapter-name">Creative Suite</h4>
+          <p class="chapter-sub">Blender 3D CGI &amp; Visual Edits</p>
+        </div>
+        <div class="chapter-node"></div>
+        <div class="chapter-stage">
+          <div class="bento-grid-2">
+            <div class="bento-card creative-bento-tile">
+              <div>
+                <div class="card-meta" style="margin-bottom:0.55rem;">
+                  <span class="card-tag">3D // CGI</span>
+                  <span class="card-badge">Blender 3D</span>
+                </div>
+                <h4 class="card-title">3D Assets &amp; Shaders</h4>
+                <p class="card-desc">
+                  Hard-surface 3D modeling, procedural node shaders, and Cycles / Eevee lighting setups.
+                </p>
+                <div class="blender-branch-features">
+                  <span class="pill-chip highlight">3D Modeling</span>
+                  <span class="pill-chip highlight">Cycles / Eevee</span>
+                  <span class="pill-chip">Procedural Shaders</span>
+                </div>
+              </div>
+              <a href="Blender 3D/blenderAssets.html" class="repo-more-btn" style="margin-top:0.25rem;">
                 <span>Explore 3D Assets</span>
                 <span class="arrow">→</span>
               </a>
-              <a href="Video Edits/video_edits.html" class="repo-more-btn" style="flex:1; min-width:140px; margin-top:0;">
+            </div>
+
+            <div class="bento-card creative-bento-tile">
+              <div>
+                <div class="card-meta" style="margin-bottom:0.55rem;">
+                  <span class="card-tag">VFX // MOTION</span>
+                  <span class="card-badge">After Effects</span>
+                </div>
+                <h4 class="card-title">Video Edits &amp; Compositing</h4>
+                <p class="card-desc">
+                  High-framerate motion edits, rhythmic pacing, transitions, and visual compositing work.
+                </p>
+                <div class="blender-branch-features">
+                  <span class="pill-chip highlight">After Effects</span>
+                  <span class="pill-chip">Motion Graphics</span>
+                  <span class="pill-chip">Color Grading</span>
+                </div>
+              </div>
+              <a href="Video Edits/video_edits.html" class="repo-more-btn" style="margin-top:0.25rem;">
                 <span>View Video Edits</span>
                 <span class="arrow">→</span>
               </a>
             </div>
           </div>
         </div>
+      </div>
 
-        <!-- CARD 4: Achievements & Experience Branch -->
-        <div class="masonry-card">
-          <div class="card-branch-arm"></div>
-          <div class="card-branch-node"></div>
-          <div class="card-interactive glass-effect">
-            <span class="card-branch-joint"></span>
-            <div class="card-meta">
-              <span class="card-tag">06 // ACHIEVEMENTS</span>
-              <span class="card-badge">Milestones</span>
-            </div>
-            <h4 class="card-title">Experience &amp; Certifications</h4>
-
-            <div class="achievement-item">
-              <div class="achieve-head">
-                <span class="achieve-title">Web Development Intern</span>
-                <span class="achieve-org">Future Interns</span>
+      <!-- CHAPTER 07: EXPERIENCE & MILESTONES -->
+      <div class="timeline-chapter">
+        <div class="chapter-rail">
+          <span class="chapter-era">07 · Credentials</span>
+          <h4 class="chapter-name">Experience &amp; Milestones</h4>
+          <p class="chapter-sub">Internships, DSA &amp; Certifications</p>
+        </div>
+        <div class="chapter-node"></div>
+        <div class="chapter-stage">
+          <div class="bento-grid-3">
+            <div class="bento-card milestone-card accent-teal">
+              <div class="card-meta" style="margin-bottom:0.35rem;">
+                <span class="card-tag">INTERNSHIP</span>
               </div>
-              <p class="card-desc">
-                Built responsive web modules and pitched technical deliverables; awarded <strong>Internship Certificate &amp; Letter of Recommendation (LOR)</strong>.
+              <div class="achieve-title">Web Development Intern</div>
+              <div class="achieve-org">Future Interns</div>
+              <p class="card-desc" style="margin-top:0.25rem;">
+                Built responsive web modules and pitched technical deliverables; awarded <strong>Internship Certificate &amp; LOR</strong>.
               </p>
             </div>
 
-            <div class="achievement-item">
-              <div class="achieve-head">
-                <span class="achieve-title">Competitive Programming &amp; Core DSA</span>
-                <span class="achieve-org">LeetCode · CodeChef · HackerRank</span>
+            <div class="bento-card milestone-card">
+              <div class="card-meta" style="margin-bottom:0.35rem;">
+                <span class="card-tag">PROBLEM SOLVING</span>
               </div>
-              <p class="card-desc">
+              <div class="achieve-title">Competitive &amp; Core DSA</div>
+              <div class="achieve-org">LeetCode · CodeChef · HackerRank</div>
+              <p class="card-desc" style="margin-top:0.25rem;">
                 Algorithmic problem solving in Java across Arrays, Strings, LinkedLists, Trees, Recursion, and OOP design.
               </p>
             </div>
 
-            <div class="achievement-item">
-              <div class="achieve-head">
-                <span class="achieve-title">Japanese Language Proficiency</span>
-                <span class="achieve-org">JLPT N5 Candidate</span>
+            <div class="bento-card milestone-card accent-pink">
+              <div class="card-meta" style="margin-bottom:0.35rem;">
+                <span class="card-tag">LANGUAGE</span>
               </div>
-              <p class="card-desc">
+              <div class="achieve-title">Japanese Proficiency</div>
+              <div class="achieve-org">JLPT N5 Candidate</div>
+              <p class="card-desc" style="margin-top:0.25rem;">
                 Foundational Kana, Kanji, and conversational grammar; appearing for official JLPT N5 certification.
               </p>
             </div>
           </div>
         </div>
-
       </div>
 
       <!-- ── SKILLS SUB-THREAD SYSTEM (Dynamic In-Timeline Neural Expansion) ── -->
@@ -2931,7 +2973,7 @@
             <div class="skills-category-card" data-category="lang">
               <div class="category-branch-arm"></div>
               <div class="category-branch-node"></div>
-              <div class="category-card-inner glass-effect card-interactive">
+              <div class="category-card-inner bento-card card-interactive">
                 <span class="card-branch-joint"></span>
                 <div class="category-meta">
                   <span class="category-num">01 // LANGUAGES</span>
@@ -2953,7 +2995,7 @@
             <div class="skills-category-card" data-category="fw">
               <div class="category-branch-arm"></div>
               <div class="category-branch-node"></div>
-              <div class="category-card-inner glass-effect card-interactive">
+              <div class="category-card-inner bento-card card-interactive">
                 <span class="card-branch-joint"></span>
                 <div class="category-meta">
                   <span class="category-num">02 // ARCHITECTURE</span>
@@ -2975,7 +3017,7 @@
             <div class="skills-category-card" data-category="db">
               <div class="category-branch-arm"></div>
               <div class="category-branch-node"></div>
-              <div class="category-card-inner glass-effect card-interactive">
+              <div class="category-card-inner bento-card card-interactive">
                 <span class="card-branch-joint"></span>
                 <div class="category-meta">
                   <span class="category-num">03 // PERSISTENCE</span>
@@ -2997,7 +3039,7 @@
             <div class="skills-category-card" data-category="cs">
               <div class="category-branch-arm"></div>
               <div class="category-branch-node"></div>
-              <div class="category-card-inner glass-effect card-interactive">
+              <div class="category-card-inner bento-card card-interactive">
                 <span class="card-branch-joint"></span>
                 <div class="category-meta">
                   <span class="category-num">04 // FOUNDATIONS</span>
@@ -3019,7 +3061,7 @@
             <div class="skills-category-card" data-category="tool">
               <div class="category-branch-arm"></div>
               <div class="category-branch-node"></div>
-              <div class="category-card-inner glass-effect card-interactive">
+              <div class="category-card-inner bento-card card-interactive">
                 <span class="card-branch-joint"></span>
                 <div class="category-meta">
                   <span class="category-num">05 // WORKFLOW</span>
@@ -3043,7 +3085,7 @@
             <div class="skills-category-card" data-category="creative">
               <div class="category-branch-arm"></div>
               <div class="category-branch-node"></div>
-              <div class="category-card-inner glass-effect card-interactive">
+              <div class="category-card-inner bento-card card-interactive">
                 <span class="card-branch-joint"></span>
                 <div class="category-meta">
                   <span class="category-num">06 // CREATIVE SUITE</span>
@@ -3504,10 +3546,10 @@ document.addEventListener('DOMContentLoaded', () => {
         threadMasonryWrapper.classList.remove('skills-mode-active', 'skills-retracting');
         if (skillsSubthreadSystem) skillsSubthreadSystem.setAttribute('aria-hidden', 'true');
 
-        // Phase 3: Smooth restoration of main timeline cards
+        // Phase 3: Smooth restoration of main timeline chapters
         threadMasonryWrapper.classList.add('skills-restoring');
-        const allCards = document.querySelectorAll('.masonry-card');
-        allCards.forEach(card => card.classList.add('card-formed'));
+        const allChapters = document.querySelectorAll('.timeline-chapter');
+        allChapters.forEach(ch => ch.classList.add('card-formed'));
 
         setTimeout(() => {
           threadMasonryWrapper.classList.remove('skills-restoring');
@@ -3573,11 +3615,11 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (err) {}
   })();
 
-  // Scroll-Driven Central Thread & Panel Formation Animation (100% GPU Compositor Driven)
+  // Scroll-Driven Tracing Beam & Chapter Formation Animation (100% GPU Compositor Driven)
   const threadWrapper = document.querySelector('.thread-masonry-wrapper');
   const threadSpineFill = document.querySelector('.thread-spine-fill');
   const threadSpineHead = document.querySelector('.thread-spine-head');
-  const allMasonryCards = document.querySelectorAll('.masonry-card');
+  const allChapters = document.querySelectorAll('.timeline-chapter');
 
   if (threadWrapper && threadSpineFill) {
     let ticking = false;
@@ -3586,7 +3628,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let lastSpineScale = '';
     let lastSpineOpacity = '';
 
-    const cachedCardItems = [];
+    const cachedChapters = [];
 
     // Pre-measure all document-space vertical positions (ZERO forced layout during scroll)
     measurePositions = () => {
@@ -3595,15 +3637,13 @@ document.addEventListener('DOMContentLoaded', () => {
       threadTopDoc = tRect.top + scrollY;
       threadHeightDoc = tRect.height || 1;
 
-      cachedCardItems.length = 0;
-      allMasonryCards.forEach(card => {
-        const cRect = card.getBoundingClientRect();
-        cachedCardItems.push({
-          card,
-          inner: card.querySelector('.card-interactive'),
-          arm: card.querySelector('.card-branch-arm'),
+      cachedChapters.length = 0;
+      allChapters.forEach(chapter => {
+        const cRect = chapter.getBoundingClientRect();
+        cachedChapters.push({
+          chapter,
           topDoc: cRect.top + scrollY,
-          formed: card.classList.contains('card-formed')
+          formed: chapter.classList.contains('card-formed')
         });
       });
     };
@@ -3619,7 +3659,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const scrollY = window.scrollY || window.pageYOffset || 0;
       const windowHeight = window.innerHeight;
       
-      // Horizon where the glowing thread head leads ahead of scroll
+      // Horizon where the glowing tracing beam head leads ahead of scroll
       const horizonY = windowHeight * 0.78;
       const relativeY = horizonY - (threadTopDoc - scrollY);
       
@@ -3642,40 +3682,22 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       // Dual scroll-driven formation & retraction using pure algebraic offsets (ZERO layout reads)
-      const formThreshold = horizonY - 10;
-      const retractThreshold = horizonY + 45;
+      const formThreshold = horizonY - 20;
+      const retractThreshold = horizonY + 70;
 
-      for (let i = 0; i < cachedCardItems.length; i++) {
-        const item = cachedCardItems[i];
-        const cardCurrentTop = item.topDoc - scrollY;
+      for (let i = 0; i < cachedChapters.length; i++) {
+        const item = cachedChapters[i];
+        const currentTop = item.topDoc - scrollY;
 
-        // Forward Formation (scrolling down): spine head reaches the card's branch node
-        if (cardCurrentTop <= formThreshold) {
+        if (currentTop <= formThreshold) {
           if (!item.formed) {
             item.formed = true;
-            item.card.classList.add('card-formed', 'card-forming');
-            setTimeout(() => {
-              item.card.classList.remove('card-forming');
-            }, 500);
+            item.chapter.classList.add('card-formed');
           }
-        } 
-        // Dual Reverse Retraction (scrolling up): card drops below horizon with hysteresis
-        else if (cardCurrentTop > retractThreshold) {
+        } else if (i > 0 && currentTop > retractThreshold) {
           if (item.formed) {
             item.formed = false;
-            item.card.classList.remove('card-formed', 'card-forming');
-            if (item.card._cancelHover) {
-              item.card._cancelHover();
-            } else {
-              if (item.inner) {
-                item.inner.classList.remove('tilting');
-                item.inner.style.transform = '';
-              }
-              if (item.arm) {
-                item.arm.classList.remove('stretching');
-                item.arm.style.transform = '';
-              }
-            }
+            item.chapter.classList.remove('card-formed');
           }
         }
       }
@@ -3716,196 +3738,61 @@ document.addEventListener('DOMContentLoaded', () => {
     updateScrollFormation();
   }
 
-  // Interactive 3D card tilt with fluid inertial physics & dynamic stretching branch arm
-  function bindCardTiltPhysics(card, isLeftCol, armSelector, nodeSelector, innerSelector) {
-    const cardInner = card.querySelector(innerSelector);
-    const arm = card.querySelector(armSelector);
-    const node = card.querySelector(nodeSelector);
-    if (!cardInner || !arm || !node) return;
+  // Unified Zero-Layout-Thrash Spotlight Border Tracker for all Bento Cards
+  (function initSpotlightCards() {
+    const cards = document.querySelectorAll('.bento-card');
+    if (!cards.length) return;
+    if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return;
 
-    let isHovered = false;
-    let rafId = null;
+    let activeCard = null;
+    let activeRect = null;
+    let pendingX = 0;
+    let pendingY = 0;
+    let spotlightRaf = null;
 
-    let targetTiltX = 0;
-    let targetTiltY = 0;
-    let targetTranslateY = 0;
-
-    let currentTiltX = 0;
-    let currentTiltY = 0;
-    let currentTranslateY = 0;
-
-    let baseArmWidth = 0;
-    const getBaseArmWidth = () => {
-      if (!baseArmWidth) {
-        const w = parseFloat(window.getComputedStyle(arm).width);
-        baseArmWidth = (w && w > 10) ? w : (card.classList.contains('skills-category-card') ? 36.8 : 60);
-      }
-      return baseArmWidth;
+    const flushSpotlight = () => {
+      spotlightRaf = null;
+      if (!activeCard || !activeRect) return;
+      activeCard.style.setProperty('--mx', `${(pendingX - activeRect.left).toFixed(1)}px`);
+      activeCard.style.setProperty('--my', `${(pendingY - activeRect.top).toFixed(1)}px`);
     };
 
-    let lastPhysTime = 0;
-    const LERP_SPEED = 11; // Frame-rate independent inertial damping (60Hz-144Hz+)
+    cards.forEach(card => {
+      card.addEventListener('mouseenter', () => {
+        if (isUserScrolling) return;
+        activeCard = card;
+        activeRect = card.getBoundingClientRect();
+      }, { passive: true });
 
-    const updatePhysics = (now) => {
-      const dtSec = lastPhysTime ? Math.min((now - lastPhysTime) / 1000, 0.05) : (1 / 60);
-      lastPhysTime = now;
-      const lerp = 1 - Math.exp(-LERP_SPEED * dtSec);
+      card.addEventListener('mousemove', (e) => {
+        if (isUserScrolling) return;
+        if (activeCard !== card || !activeRect) {
+          activeCard = card;
+          activeRect = card.getBoundingClientRect();
+        }
+        pendingX = e.clientX;
+        pendingY = e.clientY;
+        if (!spotlightRaf) {
+          spotlightRaf = requestAnimationFrame(flushSpotlight);
+        }
+      }, { passive: true });
 
-      currentTiltX += (targetTiltX - currentTiltX) * lerp;
-      currentTiltY += (targetTiltY - currentTiltY) * lerp;
-      currentTranslateY += (targetTranslateY - currentTranslateY) * lerp;
+      card.addEventListener('mouseleave', () => {
+        if (activeCard === card) {
+          activeCard = null;
+          activeRect = null;
+        }
+      }, { passive: true });
+    });
 
-      if (!isHovered && 
-          Math.abs(currentTiltX) < 0.04 && 
-          Math.abs(currentTiltY) < 0.04 && 
-          Math.abs(currentTranslateY) < 0.04) {
-        currentTiltX = 0;
-        currentTiltY = 0;
-        currentTranslateY = 0;
-        cardInner.style.transform = '';
-        arm.style.transform = '';
-        cardInner.classList.remove('tilting');
-        arm.classList.remove('stretching');
-        card.classList.remove('card-hovered');
-        lastPhysTime = 0;
-        rafId = null;
-        return;
-      }
-
-      cardInner.style.transform = `translate3d(0, ${currentTranslateY.toFixed(2)}px, 0) perspective(850px) rotateX(${currentTiltX.toFixed(2)}deg) rotateY(${currentTiltY.toFixed(2)}deg)`;
-
-      // Pure GPU compositor tracking: zero layout writes, zero scroll desynchronization
-      const bw = getBaseArmWidth();
-      const dy = Math.max(-12, Math.min(12, currentTranslateY));
-      const dist = Math.hypot(bw, dy);
-      const reachDist = Math.max(bw - 1, Math.min(bw + 6, dist));
-      const scaleX = reachDist / bw;
-
-      let angle;
-      if (isLeftCol) {
-        // Pivot at node on right edge; left end tilts up with lifted card
-        angle = Math.atan2(-dy, bw) * (180 / Math.PI);
-      } else {
-        // Pivot at node on left edge; right end tilts up with lifted card
-        angle = Math.atan2(dy, bw) * (180 / Math.PI);
-      }
-      const safeAngle = Math.max(-10, Math.min(10, angle));
-
-      arm.style.transform = `rotate(${safeAngle.toFixed(2)}deg) scaleX(${scaleX.toFixed(4)})`;
-
-      rafId = requestAnimationFrame(updatePhysics);
-    };
-
-    const startPhysics = () => {
-      cardInner.classList.add('tilting');
-      arm.classList.add('stretching');
-      card.classList.add('card-hovered');
-
-      if (!rafId) {
-        lastPhysTime = 0;
-        rafId = requestAnimationFrame(updatePhysics);
-      }
-    };
-
-    let cachedRect = null;
-
-    card._cancelHover = () => {
-      isHovered = false;
-      cachedRect = null;
-      lastPhysTime = 0;
-      activeHoveredCards.delete(card);
-      if (rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
-      }
-      currentTiltX = 0;
-      currentTiltY = 0;
-      currentTranslateY = 0;
-      targetTiltX = 0;
-      targetTiltY = 0;
-      targetTranslateY = 0;
-      cardInner.classList.remove('tilting');
-      arm.classList.remove('stretching');
-      card.classList.remove('card-hovered');
-      cardInner.style.transform = '';
-      arm.style.transform = '';
-    };
-
-    const canInteract = () => {
-      if (window.innerWidth <= 860) return false;
-      if (isUserScrolling) return false;
-      if (card.classList.contains('masonry-card')) {
-        return card.classList.contains('card-formed');
-      }
-      if (card.classList.contains('skills-category-card')) {
-        return threadMasonryWrapper && 
-               threadMasonryWrapper.classList.contains('skills-mode-active') && 
-               !threadMasonryWrapper.classList.contains('skills-retracting');
-      }
-      return true;
-    };
-
-    card.addEventListener('mouseenter', () => {
-      if (!canInteract()) return;
-      cachedRect = card.getBoundingClientRect();
-      isHovered = true;
-      activeHoveredCards.add(card);
-      startPhysics();
-    }, { passive: true });
-
-    card.addEventListener('mousemove', e => {
-      if (!canInteract()) {
-        if (isHovered) card._cancelHover();
-        return;
-      }
-      isHovered = true;
-      activeHoveredCards.add(card);
-
-      if (!cachedRect) {
-        cachedRect = card.getBoundingClientRect();
-      }
-      const halfW = cachedRect.width / 2;
-      const halfH = cachedRect.height / 2;
-      const x = Math.max(-1, Math.min(1, (e.clientX - (cachedRect.left + halfW)) / halfW));
-      const y = Math.max(-1, Math.min(1, (e.clientY - (cachedRect.top + halfH)) / halfH));
-
-      targetTiltX = y * -7;
-      targetTiltY = x * 7;
-      targetTranslateY = -8 - (Math.abs(x) + Math.abs(y)) * 2;
-
-      startPhysics();
-    }, { passive: true });
-
-    card.addEventListener('mouseleave', () => {
-      isHovered = false;
-      cachedRect = null;
-      activeHoveredCards.delete(card);
-      targetTiltX = 0;
-      targetTiltY = 0;
-      targetTranslateY = 0;
+    window.addEventListener('scroll', () => {
+      activeRect = null;
     }, { passive: true });
 
     window.addEventListener('resize', () => {
-      baseArmWidth = 0;
-      cachedRect = null;
-      card._cancelHover();
+      activeRect = null;
     }, { passive: true });
-  }
-
-  // Bind Main Timeline cards
-  const masonryCards = document.querySelectorAll('.masonry-card');
-  masonryCards.forEach(card => {
-    const isLeftCol = card.closest('.left-col') !== null;
-    bindCardTiltPhysics(card, isLeftCol, '.card-branch-arm', '.card-branch-node', '.card-interactive');
-  });
-
-  // Bind Skills Sub-Thread Category Cards
-  const skillsCategoryCards = document.querySelectorAll('.skills-category-card');
-  skillsCategoryCards.forEach((card, index) => {
-    // Odd items (index 0, 2, 4) in left col, even items (index 1, 3, 5) in right col
-    const isLeftCol = (index % 2 === 0);
-    bindCardTiltPhysics(card, isLeftCol, '.category-branch-arm', '.category-branch-node', '.category-card-inner');
-  });
+  })();
 });
 </script>
 </body>
