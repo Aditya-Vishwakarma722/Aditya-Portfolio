@@ -1430,170 +1430,50 @@
   /* FOOTER */
   footer { text-align: center; padding: 2.5rem; color: var(--text-secondary); font-size: 0.82rem; border-top: 1px solid var(--glass-border); margin-top: 2rem; }
 
-  /* ── 0. OPENING DISSOLVE TRANSITION (Smooth parting & exit of non-skills chapters) ── */
-  .thread-masonry-wrapper.skills-opening .timeline-chapter:not(#chapter-skills) {
+  /* ── 0. OPENING DISSOLVE TRANSITION (Smooth parting & exit of timeline chapters) ── */
+  .thread-masonry-wrapper.skills-opening .timeline-chapter {
     opacity: 0 !important;
-    transform: translate3d(0, 18px, 0) scale(0.97) !important;
-    transition: opacity 0.28s cubic-bezier(0.4, 0, 0.2, 1), transform 0.32s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    transform: translate3d(0, 14px, 0) scale(0.98) !important;
+    transition: opacity 0.24s cubic-bezier(0.4, 0, 0.2, 1), transform 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
     pointer-events: none !important;
   }
   .thread-masonry-wrapper.skills-opening .thread-spine-track,
   .thread-masonry-wrapper.skills-opening .thread-spine-fill,
   .thread-masonry-wrapper.skills-opening .thread-spine-head,
   .thread-masonry-wrapper.skills-opening .thread-start-node,
-  .thread-masonry-wrapper.skills-opening .thread-end-node,
-  .thread-masonry-wrapper.skills-opening #chapter-skills .chapter-rail,
-  .thread-masonry-wrapper.skills-opening #chapter-skills .chapter-node {
+  .thread-masonry-wrapper.skills-opening .thread-end-node {
     opacity: 0 !important;
-    transition: opacity 0.22s ease !important;
-  }
-  .thread-masonry-wrapper.skills-opening #skills-element-box {
-    border-color: var(--ac3) !important;
-    box-shadow: 0 0 36px rgba(0, 255, 209, 0.35), 0 8px 32px rgba(0, 0, 0, 0.75) !important;
-    transition: border-color 0.28s ease, box-shadow 0.28s ease !important;
+    transition: opacity 0.2s ease !important;
   }
   .skills-explore-btn.btn-pulse {
-    animation: btnPulseGlow 0.45s ease;
+    animation: btnPulseGlow 0.38s ease;
   }
   @keyframes btnPulseGlow {
     0% { transform: scale(1); }
-    50% { transform: scale(1.03); box-shadow: 0 0 20px var(--ac3); }
+    50% { transform: scale(1.02); box-shadow: 0 0 18px rgba(0, 255, 209, 0.35); }
     100% { transform: scale(1); }
   }
 
-  /* ── 1. ACTIVE SUB-THREAD MODE ── */
+  /* ── 1. ACTIVE SUB-TIMELINE MODE (Spacious Minimal Full-Width Editorial Layout) ── */
   .thread-masonry-wrapper.skills-mode-active {
     display: flex;
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 2.5rem;
+    flex-direction: column;
     position: relative;
+    padding-top: 0;
   }
-
-  /* Main Spine shifts left */
+  .thread-masonry-wrapper.skills-mode-active .timeline-chapter,
   .thread-masonry-wrapper.skills-mode-active .thread-spine-track,
   .thread-masonry-wrapper.skills-mode-active .thread-spine-fill,
   .thread-masonry-wrapper.skills-mode-active .thread-spine-head,
   .thread-masonry-wrapper.skills-mode-active .thread-start-node,
   .thread-masonry-wrapper.skills-mode-active .thread-end-node {
-    left: 10px !important;
-    transition: none !important;
-  }
-
-  /* Hide other chapters in active mode */
-  .thread-masonry-wrapper.skills-mode-active .timeline-chapter:not(#chapter-skills) {
     display: none !important;
   }
 
-  /* The Root Anchor Element (#chapter-skills -> #skills-element-box) */
-  .thread-masonry-wrapper.skills-mode-active #chapter-skills {
-    display: block;
-    width: 330px;
-    flex-shrink: 0;
-    margin-left: 1.5rem;
-    order: 1;
-    position: sticky;
-    top: 5.5rem;
-    z-index: 10;
-  }
-  .thread-masonry-wrapper.skills-mode-active #chapter-skills .chapter-rail,
-  .thread-masonry-wrapper.skills-mode-active #chapter-skills .chapter-node {
-    display: none !important;
-  }
-  .thread-masonry-wrapper.skills-mode-active #chapter-skills .chapter-stage {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-  .thread-masonry-wrapper.skills-mode-active #skills-element-box {
-    border-color: rgba(136, 170, 255, 0.55);
-    background: rgba(16, 22, 46, 0.94);
-    box-shadow: 0 0 28px rgba(136, 170, 255, 0.25), 0 12px 32px rgba(0, 0, 0, 0.7);
-    animation: skillsBoxDock 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  }
-  .thread-masonry-wrapper.skills-mode-active #skills-element-box .bento-skills-grid {
-    grid-template-columns: 1fr;
-    gap: 0.65rem;
-  }
-  @keyframes skillsBoxDock {
-    0% {
-      opacity: 0.8;
-      transform: translateX(-16px);
-    }
-    100% {
-      opacity: 1;
-      transform: translateX(0);
-    }
-  }
-
-  /* Tab Bridge Port right on #skills-element-box */
-  .skills-tab-bridge-connector {
-    position: absolute;
-    top: 3.2rem;
-    right: 0;
-    pointer-events: none;
-    z-index: 4;
-  }
-  .tab-bridge-node {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: #ffffff;
-    border: 2px solid var(--ac3);
-    box-shadow: 0 0 12px var(--ac3);
-    transform: translate(50%, -50%) scale(0);
-    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1) 0s;
-  }
-  .thread-masonry-wrapper.skills-mode-active .tab-bridge-node {
-    transform: translate(50%, -50%) scale(1);
-    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1) 0.04s;
-  }
-
-  /* Glowing Bridge Thread physically constructing outward from the tab */
-  .skills-bridge-thread {
-    position: absolute;
-    top: 3.2rem;
-    left: -2.5rem;
-    width: 2.5rem;
-    height: 2px;
-    background: linear-gradient(90deg, var(--ac), var(--ac3));
-    box-shadow: 0 0 10px var(--ac3);
-    z-index: 4;
-    pointer-events: none;
-    transform-origin: left center;
-    transform: scaleX(0);
-    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1) 0s;
-  }
-  .thread-masonry-wrapper.skills-mode-active .skills-bridge-thread {
-    transform: scaleX(1);
-    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0.02s;
-  }
-  .bridge-traveling-bead {
-    position: absolute;
-    top: 50%;
-    left: 0;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #ffffff;
-    box-shadow: 0 0 12px #ffffff, 0 0 18px var(--ac3);
-    transform: translate(-50%, -50%);
-    opacity: 0;
-  }
-  .thread-masonry-wrapper.skills-mode-active .bridge-traveling-bead {
-    animation: bridgeTravel 0.36s cubic-bezier(0.16, 1, 0.3, 1) 0.02s forwards;
-  }
-  @keyframes bridgeTravel {
-    0% { left: 0%; opacity: 1; transform: translate(-50%, -50%) scale(0.6); }
-    80% { left: 100%; opacity: 1; transform: translate(-50%, -50%) scale(1.3); }
-    100% { left: 100%; opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
-  }
-
-  /* The Sub-Thread Container & Canvas */
+  /* The Minimal Sub-Timeline Container */
   .skills-subthread-system {
     display: none;
-    flex: 1 1 0%;
-    min-width: 0;
-    order: 2;
+    width: 100%;
     position: relative;
   }
   .thread-masonry-wrapper.skills-mode-active .skills-subthread-system {
@@ -1601,39 +1481,35 @@
     flex-direction: column;
   }
 
-  /* Sub-Thread Header & Controls */
+  /* Sub-Timeline Header & Controls */
   .skills-tree-header {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-end;
     flex-wrap: wrap;
     gap: 1.1rem;
-    padding-bottom: 1.2rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    margin-bottom: 1.5rem;
+    padding-bottom: 1.35rem;
+    border-bottom: 1px solid rgba(136, 170, 255, 0.14);
+    margin-bottom: 2rem;
     opacity: 0;
-    transform: translateY(-16px);
+    transform: translate3d(0, -10px, 0);
     transition: opacity 0.25s ease 0s, transform 0.25s ease 0s;
   }
   .thread-masonry-wrapper.skills-mode-active .skills-tree-header {
     opacity: 1;
-    transform: translateY(0);
-    transition: opacity 0.4s ease 0.06s, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.06s;
+    transform: translate3d(0, 0, 0);
+    transition: opacity 0.36s ease 0.04s, transform 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.04s;
   }
   .skills-tree-badge {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.68rem;
+    font-size: 0.65rem;
     color: var(--ac3);
-    background: rgba(0, 255, 209, 0.08);
-    border: 1px solid rgba(0, 255, 209, 0.3);
-    padding: 0.2rem 0.65rem;
-    border-radius: 999px;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    margin-bottom: 0.4rem;
+    margin-bottom: 0.35rem;
   }
   .tree-live-dot {
     width: 6px;
@@ -1641,7 +1517,7 @@
     border-radius: 50%;
     background: var(--ac3);
     box-shadow: 0 0 8px var(--ac3);
-    animation: livePulse 2s infinite;
+    animation: livePulse 2.2s infinite;
   }
   @keyframes livePulse {
     0%, 100% { opacity: 1; transform: scale(1); }
@@ -1649,10 +1525,15 @@
   }
   .skills-tree-title {
     font-family: 'Raleway', sans-serif;
-    font-size: 1.35rem;
+    font-size: 1.45rem;
     font-weight: 800;
     color: #ffffff;
     letter-spacing: -0.02em;
+  }
+  .skills-tree-sub {
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    margin-top: 0.25rem;
   }
   .skills-tree-actions {
     display: flex;
@@ -1663,23 +1544,22 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.45rem 1.05rem;
+    padding: 0.5rem 1.1rem;
     border-radius: 999px;
-    background: linear-gradient(135deg, rgba(22, 28, 56, 0.95) 0%, rgba(12, 34, 40, 0.95) 100%);
-    border: 1px solid rgba(136, 170, 255, 0.4);
+    background: rgba(16, 20, 38, 0.88);
+    border: 1px solid rgba(136, 170, 255, 0.3);
     color: #ffffff;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     font-weight: 600;
     letter-spacing: 0.04em;
     cursor: pointer;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4), 0 0 12px rgba(136, 170, 255, 0.15);
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .skills-tree-return-btn:hover {
     border-color: var(--ac3);
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.6), 0 0 18px rgba(0, 255, 209, 0.3);
-    transform: translateY(-1px);
+    background: rgba(18, 28, 48, 0.96);
+    transform: translate3d(0, -1px, 0);
     color: var(--ac3);
   }
   .skills-tree-return-btn:hover .return-arrow {
@@ -1690,39 +1570,38 @@
     font-size: 0.9rem;
   }
 
-  /* Sub-Thread Central Spine Path */
+  /* Minimal Left-Rail Sub-Timeline Canvas */
   .skills-tree-canvas {
     position: relative;
-    padding: 1rem 0;
+    padding: 0.5rem 0 1rem;
   }
   .skills-tree-spine-track {
     position: absolute;
-    left: 50%;
+    left: 220px;
     top: 0;
     bottom: 0;
-    width: 2px;
+    width: 1.5px;
     transform: translateX(-50%);
-    background: rgba(0, 255, 209, 0.15);
-    box-shadow: 0 0 8px rgba(0, 255, 209, 0.1);
+    background: linear-gradient(180deg, rgba(136, 170, 255, 0.05) 0%, rgba(136, 170, 255, 0.16) 15%, rgba(136, 170, 255, 0.16) 85%, rgba(136, 170, 255, 0.05) 100%);
     z-index: 1;
     pointer-events: none;
   }
   .skills-tree-spine-fill {
     position: absolute;
-    left: 50%;
+    left: 220px;
     top: 0;
-    width: 2.5px;
+    width: 2px;
     height: 100%;
     transform-origin: top center;
     transform: translate3d(-50%, 0, 0) scaleY(0);
     background: linear-gradient(
       180deg,
-      rgba(136, 170, 255, 0.4) 0%,
-      var(--ac) 25%,
-      var(--ac3) 65%,
+      rgba(136, 170, 255, 0.25) 0%,
+      var(--ac) 35%,
+      var(--ac3) 78%,
       #ffffff 100%
     );
-    box-shadow: 0 0 12px rgba(0, 255, 209, 0.5), 0 0 22px rgba(136, 170, 255, 0.3);
+    box-shadow: 0 0 10px rgba(0, 255, 209, 0.38);
     z-index: 2;
     pointer-events: none;
     will-change: transform;
@@ -1730,278 +1609,147 @@
   }
   .thread-masonry-wrapper.skills-mode-active .skills-tree-spine-fill {
     transform: translate3d(-50%, 0, 0) scaleY(1);
-    transition: transform 0.58s cubic-bezier(0.2, 0.9, 0.3, 1) 0.08s;
+    transition: transform 0.55s cubic-bezier(0.2, 0.9, 0.3, 1) 0.06s;
   }
   .skills-tree-spine-top,
   .skills-tree-spine-bottom {
     position: absolute;
-    left: 50%;
+    left: 220px;
     transform: translateX(-50%) scale(0);
-    width: 9px;
-    height: 9px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
-    background: #ffffff;
-    box-shadow: 0 0 10px #ffffff, 0 0 18px var(--ac3);
+    background: #090a12;
+    border: 1.5px solid var(--ac3);
+    box-shadow: 0 0 10px rgba(0, 255, 209, 0.45);
     z-index: 3;
-    transition: transform 0.2s ease 0s;
+    transition: transform 0.25s ease 0s;
   }
   .skills-tree-spine-top { top: -4px; }
   .skills-tree-spine-bottom { bottom: -4px; }
   .thread-masonry-wrapper.skills-mode-active .skills-tree-spine-top {
     transform: translateX(-50%) scale(1);
-    animation: spineTopSurge 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.06s forwards;
-  }
-  @keyframes spineTopSurge {
-    0% { transform: translateX(-50%) scale(0); box-shadow: 0 0 0 0 rgba(0, 255, 209, 0.9); }
-    50% { transform: translateX(-50%) scale(1.5); box-shadow: 0 0 24px 6px rgba(0, 255, 209, 0.7); }
-    100% { transform: translateX(-50%) scale(1); box-shadow: 0 0 10px 2px var(--ac3); }
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) 0.05s;
   }
   .thread-masonry-wrapper.skills-mode-active .skills-tree-spine-bottom {
     transform: translateX(-50%) scale(1);
-    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) 0.65s;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) 0.55s;
   }
 
-  /* Categories 2-Column Grid with Branching Threads */
+  /* Spacious Single-Stack Editorial Category Rows */
   .skills-categories-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 1.65rem 3.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
     position: relative;
     z-index: 3;
   }
   .skills-category-card {
     position: relative;
-    min-width: 0;
-    opacity: 0;
-    transform: translateY(48px) scale(0.84);
-    will-change: transform, opacity;
-    transition: opacity 0.25s ease 0s, transform 0.25s ease 0s;
-  }
-
-  .category-card-inner {
-    border-radius: var(--radius);
-    padding: 1.3rem 1.4rem;
-    border: 1px solid rgba(136, 170, 255, 0.17);
-    background: rgba(10, 12, 24, 0.88);
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
-    contain: layout style paint;
-    transition: border-color 0.22s ease, background-color 0.22s ease;
-  }
-  .category-meta {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 2.25rem;
     align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 0.75rem;
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+    will-change: transform, opacity;
+    transition: opacity 0.22s ease 0s, transform 0.22s ease 0s;
+  }
+  .category-rail {
+    padding-right: 1.9rem;
+    text-align: right;
   }
   .category-num {
+    display: block;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.65rem;
+    font-size: 0.63rem;
     letter-spacing: 0.14em;
     color: var(--ac3);
     font-weight: 600;
-  }
-  .category-pill {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.62rem;
-    padding: 0.16rem 0.48rem;
-    border-radius: 5px;
-    background: rgba(136, 170, 255, 0.06);
-    border: 1px solid rgba(136, 170, 255, 0.18);
-    color: #9fb4df;
-    font-weight: 500;
+    margin-bottom: 0.22rem;
+    text-transform: uppercase;
   }
   .category-title {
-    font-size: 1.08rem;
-    font-weight: 700;
+    font-family: 'Raleway', sans-serif;
+    font-size: 1.06rem;
+    font-weight: 800;
     color: #ffffff;
-    margin-bottom: 0.85rem;
     letter-spacing: -0.01em;
+    line-height: 1.25;
   }
-  .skills-category-card:hover .category-card-inner {
-    border-color: var(--ac);
-    background: rgba(18, 22, 44, 0.88);
-    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6), 0 0 20px rgba(136, 170, 255, 0.2);
-  }
-  .skills-category-card .card-interactive.tilting {
-    transition: box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease !important;
-  }
-  .skills-category-card .category-branch-arm.stretching {
-    transition: none !important;
+  .category-sub {
+    font-size: 0.74rem;
+    color: var(--text-secondary);
+    margin-top: 0.2rem;
+    opacity: 0.8;
   }
 
-  /* Joint Attachment for Category Cards */
-  .skills-categories-grid .skills-category-card:nth-child(odd) .card-branch-joint {
-    right: 0;
-    left: auto;
-    top: 2rem;
-  }
-  .skills-categories-grid .skills-category-card:nth-child(even) .card-branch-joint {
-    left: 0;
-    right: auto;
-    top: 2rem;
-  }
-
-  /* Branch Arms for Category Cards */
-  .category-branch-arm {
-    position: absolute;
-    top: 2rem;
-    height: 2px;
-    z-index: 2;
-    pointer-events: none;
-    transform: scaleX(0);
-    opacity: 0;
-    transition: transform 0.2s ease 0s, opacity 0.2s ease 0s;
-  }
+  /* Minimal Rail Node */
   .category-branch-node {
     position: absolute;
-    top: 2rem;
-    width: 12px;
-    height: 12px;
+    left: 220px;
+    top: 50%;
+    width: 10px;
+    height: 10px;
     border-radius: 50%;
-    background: #0a0a12;
-    border: 2px solid var(--ac3);
-    box-shadow: 0 0 8px rgba(0, 255, 209, 0.6);
+    background: #090a12;
+    border: 1.5px solid rgba(136, 170, 255, 0.4);
+    transform: translate3d(-50%, -50%, 0) scale(0);
     z-index: 4;
     display: flex;
     align-items: center;
     justify-content: center;
     pointer-events: none;
-    opacity: 0;
-    transition: transform 0.2s ease 0s, opacity 0.2s ease 0s;
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
   }
   .category-branch-node::after {
     content: '';
     width: 4px;
     height: 4px;
     border-radius: 50%;
-    background: var(--ac);
+    background: var(--ac3);
+    opacity: 0.85;
+  }
+  .thread-masonry-wrapper.skills-mode-active .category-branch-node {
+    transform: translate3d(-50%, -50%, 0) scale(1);
+    border-color: var(--ac3);
+  }
+  .skills-category-card:hover .category-branch-node {
+    transform: translate3d(-50%, -50%, 0) scale(1.25);
+    box-shadow: 0 0 12px rgba(0, 255, 209, 0.55);
   }
 
-  /* Left column categories (1, 3, 5): arm points rightward to center spine */
-  .skills-categories-grid .skills-category-card:nth-child(odd) .category-branch-arm {
-    right: -1.6rem;
-    width: 1.6rem;
-    background: linear-gradient(90deg, rgba(136, 170, 255, 0.2), var(--ac3));
-    transform-origin: 100% 50%;
-    box-shadow: 0 0 6px rgba(0, 255, 209, 0.35);
+  .category-card-inner {
+    padding: 1.25rem 1.5rem;
+    border-radius: 14px;
   }
-  .skills-categories-grid .skills-category-card:nth-child(odd) .category-branch-node {
-    right: -1.6rem;
-    transform: translate(50%, -50%) scale(0);
+  .category-card-inner .skills-tags {
+    gap: 0.52rem;
   }
 
-  /* Right column categories (2, 4, 6): arm points leftward to center spine */
-  .skills-categories-grid .skills-category-card:nth-child(even) .category-branch-arm {
-    left: -1.6rem;
-    width: 1.6rem;
-    background: linear-gradient(90deg, var(--ac3), rgba(136, 170, 255, 0.2));
-    transform-origin: 0% 50%;
-    box-shadow: 0 0 6px rgba(0, 255, 209, 0.35);
-  }
-  .skills-categories-grid .skills-category-card:nth-child(even) .category-branch-node {
-    left: -1.6rem;
-    transform: translate(-50%, -50%) scale(0);
-  }
+  /* Smooth Crisp Staggered Entrance (Rows 1..6) */
+  .thread-masonry-wrapper.skills-mode-active .skills-category-card:nth-child(1) { opacity: 1; transform: translate3d(0, 0, 0); transition: opacity 0.34s ease 0.08s, transform 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.08s; }
+  .thread-masonry-wrapper.skills-mode-active .skills-category-card:nth-child(2) { opacity: 1; transform: translate3d(0, 0, 0); transition: opacity 0.34s ease 0.13s, transform 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.13s; }
+  .thread-masonry-wrapper.skills-mode-active .skills-category-card:nth-child(3) { opacity: 1; transform: translate3d(0, 0, 0); transition: opacity 0.34s ease 0.18s, transform 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.18s; }
+  .thread-masonry-wrapper.skills-mode-active .skills-category-card:nth-child(4) { opacity: 1; transform: translate3d(0, 0, 0); transition: opacity 0.34s ease 0.23s, transform 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.23s; }
+  .thread-masonry-wrapper.skills-mode-active .skills-category-card:nth-child(5) { opacity: 1; transform: translate3d(0, 0, 0); transition: opacity 0.34s ease 0.28s, transform 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.28s; }
+  .thread-masonry-wrapper.skills-mode-active .skills-category-card:nth-child(6) { opacity: 1; transform: translate3d(0, 0, 0); transition: opacity 0.34s ease 0.33s, transform 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.33s; }
 
-  /* ── STAGGERED POP-UP FORMATION SEQUENCE (LIVELY SPRING BLOOM) ── */
-  /* Tier 1: Cards 1 & 2 (Languages, Backend) */
-  .thread-masonry-wrapper.skills-mode-active .skills-category-card:nth-child(1),
-  .thread-masonry-wrapper.skills-mode-active .skills-category-card:nth-child(2) {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    transition: transform 0.58s cubic-bezier(0.2, 1.25, 0.35, 1) 0.16s,
-                opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1) 0.16s;
-  }
-  .thread-masonry-wrapper.skills-mode-active .skills-category-card:nth-child(1) .category-branch-arm,
-  .thread-masonry-wrapper.skills-mode-active .skills-category-card:nth-child(2) .category-branch-arm {
-    transform: scaleX(1);
-    opacity: 1;
-    transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.14s, opacity 0.22s ease 0.14s;
-  }
-  .thread-masonry-wrapper.skills-mode-active .skills-category-card:nth-child(1) .category-branch-node {
-    transform: translate(50%, -50%) scale(1);
-    opacity: 1;
-    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) 0.12s, opacity 0.2s ease 0.12s;
-  }
-  .thread-masonry-wrapper.skills-mode-active .skills-category-card:nth-child(2) .category-branch-node {
-    transform: translate(-50%, -50%) scale(1);
-    opacity: 1;
-    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) 0.12s, opacity 0.2s ease 0.12s;
-  }
-
-  /* Tier 2: Cards 3 & 4 (Databases, Core CS) */
-  .thread-masonry-wrapper.skills-mode-active .skills-category-card:nth-child(3),
-  .thread-masonry-wrapper.skills-mode-active .skills-category-card:nth-child(4) {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    transition: transform 0.58s cubic-bezier(0.2, 1.25, 0.35, 1) 0.32s,
-                opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1) 0.32s;
-  }
-  .thread-masonry-wrapper.skills-mode-active .skills-category-card:nth-child(3) .category-branch-arm,
-  .thread-masonry-wrapper.skills-mode-active .skills-category-card:nth-child(4) .category-branch-arm {
-    transform: scaleX(1);
-    opacity: 1;
-    transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.30s, opacity 0.22s ease 0.30s;
-  }
-  .thread-masonry-wrapper.skills-mode-active .skills-category-card:nth-child(3) .category-branch-node {
-    transform: translate(50%, -50%) scale(1);
-    opacity: 1;
-    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) 0.28s, opacity 0.2s ease 0.28s;
-  }
-  .thread-masonry-wrapper.skills-mode-active .skills-category-card:nth-child(4) .category-branch-node {
-    transform: translate(-50%, -50%) scale(1);
-    opacity: 1;
-    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) 0.28s, opacity 0.2s ease 0.28s;
-  }
-
-  /* Tier 3: Cards 5 & 6 (Tools, Creative 3D) */
-  .thread-masonry-wrapper.skills-mode-active .skills-category-card:nth-child(5),
-  .thread-masonry-wrapper.skills-mode-active .skills-category-card:nth-child(6) {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    transition: transform 0.58s cubic-bezier(0.2, 1.25, 0.35, 1) 0.48s,
-                opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1) 0.48s;
-  }
-  .thread-masonry-wrapper.skills-mode-active .skills-category-card:nth-child(5) .category-branch-arm,
-  .thread-masonry-wrapper.skills-mode-active .skills-category-card:nth-child(6) .category-branch-arm {
-    transform: scaleX(1);
-    opacity: 1;
-    transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.46s, opacity 0.22s ease 0.46s;
-  }
-  .thread-masonry-wrapper.skills-mode-active .skills-category-card:nth-child(5) .category-branch-node {
-    transform: translate(50%, -50%) scale(1);
-    opacity: 1;
-    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) 0.44s, opacity 0.2s ease 0.44s;
-  }
-  .thread-masonry-wrapper.skills-mode-active .skills-category-card:nth-child(6) .category-branch-node {
-    transform: translate(-50%, -50%) scale(1);
-    opacity: 1;
-    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) 0.44s, opacity 0.2s ease 0.44s;
-  }
-
-  /* ── 2. RETRACTING STATE (Smooth reverse on return) ── */
+  /* ── 2. RETRACTING STATE (Clean reverse on return) ── */
   .thread-masonry-wrapper.skills-retracting .skills-category-card,
-  .thread-masonry-wrapper.skills-retracting .category-branch-arm,
   .thread-masonry-wrapper.skills-retracting .category-branch-node,
   .thread-masonry-wrapper.skills-retracting .skills-tree-spine-fill,
   .thread-masonry-wrapper.skills-retracting .skills-tree-spine-top,
   .thread-masonry-wrapper.skills-retracting .skills-tree-spine-bottom,
-  .thread-masonry-wrapper.skills-retracting .skills-bridge-thread,
-  .thread-masonry-wrapper.skills-retracting .tab-bridge-node,
   .thread-masonry-wrapper.skills-retracting .skills-tree-header {
-    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1) 0s, opacity 0.2s ease 0s !important;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1) 0s, opacity 0.18s ease 0s !important;
   }
   .thread-masonry-wrapper.skills-retracting .skills-category-card {
     opacity: 0 !important;
-    transform: translate3d(0, 24px, 0) scale(0.92) !important;
-  }
-  .thread-masonry-wrapper.skills-retracting .category-branch-arm {
-    transform: scaleX(0) !important;
-    opacity: 0 !important;
+    transform: translate3d(0, 14px, 0) !important;
   }
   .thread-masonry-wrapper.skills-retracting .category-branch-node {
-    transform: scale(0) !important;
+    transform: translate3d(-50%, -50%, 0) scale(0) !important;
     opacity: 0 !important;
   }
   .thread-masonry-wrapper.skills-retracting .skills-tree-spine-fill {
@@ -2009,22 +1757,16 @@
   }
   .thread-masonry-wrapper.skills-retracting .skills-tree-spine-top,
   .thread-masonry-wrapper.skills-retracting .skills-tree-spine-bottom {
-    transform: scale(0) !important;
-  }
-  .thread-masonry-wrapper.skills-retracting .skills-bridge-thread {
-    transform: scaleX(0) !important;
-  }
-  .thread-masonry-wrapper.skills-retracting .tab-bridge-node {
-    transform: translate(50%, -50%) scale(0) !important;
+    transform: translateX(-50%) scale(0) !important;
   }
   .thread-masonry-wrapper.skills-retracting .skills-tree-header {
     opacity: 0 !important;
-    transform: translate3d(0, -12px, 0) !important;
+    transform: translate3d(0, -10px, 0) !important;
   }
 
   /* ── 3. RESTORING STATE (Smooth fade and glide back for main timeline chapters) ── */
-  .thread-masonry-wrapper.skills-restoring .timeline-chapter:not(#chapter-skills) {
-    animation: timelineCardsRestore 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  .thread-masonry-wrapper.skills-restoring .timeline-chapter {
+    animation: timelineCardsRestore 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
   @keyframes timelineCardsRestore {
     0% {
@@ -2155,23 +1897,9 @@
     .hero-name .last {
       letter-spacing: -1.5px;
     }
-    /* Skills Mode Active on Tablet / Mobile */
+    /* Minimal Sub-Timeline on Tablet / Mobile */
     .thread-masonry-wrapper.skills-mode-active {
-      flex-direction: column !important;
-      gap: 1.8rem !important;
       padding-left: 0 !important;
-    }
-    .thread-masonry-wrapper.skills-mode-active #chapter-skills {
-      width: 100% !important;
-      margin-left: 0 !important;
-      position: static !important;
-    }
-    .skills-bridge-thread,
-    .skills-tab-bridge-connector {
-      display: none !important;
-    }
-    .skills-subthread-system {
-      width: 100% !important;
     }
     .skills-tree-header {
       flex-direction: column !important;
@@ -2180,43 +1908,32 @@
     }
     .skills-tree-actions {
       width: 100% !important;
-      justify-content: flex-end !important;
+      justify-content: flex-start !important;
     }
     .skills-categories-grid {
-      grid-template-columns: 1fr !important;
-      gap: 1.35rem !important;
-      padding-left: 1.8rem !important;
+      gap: 1.15rem !important;
+      padding-left: 1.75rem !important;
     }
     .skills-tree-spine-track,
-    .skills-tree-spine-fill {
-      left: 10px !important;
-    }
+    .skills-tree-spine-fill,
     .skills-tree-spine-top,
     .skills-tree-spine-bottom {
       left: 10px !important;
-      transform: none !important;
     }
-    .skills-category-card .category-branch-arm,
-    .skills-categories-grid .skills-category-card:nth-child(odd) .category-branch-arm,
-    .skills-categories-grid .skills-category-card:nth-child(even) .category-branch-arm {
-      left: -1.35rem !important;
-      right: auto !important;
-      width: 1.35rem !important;
-      transform-origin: 0% 50% !important;
-      background: linear-gradient(90deg, var(--ac3), rgba(136, 170, 255, 0.2)) !important;
+    .skills-category-card {
+      grid-template-columns: 1fr !important;
+      gap: 0.55rem !important;
     }
-    .skills-category-card .category-branch-node,
-    .skills-categories-grid .skills-category-card:nth-child(odd) .category-branch-node,
-    .skills-categories-grid .skills-category-card:nth-child(even) .category-branch-node {
-      left: -1.35rem !important;
-      right: auto !important;
+    .category-rail {
+      padding-right: 0 !important;
+      text-align: left !important;
     }
-    .thread-masonry-wrapper.skills-mode-active .skills-category-card .category-branch-node {
-      transform: translate(-50%, -50%) scale(1) !important;
+    .category-branch-node {
+      left: calc(-1.75rem + 10px) !important;
+      top: 0.65rem !important;
     }
-    .skills-categories-grid .skills-category-card .card-branch-joint {
-      left: 0 !important;
-      right: auto !important;
+    .category-card-inner {
+      padding: 1.1rem 1.2rem !important;
     }
   }
 
@@ -2639,9 +2356,6 @@
               <span class="arrow">→</span>
             </button>
           </div>
-          <div class="skills-tab-bridge-connector">
-            <div class="tab-bridge-node"></div>
-          </div>
         </div>
       </div>
 
@@ -2939,18 +2653,13 @@
         </div>
       </div>
 
-      <!-- ── SKILLS SUB-THREAD SYSTEM (Dynamic In-Timeline Neural Expansion) ── -->
+      <!-- ── SKILLS SUB-TIMELINE (Minimal Full-Width Editorial Stack) ── -->
       <div class="skills-subthread-system" id="skills-subthread-system" aria-hidden="true">
-        <!-- Connecting Bridge Thread from Root Element -->
-        <div class="skills-bridge-thread">
-          <div class="bridge-traveling-bead"></div>
-        </div>
-
-        <!-- Sub-Thread Canvas & Controls -->
         <div class="skills-tree-header">
           <div class="skills-tree-title-group">
-            <span class="skills-tree-badge"><span class="tree-live-dot"></span>Sub-Thread Active // Skills Matrix</span>
-            <h3 class="skills-tree-title">Core Competencies &amp; Technical Stack</h3>
+            <span class="skills-tree-badge"><span class="tree-live-dot"></span>03 // Sub-Timeline · Full Stack</span>
+            <h3 class="skills-tree-title">Technical Skills &amp; Core Stack</h3>
+            <p class="skills-tree-sub">Complete engineering stack across languages, frameworks, persistence, tooling, and 3D.</p>
           </div>
           <div class="skills-tree-actions">
             <button class="skills-tree-return-btn" id="return-from-skills-btn">
@@ -2960,26 +2669,22 @@
           </div>
         </div>
 
-        <!-- New Vertical Skills Thread Canvas -->
         <div class="skills-tree-canvas">
           <div class="skills-tree-spine-track"></div>
           <div class="skills-tree-spine-fill"></div>
           <div class="skills-tree-spine-top"></div>
           <div class="skills-tree-spine-bottom"></div>
 
-          <!-- Categories Grid with Multiple Connected Threads -->
           <div class="skills-categories-grid">
             <!-- 01 // LANGUAGES -->
             <div class="skills-category-card" data-category="lang">
-              <div class="category-branch-arm"></div>
-              <div class="category-branch-node"></div>
-              <div class="category-card-inner bento-card card-interactive">
-                <span class="card-branch-joint"></span>
-                <div class="category-meta">
-                  <span class="category-num">01 // LANGUAGES</span>
-                  <span class="category-pill">6 Technologies</span>
-                </div>
+              <div class="category-rail">
+                <span class="category-num">01 · Languages</span>
                 <h4 class="category-title">Programming Languages</h4>
+                <p class="category-sub">6 Technologies</p>
+              </div>
+              <div class="category-branch-node"></div>
+              <div class="category-card-inner bento-card">
                 <div class="skills-tags">
                   <span class="skill-tag lang"><span class="tag-pip"></span>Java</span>
                   <span class="skill-tag lang"><span class="tag-pip"></span>C</span>
@@ -2993,15 +2698,13 @@
 
             <!-- 02 // BACKEND & FRAMEWORKS -->
             <div class="skills-category-card" data-category="fw">
-              <div class="category-branch-arm"></div>
-              <div class="category-branch-node"></div>
-              <div class="category-card-inner bento-card card-interactive">
-                <span class="card-branch-joint"></span>
-                <div class="category-meta">
-                  <span class="category-num">02 // ARCHITECTURE</span>
-                  <span class="category-pill">Enterprise Backend</span>
-                </div>
+              <div class="category-rail">
+                <span class="category-num">02 · Architecture</span>
                 <h4 class="category-title">Backend &amp; Frameworks</h4>
+                <p class="category-sub">Enterprise Backend</p>
+              </div>
+              <div class="category-branch-node"></div>
+              <div class="category-card-inner bento-card">
                 <div class="skills-tags">
                   <span class="skill-tag fw"><span class="tag-pip"></span>Spring Boot</span>
                   <span class="skill-tag fw"><span class="tag-pip"></span>Spring MVC</span>
@@ -3015,15 +2718,13 @@
 
             <!-- 03 // DATABASES & DATA ACCESS -->
             <div class="skills-category-card" data-category="db">
-              <div class="category-branch-arm"></div>
-              <div class="category-branch-node"></div>
-              <div class="category-card-inner bento-card card-interactive">
-                <span class="card-branch-joint"></span>
-                <div class="category-meta">
-                  <span class="category-num">03 // PERSISTENCE</span>
-                  <span class="category-pill">SQL &amp; NoSQL</span>
-                </div>
+              <div class="category-rail">
+                <span class="category-num">03 · Persistence</span>
                 <h4 class="category-title">Databases &amp; Data Access</h4>
+                <p class="category-sub">SQL &amp; NoSQL</p>
+              </div>
+              <div class="category-branch-node"></div>
+              <div class="category-card-inner bento-card">
                 <div class="skills-tags">
                   <span class="skill-tag db"><span class="tag-pip"></span>MongoDB</span>
                   <span class="skill-tag db"><span class="tag-pip"></span>MySQL</span>
@@ -3037,15 +2738,13 @@
 
             <!-- 04 // CORE CS CONCEPTS -->
             <div class="skills-category-card" data-category="cs">
-              <div class="category-branch-arm"></div>
-              <div class="category-branch-node"></div>
-              <div class="category-card-inner bento-card card-interactive">
-                <span class="card-branch-joint"></span>
-                <div class="category-meta">
-                  <span class="category-num">04 // FOUNDATIONS</span>
-                  <span class="category-pill">Computer Science</span>
-                </div>
+              <div class="category-rail">
+                <span class="category-num">04 · Foundations</span>
                 <h4 class="category-title">Core CS Concepts</h4>
+                <p class="category-sub">Computer Science</p>
+              </div>
+              <div class="category-branch-node"></div>
+              <div class="category-card-inner bento-card">
                 <div class="skills-tags">
                   <span class="skill-tag cs"><span class="tag-pip"></span>Data Structures &amp; Algorithms</span>
                   <span class="skill-tag cs"><span class="tag-pip"></span>OOP</span>
@@ -3059,15 +2758,13 @@
 
             <!-- 05 // DEVELOPER TOOLS -->
             <div class="skills-category-card" data-category="tool">
-              <div class="category-branch-arm"></div>
-              <div class="category-branch-node"></div>
-              <div class="category-card-inner bento-card card-interactive">
-                <span class="card-branch-joint"></span>
-                <div class="category-meta">
-                  <span class="category-num">05 // WORKFLOW</span>
-                  <span class="category-pill">Tooling &amp; Systems</span>
-                </div>
+              <div class="category-rail">
+                <span class="category-num">05 · Workflow</span>
                 <h4 class="category-title">Developer Tools</h4>
+                <p class="category-sub">Tooling &amp; Systems</p>
+              </div>
+              <div class="category-branch-node"></div>
+              <div class="category-card-inner bento-card">
                 <div class="skills-tags">
                   <span class="skill-tag tool"><span class="tag-pip"></span>Git</span>
                   <span class="skill-tag tool"><span class="tag-pip"></span>GitHub</span>
@@ -3083,15 +2780,13 @@
 
             <!-- 06 // CREATIVE ASSETS -->
             <div class="skills-category-card" data-category="creative">
-              <div class="category-branch-arm"></div>
-              <div class="category-branch-node"></div>
-              <div class="category-card-inner bento-card card-interactive">
-                <span class="card-branch-joint"></span>
-                <div class="category-meta">
-                  <span class="category-num">06 // CREATIVE SUITE</span>
-                  <span class="category-pill">3D &amp; CGI</span>
-                </div>
+              <div class="category-rail">
+                <span class="category-num">06 · Creative Suite</span>
                 <h4 class="category-title">Creative &amp; 3D Design</h4>
+                <p class="category-sub">3D &amp; Game Engines</p>
+              </div>
+              <div class="category-branch-node"></div>
+              <div class="category-card-inner bento-card">
                 <div class="skills-tags">
                   <span class="skill-tag creative"><span class="tag-pip"></span>Blender 3D</span>
                   <span class="skill-tag creative"><span class="tag-pip"></span>Unreal Engine 5</span>
@@ -3511,17 +3206,14 @@ document.addEventListener('DOMContentLoaded', () => {
       if (btnSpan) btnSpan.textContent = '← Return to Main Timeline';
       if (btnArrow) btnArrow.style.display = 'none';
 
-      // Smooth viewport alignment to frame the sub-timeline blooming directly in front of the user
-      const skillsBox = document.getElementById('skills-element-box');
-      if (skillsBox) {
-        const rect = skillsBox.getBoundingClientRect();
-        if (rect.top < 60 || rect.top > 160) {
-          const targetY = window.scrollY + rect.top - 80;
-          window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
-        }
+      // Smooth viewport alignment to frame the full-width Sub-Timeline cleanly
+      const rect = threadMasonryWrapper.getBoundingClientRect();
+      if (rect.top < 60 || rect.top > 180) {
+        const targetY = window.scrollY + rect.top - 96;
+        window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
       }
 
-      // Phase 2: After 320ms parting dissolve, mount active subthread mode and trigger spring pop-up sequence
+      // Phase 2: After 240ms parting dissolve, mount active sub-timeline and reveal rows
       setTimeout(() => {
         threadMasonryWrapper.classList.remove('skills-opening');
         threadMasonryWrapper.classList.add('skills-mode-active');
@@ -3530,8 +3222,8 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => {
           if (measurePositions) measurePositions();
           isSubthreadBusy = false;
-        }, 850);
-      }, 320);
+        }, 420);
+      }, 240);
     } else {
       cancelAllCardHovers();
       // Smooth retract animation
