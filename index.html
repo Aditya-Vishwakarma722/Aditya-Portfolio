@@ -17,7 +17,6 @@
 <meta name="twitter:title" content="Aditya Vishwakarma | Java Backend Developer">
 <meta name="twitter:description" content="Java Backend Developer specializing in Spring Boot, Spring Security, MongoDB, and scalable transactional microservices.">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Raleway:wght@300;400;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
 <style>
   :root {
     --bg: #090a12;
@@ -47,13 +46,20 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  #colorbends-container {
+  #dotgrid-container {
     position: fixed; top: 0; left: 0;
     width: 100vw; height: 100vh;
     z-index: -1; pointer-events: none;
-    opacity: 0.42;
+    overflow: hidden;
     contain: strict;
     transform: translateZ(0);
+    background:
+      radial-gradient(ellipse 75% 45% at 50% -5%, rgba(136, 170, 255, 0.085), transparent 70%),
+      radial-gradient(ellipse 55% 40% at 85% 90%, rgba(0, 255, 209, 0.045), transparent 70%);
+  }
+  #dotgrid-canvas {
+    width: 100%; height: 100%;
+    display: block;
   }
 
   /* HEADER (AUTHENTIC & CLASSY) */
@@ -2440,7 +2446,9 @@
 </head>
 <body>
 
-<div id="colorbends-container"></div>
+<div id="dotgrid-container" aria-hidden="true">
+  <canvas id="dotgrid-canvas"></canvas>
+</div>
 
 <header class="header">
   <div class="header-inner">
@@ -3162,122 +3170,246 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 100);
   }, { passive: true });
 
-  (function initColorBends() {
-    const cbContainer = document.getElementById('colorbends-container');
-    if (!cbContainer || !window.THREE) return;
-    const MAX_COLORS = 3;
-    const frag = `
-      #define MAX_COLORS 3
-      uniform vec2 uCanvas; uniform float uTime; uniform float uSpeed;
-      uniform vec2 uRot; uniform int uColorCount; uniform vec3 uColors[MAX_COLORS];
-      uniform int uTransparent; uniform float uScale; uniform float uFrequency;
-      uniform float uWarpStrength; uniform vec2 uPointer; uniform float uMouseInfluence;
-      uniform float uParallax; uniform float uNoise;
-      varying vec2 vUv;
-      void main() {
-        float t = uTime * uSpeed;
-        vec2 p = vUv * 2.0 - 1.0;
-        p += uPointer * uParallax * 0.1;
-        vec2 rp = vec2(p.x*uRot.x - p.y*uRot.y, p.x*uRot.y + p.y*uRot.x);
-        vec2 q = vec2(rp.x*(uCanvas.x/uCanvas.y), rp.y);
-        q /= max(uScale,0.0001); q /= 0.5+0.2*dot(q,q);
-        q += 0.2*cos(t)-7.56;
-        vec2 toward = (uPointer - rp);
-        q += toward * uMouseInfluence * 0.2;
-        vec3 col = vec3(0.0); float a = 1.0;
-        vec2 s = q; vec3 sumCol = vec3(0.0); float cover = 0.0;
-        for (int i = 0; i < 3; ++i) {
-          s -= 0.01;
-          vec2 r = sin(1.5*(s.yx*uFrequency)+2.0*cos(s*uFrequency));
-          float m0 = length(r+sin(5.0*r.y*uFrequency-3.0*t+float(i))/4.0);
-          float kBelow = clamp(uWarpStrength,0.0,1.0);
-          float kMix = pow(kBelow,0.3);
-          float gain = 1.0+max(uWarpStrength-1.0,0.0);
-          vec2 disp = (r-s)*kBelow;
-          vec2 warped = s+disp*gain;
-          float m1 = length(warped+sin(5.0*warped.y*uFrequency-3.0*t+float(i))/4.0);
-          float m = mix(m0,m1,kMix);
-          float w = 1.0-exp(-6.0/exp(6.0*m));
-          sumCol += uColors[i]*w; cover = max(cover,w);
-        }
-        col = clamp(sumCol,0.0,1.0);
-        a = uTransparent > 0 ? cover : 1.0;
-        if (uNoise > 0.0001) {
-          float n = fract(sin(dot(gl_FragCoord.xy+vec2(uTime),vec2(12.9898,78.233)))*43758.5453123);
-          col += (n-0.5)*uNoise; col = clamp(col,0.0,1.0);
-        }
-        vec3 rgb = (uTransparent>0) ? col*a : col;
-        gl_FragColor = vec4(rgb,a);
-      }`;
-    const vert = `varying vec2 vUv; void main() { vUv=uv; gl_Position=vec4(position,1.0); }`;
-    const params = { rotation:0,speed:0.2,colors:["#ff5c7a","#8a5cff","#00ffd1"],transparent:true,autoRotate:0,scale:1,frequency:1,warpStrength:1,mouseInfluence:1,parallax:0.5,noise:0.1 };
-    const scene = new THREE.Scene();
-    const camera = new THREE.OrthographicCamera(-1,1,1,-1,0,1);
-    const geometry = new THREE.PlaneGeometry(2,2);
-    const uColorsArray = Array.from({length:MAX_COLORS},()=>new THREE.Vector3(0,0,0));
-    const toVec3 = hex => { const h=hex.replace('#','').trim(); const v=h.length===3?[parseInt(h[0]+h[0],16),parseInt(h[1]+h[1],16),parseInt(h[2]+h[2],16)]:[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]; return new THREE.Vector3(v[0]/255,v[1]/255,v[2]/255); };
-    const parsedColors = params.colors.filter(Boolean).slice(0,MAX_COLORS).map(toVec3);
-    for (let i=0;i<MAX_COLORS;i++) { if(i<parsedColors.length) uColorsArray[i].copy(parsedColors[i]); }
-    const material = new THREE.ShaderMaterial({ vertexShader:vert, fragmentShader:frag, uniforms:{ uCanvas:{value:new THREE.Vector2(1,1)},uTime:{value:0},uSpeed:{value:params.speed},uRot:{value:new THREE.Vector2(1,0)},uColorCount:{value:parsedColors.length},uColors:{value:uColorsArray},uTransparent:{value:1},uScale:{value:params.scale},uFrequency:{value:params.frequency},uWarpStrength:{value:params.warpStrength},uPointer:{value:new THREE.Vector2(0,0)},uMouseInfluence:{value:params.mouseInfluence},uParallax:{value:params.parallax},uNoise:{value:params.noise} }, premultipliedAlpha:true, transparent:true });
-    const mesh = new THREE.Mesh(geometry,material); scene.add(mesh);
+  // ── REACTBITS DOT GRID BACKGROUND (Minimal, Zero-Lag 2D Canvas) ──
+  (function initDotGrid() {
+    const canvas = document.getElementById('dotgrid-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d', { alpha: true, desynchronized: true });
+    if (!ctx) return;
 
-    const renderer = new THREE.WebGLRenderer({
-      antialias: false,
-      powerPreference: 'high-performance',
-      alpha: true,
-      depth: false,
-      stencil: false
-    });
-
-    const getTargetDPR = () => (window.innerWidth <= 860 ? 0.45 : Math.min(window.devicePixelRatio || 1, 0.7));
-    renderer.setPixelRatio(getTargetDPR());
-    renderer.setClearColor(0x000000, 0);
-    renderer.domElement.style.cssText = 'width:100%;height:100%;display:block;transform:translateZ(0);';
-    cbContainer.appendChild(renderer.domElement);
-
-    const clock = new THREE.Clock();
-    let pointerTarget = new THREE.Vector2(0,0), pointerCurrent = new THREE.Vector2(0,0);
-
-    const handleResize = () => {
-      const w = cbContainer.clientWidth || window.innerWidth || 1;
-      const h = cbContainer.clientHeight || window.innerHeight || 1;
-      renderer.setPixelRatio(getTargetDPR());
-      renderer.setSize(w, h, false);
-      material.uniforms.uCanvas.value.set(w, h);
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const TAU = Math.PI * 2;
+    const cfg = {
+      dotRadius: 1.35,
+      proximity: 145,
+      shockRadius: 260,
+      shockStrength: 10,
+      tension: 0.085,
+      damping: 0.85
     };
-    handleResize();
-    window.addEventListener('resize', handleResize, { passive: true });
 
-    document.addEventListener('mousemove', (e) => {
-      const w = window.innerWidth || 1;
-      const h = window.innerHeight || 1;
-      pointerTarget.set((e.clientX / w) * 2 - 1, -((e.clientY / h) * 2 - 1));
-    }, { passive: true });
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let dots = [];
+    let rafId = null;
+    let lastTime = 0;
+    let elapsed = 0;
+    let resizeTimer = null;
 
-    let lastRenderTime = 0;
-    const loop = (currentTime) => {
-      requestAnimationFrame(loop);
+    const pointer = { x: -9999, y: -9999, targetX: -9999, targetY: -9999, vx: 0, vy: 0, active: false };
+    const shockwaves = [];
+
+    const buildGrid = () => {
+      width = window.innerWidth || 1;
+      height = window.innerHeight || 1;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const gap = width <= 768 ? 32 : 28;
+      const offsetX = (width % gap) * 0.5 || gap * 0.5;
+      const offsetY = (height % gap) * 0.5 || gap * 0.5;
+      dots = [];
+      for (let x = offsetX; x < width; x += gap) {
+        for (let y = offsetY; y < height; y += gap) {
+          dots.push({ ox: x, oy: y, x, y, vx: 0, vy: 0 });
+        }
+      }
+    };
+
+    const drawStaticGrid = () => {
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = 'rgba(136, 170, 255, 0.2)';
+      ctx.beginPath();
+      const r = cfg.dotRadius;
+      for (let i = 0; i < dots.length; i++) {
+        const d = dots[i];
+        ctx.moveTo(d.ox + r, d.oy);
+        ctx.arc(d.ox, d.oy, r, 0, TAU);
+      }
+      ctx.fill();
+    };
+
+    buildGrid();
+
+    if (prefersReducedMotion) {
+      drawStaticGrid();
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => { buildGrid(); drawStaticGrid(); }, 120);
+      }, { passive: true });
+      return;
+    }
+
+    const proxSq = cfg.proximity * cfg.proximity;
+
+    const renderFrame = (now) => {
+      rafId = requestAnimationFrame(renderFrame);
       if (document.hidden) return;
 
-      // Yield 100% GPU to DOM scroll compositing during active scrolling
-      if (isUserScrolling) return;
+      const dt = lastTime ? Math.min((now - lastTime) / 16.6667, 2.5) : 1;
+      lastTime = now;
+      elapsed += dt * 0.016;
 
-      const isMob = window.innerWidth <= 860;
-      const minInterval = isMob ? 45 : 30; // 22 fps mobile / 33 fps desktop for slow ambient glow
-      if (currentTime - lastRenderTime < minInterval) return;
-      lastRenderTime = currentTime;
+      // Smooth pointer tracking
+      if (pointer.active) {
+        const nextX = pointer.x + (pointer.targetX - pointer.x) * Math.min(1, 0.28 * dt);
+        const nextY = pointer.y + (pointer.targetY - pointer.y) * Math.min(1, 0.28 * dt);
+        pointer.vx = nextX - pointer.x;
+        pointer.vy = nextY - pointer.y;
+        pointer.x = nextX;
+        pointer.y = nextY;
+      } else {
+        pointer.vx *= 0.8;
+        pointer.vy *= 0.8;
+      }
 
-      const dt = clock.getDelta();
-      const elapsed = clock.elapsedTime;
-      material.uniforms.uTime.value = elapsed;
-      const deg = (params.rotation % 360) + params.autoRotate * elapsed * 60;
-      const rad = (deg * Math.PI) / 180;
-      material.uniforms.uRot.value.set(Math.cos(rad), Math.sin(rad));
-      pointerCurrent.lerp(pointerTarget, Math.min(1, dt * 8));
-      material.uniforms.uPointer.value.copy(pointerCurrent);
-      renderer.render(scene, camera);
+      // Advance shockwaves
+      for (let i = shockwaves.length - 1; i >= 0; i--) {
+        shockwaves[i].radius += 9.5 * dt;
+        if (shockwaves[i].radius > cfg.shockRadius) {
+          shockwaves.splice(i, 1);
+        }
+      }
+
+      ctx.clearRect(0, 0, width, height);
+
+      // Subtle minimal cursor aura
+      if (pointer.active) {
+        const aura = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, cfg.proximity * 1.15);
+        aura.addColorStop(0, 'rgba(136, 170, 255, 0.075)');
+        aura.addColorStop(0.55, 'rgba(0, 255, 209, 0.025)');
+        aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = aura;
+        ctx.fillRect(pointer.x - cfg.proximity * 1.15, pointer.y - cfg.proximity * 1.15, cfg.proximity * 2.3, cfg.proximity * 2.3);
+      }
+
+      const rBase = cfg.dotRadius;
+      const baseAlpha = 0.19 + 0.045 * Math.sin(elapsed * 1.1);
+      const damp = Math.pow(cfg.damping, dt);
+      const hasShock = shockwaves.length > 0;
+      const activeDots = [];
+
+      // Batch all resting base dots into a single draw call
+      ctx.beginPath();
+      for (let i = 0; i < dots.length; i++) {
+        const d = dots[i];
+        let isActive = false;
+        let intensity = 0;
+
+        // Cursor proximity
+        if (pointer.active) {
+          const dx = pointer.x - d.x;
+          const dy = pointer.y - d.y;
+          const dSq = dx * dx + dy * dy;
+          if (dSq < proxSq) {
+            const dist = Math.sqrt(dSq);
+            intensity = 1 - dist / cfg.proximity;
+            isActive = true;
+            d.vx += pointer.vx * intensity * 0.24 * dt;
+            d.vy += pointer.vy * intensity * 0.24 * dt;
+          }
+        }
+
+        // Click shockwaves
+        if (hasShock) {
+          for (let s = 0; s < shockwaves.length; s++) {
+            const sw = shockwaves[s];
+            const sdx = d.x - sw.x;
+            const sdy = d.y - sw.y;
+            const sDist = Math.sqrt(sdx * sdx + sdy * sdy);
+            const band = 34;
+            const diff = Math.abs(sDist - sw.radius);
+            if (diff < band && sDist > 0.001) {
+              const falloff = (1 - diff / band) * (1 - sw.radius / cfg.shockRadius);
+              const push = falloff * cfg.shockStrength * 0.35 * dt;
+              d.vx += (sdx / sDist) * push;
+              d.vy += (sdy / sDist) * push;
+              intensity = Math.max(intensity, falloff * 0.85);
+              isActive = true;
+            }
+          }
+        }
+
+        const displaced = Math.abs(d.ox - d.x) > 0.06 || Math.abs(d.oy - d.y) > 0.06 || Math.abs(d.vx) > 0.03 || Math.abs(d.vy) > 0.03;
+        if (displaced) {
+          d.vx = (d.vx + (d.ox - d.x) * cfg.tension * dt) * damp;
+          d.vy = (d.vy + (d.oy - d.y) * cfg.tension * dt) * damp;
+          d.x += d.vx * dt;
+          d.y += d.vy * dt;
+          isActive = true;
+        } else {
+          d.x = d.ox;
+          d.y = d.oy;
+          d.vx = 0;
+          d.vy = 0;
+        }
+
+        if (isActive) {
+          activeDots.push(d, intensity);
+        } else {
+          ctx.moveTo(d.ox + rBase, d.oy);
+          ctx.arc(d.ox, d.oy, rBase, 0, TAU);
+        }
+      }
+      ctx.fillStyle = `rgba(136, 170, 255, ${baseAlpha.toFixed(3)})`;
+      ctx.fill();
+
+      // Draw active / glowing dots with smooth #88aaff -> #00ffd1 interpolation
+      for (let i = 0; i < activeDots.length; i += 2) {
+        const d = activeDots[i];
+        const t = activeDots[i + 1];
+        const r = rBase + t * 0.95;
+        const cr = Math.round(136 * (1 - t));
+        const cg = Math.round(170 + (255 - 170) * t);
+        const cb = Math.round(255 + (209 - 255) * t);
+        const alpha = baseAlpha + t * 0.58;
+        ctx.fillStyle = `rgba(${cr},${cg},${cb},${alpha.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, r, 0, TAU);
+        ctx.fill();
+      }
     };
-    requestAnimationFrame(loop);
+
+    window.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      if (!pointer.active) {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        pointer.active = true;
+      }
+      pointer.targetX = e.clientX;
+      pointer.targetY = e.clientY;
+    }, { passive: true });
+
+    document.addEventListener('pointerleave', () => {
+      pointer.active = false;
+    }, { passive: true });
+
+    window.addEventListener('click', (e) => {
+      shockwaves.push({ x: e.clientX, y: e.clientY, radius: 0 });
+    }, { passive: true });
+
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(buildGrid, 120);
+    }, { passive: true });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      } else if (rafId === null) {
+        lastTime = 0;
+        rafId = requestAnimationFrame(renderFrame);
+      }
+    });
+
+    rafId = requestAnimationFrame(renderFrame);
   })();
 
   // ── SKILLS SUB-THREAD SYSTEM (In-Timeline Dynamic Branching) ──
