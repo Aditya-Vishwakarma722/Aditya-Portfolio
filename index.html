@@ -28,7 +28,7 @@
     --glass-bg: rgba(10, 12, 24, 0.76);
     --glass-border: rgba(136, 170, 255, 0.22);
     --card-hover: rgba(18, 22, 44, 0.88);
-    --radius: 16px;
+    --radius: 3px;
   }
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html { 
@@ -87,9 +87,9 @@
   .brand-monogram {
     width: 36px;
     height: 36px;
-    border-radius: 9px;
+    border-radius: 3px;
     background: rgba(255, 255, 255, 0.035);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     color: #f0f3ff;
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.78rem;
@@ -177,8 +177,9 @@
     align-items: center;
     gap: 0.5rem;
     padding: 0.46rem 1.05rem;
-    border: 1px solid rgba(255, 255, 255, 0.9);
-    border-radius: 999px;
+    border: none;
+    border-radius: 2px;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
     background: rgba(248, 250, 252, 0.94);
     color: #090a12;
     font-family: 'JetBrains Mono', monospace;
@@ -250,9 +251,9 @@
     font-size: 0.64rem;
     color: #d1fae5;
     background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     padding: 0.22rem 0.68rem;
-    border-radius: 999px;
+    border-radius: 2px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
@@ -384,16 +385,24 @@
   .file-list .card.bento-card {
     display: flex;
     flex-direction: row; align-items: center;
-    padding: 1.05rem 1.25rem; border-radius: 13px; gap: 1rem;
-    background: rgba(13, 15, 24, 0.85);
-    border: 1px solid rgba(255, 255, 255, 0.075);
+    padding: 1.05rem 1.25rem; border-radius: 3px; gap: 1rem;
+    background-color: rgba(11, 13, 22, 0.88);
+    background-image:
+      linear-gradient(90deg, rgba(136, 170, 255, 0.5), rgba(136, 170, 255, 0.5)),
+      linear-gradient(180deg, rgba(136, 170, 255, 0.5), rgba(136, 170, 255, 0.5)),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.28)),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.28));
+    background-position: 0 0, 0 0, 100% 100%, 100% 100%;
+    background-size: 9px 1px, 1px 9px, 9px 1px, 1px 9px;
+    background-repeat: no-repeat;
+    border: 1px solid rgba(255, 255, 255, 0.085);
     box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.05);
     contain: layout style paint;
   }
   .file-list .card-icon {
-    width: 38px; height: 38px; border-radius: 9px; margin-bottom: 0; flex-shrink: 0;
+    width: 38px; height: 38px; border-radius: 2px; margin-bottom: 0; flex-shrink: 0;
     background: rgba(255, 255, 255, 0.035);
-    border: 1px solid rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.11);
     color: #cbd5e1;
     transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
   }
@@ -426,7 +435,7 @@
     background: rgba(17, 20, 34, 0.92);
     border-color: rgba(255, 255, 255, 0.18);
   }
-  .card-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.1rem; }
+  .card-icon { width: 44px; height: 44px; border-radius: 3px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.1rem; }
   .card-icon svg { width: 22px; height: 22px; }
   .card-content h4 { font-size: 1rem; font-weight: 600; margin-bottom: 0.4rem; color: #ffffff; }
   .card-content p  { font-size: 0.84rem; color: #b4c0dc; line-height: 1.55; }
@@ -468,7 +477,7 @@
     align-items: center;
     gap: 0.5rem;
     padding: 0.5rem 1.05rem;
-    border-radius: 8px;
+    border-radius: 3px;
     font-size: 0.76rem;
     font-weight: 600;
     font-family: 'JetBrains Mono', monospace;
@@ -552,10 +561,10 @@
     left: 230px;
     width: 7px;
     height: 7px;
-    border-radius: 50%;
+    border-radius: 1px;
     background: #ffffff;
     box-shadow: 0 0 8px rgba(255, 255, 255, 0.8), 0 0 14px rgba(136, 170, 255, 0.55);
-    transform: translate3d(-50%, 0, 0);
+    transform: translate3d(-50%, 0, 0) rotate(45deg);
     opacity: 0;
     z-index: 2;
     pointer-events: none;
@@ -567,12 +576,12 @@
   .thread-end-node {
     position: absolute;
     left: 230px;
-    transform: translateX(-50%);
+    transform: translateX(-50%) rotate(45deg);
     width: 7px;
     height: 7px;
-    border-radius: 50%;
+    border-radius: 1px;
     background: #090a12;
-    border: 1.5px solid rgba(255, 255, 255, 0.32);
+    border: 1.5px solid rgba(255, 255, 255, 0.36);
     z-index: 2;
   }
   .thread-start-node { top: -4px; }
@@ -645,12 +654,12 @@
     position: absolute;
     left: 230px;
     top: 0.38rem;
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
+    width: 11px;
+    height: 11px;
+    border-radius: 1px;
     background: #090a12;
-    border: 1.5px solid rgba(136, 170, 255, 0.3);
-    transform: translate3d(-50%, 0, 0) scale(0.85);
+    border: 1.5px solid rgba(136, 170, 255, 0.34);
+    transform: translate3d(-50%, 0, 0) rotate(45deg) scale(0.85);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -662,12 +671,12 @@
     content: '';
     width: 4px;
     height: 4px;
-    border-radius: 50%;
+    border-radius: 0;
     background: rgba(136, 170, 255, 0.45);
     transition: background-color 0.3s ease, transform 0.3s ease;
   }
   .timeline-chapter.card-formed .chapter-node {
-    transform: translate3d(-50%, 0, 0) scale(1);
+    transform: translate3d(-50%, 0, 0) rotate(45deg) scale(1);
     border-color: var(--ac3);
     box-shadow: 0 0 12px rgba(0, 255, 209, 0.45);
   }
@@ -675,7 +684,7 @@
     background: var(--ac3);
   }
   .timeline-chapter:hover .chapter-node {
-    transform: translate3d(-50%, 0, 0) scale(1.22);
+    transform: translate3d(-50%, 0, 0) rotate(45deg) scale(1.22);
     box-shadow: 0 0 16px rgba(0, 255, 209, 0.65);
   }
 
@@ -696,13 +705,21 @@
     transform: translate3d(0, 0, 0);
   }
 
-  /* ── SPOTLIGHT BENTO CARD SYSTEM (Classy Specular Obsidian) ── */
+  /* ── SPOTLIGHT BENTO CARD SYSTEM (Architectural Obsidian) ── */
   .bento-card {
     position: relative;
     padding: 1.65rem 1.85rem;
-    border-radius: 14px;
-    background: rgba(13, 15, 24, 0.86);
-    border: 1px solid rgba(255, 255, 255, 0.075);
+    border-radius: 3px;
+    background-color: rgba(11, 13, 22, 0.88);
+    background-image:
+      linear-gradient(90deg, rgba(136, 170, 255, 0.5), rgba(136, 170, 255, 0.5)),
+      linear-gradient(180deg, rgba(136, 170, 255, 0.5), rgba(136, 170, 255, 0.5)),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.28)),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.28));
+    background-position: 0 0, 0 0, 100% 100%, 100% 100%;
+    background-size: 10px 1px, 1px 10px, 10px 1px, 1px 10px;
+    background-repeat: no-repeat;
+    border: 1px solid rgba(255, 255, 255, 0.085);
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.055);
     transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, background-color 0.25s ease;
     contain: layout style paint;
@@ -776,32 +793,38 @@
   .bento-skills-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.85rem;
+    gap: 1px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 3px;
+    overflow: hidden;
     margin-top: 0.95rem;
   }
   .bento-cell {
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.065);
-    border-radius: 10px;
-    padding: 0.95rem 1.05rem;
+    background: rgba(11, 13, 22, 0.96);
+    border: none;
+    border-radius: 0;
+    padding: 1rem 1.1rem;
   }
   .focus-pillars {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.75rem;
+    gap: 1px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 3px;
+    overflow: hidden;
     margin-top: 1.25rem;
   }
   .focus-pillar {
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    border-radius: 10px;
-    padding: 0.78rem 0.95rem;
-    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    background: rgba(11, 13, 22, 0.96);
+    border: none;
+    border-radius: 0;
+    padding: 0.85rem 1rem;
+    transition: background-color 0.2s ease;
   }
   .focus-pillar:hover {
-    border-color: rgba(255, 255, 255, 0.18);
-    background: rgba(255, 255, 255, 0.04);
-    transform: translate3d(0, -1px, 0);
+    background: rgba(20, 25, 42, 0.98);
   }
   .focus-pillar-num {
     font-family: 'JetBrains Mono', monospace;
@@ -867,9 +890,9 @@
     color: #dbe6ff;
     text-decoration: none;
     padding: 0.28rem 0.66rem;
-    border-radius: 7px;
+    border-radius: 2px;
     background: rgba(255, 255, 255, 0.035);
-    border: 1px solid rgba(255, 255, 255, 0.11);
+    border: 1px solid rgba(255, 255, 255, 0.12);
     transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
   }
   .proj-gh-link:hover {
@@ -909,9 +932,9 @@
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.63rem;
     padding: 0.18rem 0.55rem;
-    border-radius: 6px;
+    border-radius: 2px;
     background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     color: rgba(203, 213, 225, 0.85);
     font-weight: 500;
   }
@@ -925,13 +948,13 @@
     background: rgba(52, 211, 153, 0.07);
     border: 1px solid rgba(52, 211, 153, 0.24);
     padding: 0.18rem 0.58rem;
-    border-radius: 999px;
+    border-radius: 2px;
     font-weight: 500;
   }
   .status-live-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
+    width: 5px;
+    height: 5px;
+    border-radius: 1px;
     background: #34d399;
     box-shadow: 0 0 6px rgba(52, 211, 153, 0.65);
     animation: statusPulse 2.4s infinite;
@@ -973,9 +996,9 @@
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.67rem;
     padding: 0.26rem 0.66rem;
-    border-radius: 7px;
+    border-radius: 2px;
     background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     color: #dce6fa;
     font-weight: 500;
     transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
@@ -1022,7 +1045,8 @@
     padding: 0.68rem 1rem;
     background: rgba(255, 255, 255, 0.035);
     border: 1px solid rgba(255, 255, 255, 0.11);
-    border-radius: 9px;
+    border-left: 2px solid rgba(0, 255, 209, 0.5);
+    border-radius: 3px;
     color: #e2e8f0;
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.72rem;
@@ -1065,7 +1089,7 @@
     background: rgba(255, 255, 255, 0.035);
     border: 1px solid rgba(255, 255, 255, 0.1);
     padding: 0.14rem 0.48rem;
-    border-radius: 5px;
+    border-radius: 2px;
     letter-spacing: 0.06em;
     text-transform: uppercase;
   }
@@ -1103,14 +1127,15 @@
     background: rgba(255, 255, 255, 0.06);
     color: #e2e8f0;
     padding: 0.08rem 0.34rem;
-    border-radius: 4px;
+    border-radius: 2px;
   }
   .arch-flow-box {
     margin: 0.75rem 0 0.65rem;
-    padding: 0.65rem 0.9rem;
-    border-radius: 9px;
-    background: rgba(255, 255, 255, 0.022);
+    padding: 0.62rem 0.85rem;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.02);
     border: 1px solid rgba(255, 255, 255, 0.075);
+    border-left: 2px solid rgba(136, 170, 255, 0.55);
     font-family: 'JetBrains Mono', monospace;
   }
   .arch-flow-header {
@@ -1126,8 +1151,8 @@
   .arch-flow-pip {
     width: 4px;
     height: 4px;
-    border-radius: 50%;
-    background: rgba(136, 170, 255, 0.8);
+    border-radius: 1px;
+    background: rgba(136, 170, 255, 0.85);
   }
   .arch-flow-pipeline {
     display: flex;
@@ -1159,9 +1184,9 @@
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.63rem;
     padding: 0.18rem 0.52rem;
-    border-radius: 5px;
+    border-radius: 2px;
     background: rgba(255, 255, 255, 0.025);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.09);
     color: #cbd5e1;
   }
   .endpoint-badge .ep-method {
@@ -1218,9 +1243,9 @@
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.67rem;
     padding: 0.24rem 0.62rem;
-    border-radius: 6px;
+    border-radius: 2px;
     background: rgba(18, 22, 42, 0.55);
-    border: 1px solid rgba(136, 170, 255, 0.18);
+    border: 1px solid rgba(136, 170, 255, 0.2);
     color: #cddaf6;
     font-weight: 500;
   }
@@ -1287,14 +1312,16 @@
     display: block;
     text-decoration: none;
     padding: 0.95rem 1.05rem;
-    border-radius: 10px;
+    border-radius: 3px;
     background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.075);
+    border: 1px solid rgba(255, 255, 255, 0.085);
+    border-left: 2px solid rgba(136, 170, 255, 0.35);
     transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
   }
   .repo-branch-item:hover {
     background: rgba(255, 255, 255, 0.045);
-    border-color: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.2);
+    border-left-color: var(--ac3);
     transform: translate3d(0, -1px, 0);
   }
   .repo-branch-head {
@@ -1314,7 +1341,7 @@
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.62rem;
     padding: 0.16rem 0.5rem;
-    border-radius: 5px;
+    border-radius: 2px;
     background: rgba(255, 255, 255, 0.035);
     border: 1px solid rgba(255, 255, 255, 0.1);
     color: #cbd5e1;
@@ -1347,7 +1374,8 @@
     padding: 0.66rem 1rem;
     background: rgba(255, 255, 255, 0.035);
     border: 1px solid rgba(255, 255, 255, 0.11);
-    border-radius: 9px;
+    border-left: 2px solid rgba(136, 170, 255, 0.5);
+    border-radius: 3px;
     color: #e2e8f0;
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.72rem;
@@ -1459,9 +1487,9 @@
     align-items: center;
     gap: 0.45rem;
     padding: 0.42rem 0.72rem;
-    border-radius: 8px;
+    border-radius: 2px;
     background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.12);
     color: var(--text-secondary);
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.66rem;
@@ -1492,7 +1520,7 @@
   .skills-drawer-body::-webkit-scrollbar-track { background: transparent; }
   .skills-drawer-body::-webkit-scrollbar-thumb {
     background: rgba(255, 255, 255, 0.14);
-    border-radius: 999px;
+    border-radius: 1px;
   }
 
   /* Unboxed Editorial Category Rows */
@@ -1561,11 +1589,11 @@
   }
   .skills-drawer .skill-tag {
     padding: 0.36rem 0.78rem;
-    border-radius: 8px;
+    border-radius: 2px;
     font-size: 0.77rem;
     font-weight: 500;
     background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     color: #dce6fa;
     letter-spacing: 0.01em;
   }
@@ -1588,17 +1616,17 @@
   .skill-tag {
     display: inline-flex; align-items: center; gap: 0.4rem;
     padding: 0.34rem 0.74rem;
-    border-radius: 8px; font-size: 0.75rem; font-weight: 500;
+    border-radius: 2px; font-size: 0.75rem; font-weight: 500;
     letter-spacing: 0.01em;
     background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     color: #dce6fa;
     transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
     cursor: default;
     user-select: none;
   }
   .skill-tag .tag-pip {
-    width: 5px; height: 5px; border-radius: 50%;
+    width: 4px; height: 4px; border-radius: 1px;
     opacity: 0.9;
     flex-shrink: 0;
   }
@@ -1704,7 +1732,7 @@
       width: 34px; 
       height: 34px; 
       font-size: 0.76rem; 
-      border-radius: 8px; 
+      border-radius: 3px; 
       flex-shrink: 0; 
     }
     .logo { 
@@ -1736,7 +1764,8 @@
       width: 36px;
       height: 36px;
       padding: 0 !important;
-      border-radius: 50% !important;
+      border-radius: 3px !important;
+      clip-path: none !important;
       display: inline-flex !important;
       align-items: center !important;
       justify-content: center !important;
@@ -3018,7 +3047,7 @@ document.addEventListener('DOMContentLoaded', () => {
         threadSpineFill.style.transform = `translate3d(-50%, 0, 0) scaleY(${scaleStr})`;
         if (threadSpineHead) {
           const headY = progress * threadHeightDoc;
-          threadSpineHead.style.transform = `translate3d(-50%, ${headY.toFixed(1)}px, 0)`;
+          threadSpineHead.style.transform = `translate3d(-50%, ${headY.toFixed(1)}px, 0) rotate(45deg)`;
         }
       }
       if (opStr !== lastSpineOpacity) {
