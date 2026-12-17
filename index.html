@@ -608,7 +608,7 @@
     transition: opacity 0.28s ease;
   }
   @media (hover: hover) {
-    .thread-masonry-wrapper:not(.skills-mode-active):has(.timeline-chapter:hover) .timeline-chapter:not(:hover) {
+    .thread-masonry-wrapper:has(.timeline-chapter:hover) .timeline-chapter:not(:hover) {
       opacity: 0.72;
     }
   }
@@ -1430,362 +1430,206 @@
   /* FOOTER */
   footer { text-align: center; padding: 2.5rem; color: var(--text-secondary); font-size: 0.82rem; border-top: 1px solid var(--glass-border); margin-top: 2rem; }
 
-  /* ── 0. OPENING DISSOLVE TRANSITION (Smooth parting & exit of timeline chapters) ── */
-  .thread-masonry-wrapper.skills-opening .timeline-chapter {
-    opacity: 0 !important;
-    transform: translate3d(0, 14px, 0) scale(0.98) !important;
-    transition: opacity 0.24s cubic-bezier(0.4, 0, 0.2, 1), transform 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
-    pointer-events: none !important;
-  }
-  .thread-masonry-wrapper.skills-opening .thread-spine-track,
-  .thread-masonry-wrapper.skills-opening .thread-spine-fill,
-  .thread-masonry-wrapper.skills-opening .thread-spine-head,
-  .thread-masonry-wrapper.skills-opening .thread-start-node,
-  .thread-masonry-wrapper.skills-opening .thread-end-node {
-    opacity: 0 !important;
-    transition: opacity 0.2s ease !important;
-  }
-  .skills-explore-btn.btn-pulse {
-    animation: btnPulseGlow 0.38s ease;
-  }
-  @keyframes btnPulseGlow {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.02); box-shadow: 0 0 18px rgba(0, 255, 209, 0.35); }
-    100% { transform: scale(1); }
-  }
-
-  /* ── 1. ACTIVE SUB-TIMELINE MODE (Spacious Minimal Full-Width Editorial Layout) ── */
-  .thread-masonry-wrapper.skills-mode-active {
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    padding-top: 0;
-  }
-  .thread-masonry-wrapper.skills-mode-active .timeline-chapter,
-  .thread-masonry-wrapper.skills-mode-active .thread-spine-track,
-  .thread-masonry-wrapper.skills-mode-active .thread-spine-fill,
-  .thread-masonry-wrapper.skills-mode-active .thread-spine-head,
-  .thread-masonry-wrapper.skills-mode-active .thread-start-node,
-  .thread-masonry-wrapper.skills-mode-active .thread-end-node {
-    display: none !important;
-  }
-
-  /* The Minimal Sub-Timeline Container */
-  .skills-subthread-system {
-    display: none;
-    width: 100%;
-    position: relative;
-  }
-  .thread-masonry-wrapper.skills-mode-active .skills-subthread-system {
-    display: flex;
-    flex-direction: column;
-  }
-
-  /* Sub-Timeline Header & Controls */
-  .skills-tree-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    flex-wrap: wrap;
-    gap: 1.1rem;
-    padding-bottom: 1.35rem;
-    border-bottom: 1px solid rgba(136, 170, 255, 0.14);
-    margin-bottom: 2rem;
+  /* ── SIDE-SLIDE TECHNICAL SKILLS DRAWER (Zero-Reflow GPU Overlay) ── */
+  .skills-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 900;
+    background: rgba(4, 6, 14, 0.68);
     opacity: 0;
-    transform: translate3d(0, -10px, 0);
-    transition: opacity 0.25s ease 0s, transform 0.25s ease 0s;
+    pointer-events: none;
+    transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity;
   }
-  .thread-masonry-wrapper.skills-mode-active .skills-tree-header {
+  .skills-drawer-backdrop.is-open {
     opacity: 1;
+    pointer-events: auto;
+  }
+
+  .skills-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(680px, 92vw);
+    z-index: 910;
+    background: linear-gradient(180deg, rgba(13, 16, 30, 0.99) 0%, #090a12 180px);
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: -24px 0 70px rgba(0, 0, 0, 0.78);
+    display: flex;
+    flex-direction: column;
+    transform: translate3d(100%, 0, 0);
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.36s;
+    will-change: transform;
+    contain: layout style paint;
+  }
+  .skills-drawer.is-open {
     transform: translate3d(0, 0, 0);
-    transition: opacity 0.36s ease 0.04s, transform 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.04s;
+    visibility: visible;
+    pointer-events: auto;
+    transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0s;
   }
-  .skills-tree-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
+
+  .skills-drawer-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 2rem 2.25rem 1.45rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    flex-shrink: 0;
+  }
+  .skills-drawer-eyebrow {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.65rem;
+    font-size: 0.62rem;
     color: var(--ac3);
-    letter-spacing: 0.14em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    margin-bottom: 0.35rem;
+    margin-bottom: 0.4rem;
+    opacity: 0.9;
   }
-  .tree-live-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--ac3);
-    box-shadow: 0 0 8px var(--ac3);
-    animation: livePulse 2.2s infinite;
-  }
-  @keyframes livePulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.35; transform: scale(0.85); }
-  }
-  .skills-tree-title {
+  .skills-drawer-title {
     font-family: 'Raleway', sans-serif;
-    font-size: 1.45rem;
+    font-size: 1.5rem;
     font-weight: 800;
     color: #ffffff;
     letter-spacing: -0.02em;
   }
-  .skills-tree-sub {
+  .skills-drawer-sub {
     font-size: 0.84rem;
     color: var(--text-secondary);
-    margin-top: 0.25rem;
+    margin-top: 0.3rem;
+    line-height: 1.5;
   }
-  .skills-tree-actions {
-    display: flex;
-    align-items: center;
-    gap: 0.85rem;
-  }
-  .skills-tree-return-btn {
+  .skills-drawer-close {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.5rem 1.1rem;
-    border-radius: 999px;
-    background: rgba(16, 20, 38, 0.88);
-    border: 1px solid rgba(136, 170, 255, 0.3);
-    color: #ffffff;
+    gap: 0.45rem;
+    padding: 0.42rem 0.72rem;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-secondary);
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
     cursor: pointer;
-    transition: border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    flex-shrink: 0;
+    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
   }
-  .skills-tree-return-btn:hover {
-    border-color: var(--ac3);
-    background: rgba(18, 28, 48, 0.96);
-    transform: translate3d(0, -1px, 0);
-    color: var(--ac3);
-  }
-  .skills-tree-return-btn:hover .return-arrow {
-    transform: translateX(-3px);
-  }
-  .return-arrow {
-    transition: transform 0.2s ease;
-    font-size: 0.9rem;
+  .skills-drawer-close:hover {
+    border-color: rgba(255, 255, 255, 0.28);
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.07);
   }
 
-  /* Minimal Left-Rail Sub-Timeline Canvas */
-  .skills-tree-canvas {
-    position: relative;
-    padding: 0.5rem 0 1rem;
-  }
-  .skills-tree-spine-track {
-    position: absolute;
-    left: 220px;
-    top: 0;
-    bottom: 0;
-    width: 1.5px;
-    transform: translateX(-50%);
-    background: linear-gradient(180deg, rgba(136, 170, 255, 0.05) 0%, rgba(136, 170, 255, 0.16) 15%, rgba(136, 170, 255, 0.16) 85%, rgba(136, 170, 255, 0.05) 100%);
-    z-index: 1;
-    pointer-events: none;
-  }
-  .skills-tree-spine-fill {
-    position: absolute;
-    left: 220px;
-    top: 0;
-    width: 2px;
-    height: 100%;
-    transform-origin: top center;
-    transform: translate3d(-50%, 0, 0) scaleY(0);
-    background: linear-gradient(
-      180deg,
-      rgba(136, 170, 255, 0.25) 0%,
-      var(--ac) 35%,
-      var(--ac3) 78%,
-      #ffffff 100%
-    );
-    box-shadow: 0 0 10px rgba(0, 255, 209, 0.38);
-    z-index: 2;
-    pointer-events: none;
-    will-change: transform;
-    transition: transform 0.2s ease 0s;
-  }
-  .thread-masonry-wrapper.skills-mode-active .skills-tree-spine-fill {
-    transform: translate3d(-50%, 0, 0) scaleY(1);
-    transition: transform 0.55s cubic-bezier(0.2, 0.9, 0.3, 1) 0.06s;
-  }
-  .skills-tree-spine-top,
-  .skills-tree-spine-bottom {
-    position: absolute;
-    left: 220px;
-    transform: translateX(-50%) scale(0);
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #090a12;
-    border: 1.5px solid var(--ac3);
-    box-shadow: 0 0 10px rgba(0, 255, 209, 0.45);
-    z-index: 3;
-    transition: transform 0.25s ease 0s;
-  }
-  .skills-tree-spine-top { top: -4px; }
-  .skills-tree-spine-bottom { bottom: -4px; }
-  .thread-masonry-wrapper.skills-mode-active .skills-tree-spine-top {
-    transform: translateX(-50%) scale(1);
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) 0.05s;
-  }
-  .thread-masonry-wrapper.skills-mode-active .skills-tree-spine-bottom {
-    transform: translateX(-50%) scale(1);
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) 0.55s;
-  }
-
-  /* Spacious Single-Stack Editorial Category Rows */
-  .skills-categories-grid {
+  .skills-drawer-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.35rem 2.25rem 2.5rem;
     display: flex;
     flex-direction: column;
-    gap: 1.35rem;
-    position: relative;
-    z-index: 3;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
   }
-  .skills-category-card {
-    position: relative;
+  .skills-drawer-body::-webkit-scrollbar { width: 5px; }
+  .skills-drawer-body::-webkit-scrollbar-track { background: transparent; }
+  .skills-drawer-body::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+  }
+
+  /* Unboxed Editorial Category Rows */
+  .drawer-skill-group {
+    flex-shrink: 0;
     display: grid;
-    grid-template-columns: 220px minmax(0, 1fr);
-    gap: 2.25rem;
-    align-items: center;
+    grid-template-columns: 185px minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+    padding: 1.45rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
     opacity: 0;
-    transform: translate3d(0, 16px, 0);
+    transform: translate3d(18px, 0, 0);
+    transition: opacity 0.26s ease, transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
     will-change: transform, opacity;
-    transition: opacity 0.22s ease 0s, transform 0.22s ease 0s;
   }
-  .category-rail {
-    padding-right: 1.9rem;
-    text-align: right;
+  .drawer-skill-group:last-child {
+    border-bottom: none;
+  }
+  .skills-drawer.is-open .drawer-skill-group {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  .skills-drawer.is-open .drawer-skill-group:nth-child(1) { transition-delay: 0.04s; }
+  .skills-drawer.is-open .drawer-skill-group:nth-child(2) { transition-delay: 0.07s; }
+  .skills-drawer.is-open .drawer-skill-group:nth-child(3) { transition-delay: 0.10s; }
+  .skills-drawer.is-open .drawer-skill-group:nth-child(4) { transition-delay: 0.13s; }
+  .skills-drawer.is-open .drawer-skill-group:nth-child(5) { transition-delay: 0.16s; }
+  .skills-drawer.is-open .drawer-skill-group:nth-child(6) { transition-delay: 0.19s; }
+
+  .drawer-group-title-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
   }
   .category-num {
-    display: block;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.63rem;
+    font-size: 0.62rem;
     letter-spacing: 0.14em;
-    color: var(--ac3);
-    font-weight: 600;
-    margin-bottom: 0.22rem;
+    color: rgba(176, 188, 219, 0.62);
+    font-weight: 500;
     text-transform: uppercase;
+    transition: color 0.2s ease;
+  }
+  .drawer-skill-group:hover .category-num {
+    color: var(--ac3);
   }
   .category-title {
     font-family: 'Raleway', sans-serif;
-    font-size: 1.06rem;
-    font-weight: 800;
+    font-size: 0.98rem;
+    font-weight: 700;
     color: #ffffff;
     letter-spacing: -0.01em;
-    line-height: 1.25;
+    line-height: 1.3;
   }
   .category-sub {
-    font-size: 0.74rem;
-    color: var(--text-secondary);
-    margin-top: 0.2rem;
-    opacity: 0.8;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.64rem;
+    color: rgba(176, 188, 219, 0.52);
+    margin-top: 0.12rem;
   }
 
-  /* Minimal Rail Node */
-  .category-branch-node {
-    position: absolute;
-    left: 220px;
-    top: 50%;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: #090a12;
-    border: 1.5px solid rgba(136, 170, 255, 0.4);
-    transform: translate3d(-50%, -50%, 0) scale(0);
-    z-index: 4;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    pointer-events: none;
-    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
-  }
-  .category-branch-node::after {
-    content: '';
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: var(--ac3);
-    opacity: 0.85;
-  }
-  .thread-masonry-wrapper.skills-mode-active .category-branch-node {
-    transform: translate3d(-50%, -50%, 0) scale(1);
-    border-color: var(--ac3);
-  }
-  .skills-category-card:hover .category-branch-node {
-    transform: translate3d(-50%, -50%, 0) scale(1.25);
-    box-shadow: 0 0 12px rgba(0, 255, 209, 0.55);
-  }
-
-  .category-card-inner {
-    padding: 1.25rem 1.5rem;
-    border-radius: 14px;
-  }
-  .category-card-inner .skills-tags {
+  /* Minimal Monochrome Obsidian Pills Inside Drawer */
+  .skills-drawer .skills-tags {
     gap: 0.52rem;
   }
-
-  /* Smooth Crisp Staggered Entrance (Rows 1..6) */
-  .thread-masonry-wrapper.skills-mode-active .skills-category-card:nth-child(1) { opacity: 1; transform: translate3d(0, 0, 0); transition: opacity 0.34s ease 0.08s, transform 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.08s; }
-  .thread-masonry-wrapper.skills-mode-active .skills-category-card:nth-child(2) { opacity: 1; transform: translate3d(0, 0, 0); transition: opacity 0.34s ease 0.13s, transform 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.13s; }
-  .thread-masonry-wrapper.skills-mode-active .skills-category-card:nth-child(3) { opacity: 1; transform: translate3d(0, 0, 0); transition: opacity 0.34s ease 0.18s, transform 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.18s; }
-  .thread-masonry-wrapper.skills-mode-active .skills-category-card:nth-child(4) { opacity: 1; transform: translate3d(0, 0, 0); transition: opacity 0.34s ease 0.23s, transform 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.23s; }
-  .thread-masonry-wrapper.skills-mode-active .skills-category-card:nth-child(5) { opacity: 1; transform: translate3d(0, 0, 0); transition: opacity 0.34s ease 0.28s, transform 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.28s; }
-  .thread-masonry-wrapper.skills-mode-active .skills-category-card:nth-child(6) { opacity: 1; transform: translate3d(0, 0, 0); transition: opacity 0.34s ease 0.33s, transform 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.33s; }
-
-  /* ── 2. RETRACTING STATE (Clean reverse on return) ── */
-  .thread-masonry-wrapper.skills-retracting .skills-category-card,
-  .thread-masonry-wrapper.skills-retracting .category-branch-node,
-  .thread-masonry-wrapper.skills-retracting .skills-tree-spine-fill,
-  .thread-masonry-wrapper.skills-retracting .skills-tree-spine-top,
-  .thread-masonry-wrapper.skills-retracting .skills-tree-spine-bottom,
-  .thread-masonry-wrapper.skills-retracting .skills-tree-header {
-    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1) 0s, opacity 0.18s ease 0s !important;
+  .skills-drawer .skill-tag {
+    padding: 0.36rem 0.78rem;
+    border-radius: 8px;
+    font-size: 0.77rem;
+    font-weight: 500;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    color: #dce6fa;
+    letter-spacing: 0.01em;
   }
-  .thread-masonry-wrapper.skills-retracting .skills-category-card {
-    opacity: 0 !important;
-    transform: translate3d(0, 14px, 0) !important;
+  .skills-drawer .skill-tag:hover {
+    background: rgba(255, 255, 255, 0.075);
+    border-color: rgba(255, 255, 255, 0.24);
+    color: #ffffff;
+    transform: translate3d(0, -1px, 0);
   }
-  .thread-masonry-wrapper.skills-retracting .category-branch-node {
-    transform: translate3d(-50%, -50%, 0) scale(0) !important;
-    opacity: 0 !important;
-  }
-  .thread-masonry-wrapper.skills-retracting .skills-tree-spine-fill {
-    transform: translate3d(-50%, 0, 0) scaleY(0) !important;
-  }
-  .thread-masonry-wrapper.skills-retracting .skills-tree-spine-top,
-  .thread-masonry-wrapper.skills-retracting .skills-tree-spine-bottom {
-    transform: translateX(-50%) scale(0) !important;
-  }
-  .thread-masonry-wrapper.skills-retracting .skills-tree-header {
-    opacity: 0 !important;
-    transform: translate3d(0, -10px, 0) !important;
-  }
-
-  /* ── 3. RESTORING STATE (Smooth fade and glide back for main timeline chapters) ── */
-  .thread-masonry-wrapper.skills-restoring .timeline-chapter {
-    animation: timelineCardsRestore 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  }
-  @keyframes timelineCardsRestore {
-    0% {
-      opacity: 0;
-      transform: translate3d(0, 14px, 0) scale(0.96);
-    }
-    100% {
-      opacity: 1;
-      transform: translate3d(0, 0, 0) scale(1);
-    }
-  }
-  .thread-masonry-wrapper.skills-restoring .thread-spine-track,
-  .thread-masonry-wrapper.skills-restoring .thread-spine-fill,
-  .thread-masonry-wrapper.skills-restoring .thread-spine-head,
-  .thread-masonry-wrapper.skills-restoring .thread-start-node,
-  .thread-masonry-wrapper.skills-restoring .thread-end-node {
-    opacity: 1 !important;
-    transition: opacity 0.3s ease !important;
-  }
+  .skills-drawer .skill-tag.lang .tag-pip     { background: #88aaff; }
+  .skills-drawer .skill-tag.fw .tag-pip       { background: #00ffd1; }
+  .skills-drawer .skill-tag.db .tag-pip       { background: #ff6b8b; }
+  .skills-drawer .skill-tag.cs .tag-pip       { background: #fb923c; }
+  .skills-drawer .skill-tag.tool .tag-pip     { background: #facc15; }
+  .skills-drawer .skill-tag.creative .tag-pip { background: #c084fc; }
 
   .skills-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; }
   
@@ -1897,43 +1741,21 @@
     .hero-name .last {
       letter-spacing: -1.5px;
     }
-    /* Minimal Sub-Timeline on Tablet / Mobile */
-    .thread-masonry-wrapper.skills-mode-active {
-      padding-left: 0 !important;
+    /* Side-Slide Drawer on Mobile / Tablet */
+    .skills-drawer {
+      width: 100vw;
+      border-left: none;
     }
-    .skills-tree-header {
-      flex-direction: column !important;
-      align-items: flex-start !important;
-      gap: 0.9rem !important;
+    .skills-drawer-header {
+      padding: 1.35rem 1.35rem 1.1rem;
     }
-    .skills-tree-actions {
-      width: 100% !important;
-      justify-content: flex-start !important;
+    .skills-drawer-body {
+      padding: 0.25rem 1.35rem 2rem;
     }
-    .skills-categories-grid {
-      gap: 1.15rem !important;
-      padding-left: 1.75rem !important;
-    }
-    .skills-tree-spine-track,
-    .skills-tree-spine-fill,
-    .skills-tree-spine-top,
-    .skills-tree-spine-bottom {
-      left: 10px !important;
-    }
-    .skills-category-card {
-      grid-template-columns: 1fr !important;
-      gap: 0.55rem !important;
-    }
-    .category-rail {
-      padding-right: 0 !important;
-      text-align: left !important;
-    }
-    .category-branch-node {
-      left: calc(-1.75rem + 10px) !important;
-      top: 0.65rem !important;
-    }
-    .category-card-inner {
-      padding: 1.1rem 1.2rem !important;
+    .drawer-skill-group {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      padding: 1.2rem 0;
     }
   }
 
@@ -2653,152 +2475,6 @@
         </div>
       </div>
 
-      <!-- ── SKILLS SUB-TIMELINE (Minimal Full-Width Editorial Stack) ── -->
-      <div class="skills-subthread-system" id="skills-subthread-system" aria-hidden="true">
-        <div class="skills-tree-header">
-          <div class="skills-tree-title-group">
-            <span class="skills-tree-badge"><span class="tree-live-dot"></span>03 // Sub-Timeline · Full Stack</span>
-            <h3 class="skills-tree-title">Technical Skills &amp; Core Stack</h3>
-            <p class="skills-tree-sub">Complete engineering stack across languages, frameworks, persistence, tooling, and 3D.</p>
-          </div>
-          <div class="skills-tree-actions">
-            <button class="skills-tree-return-btn" id="return-from-skills-btn">
-              <span class="return-arrow">←</span>
-              <span>Return to Timeline</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="skills-tree-canvas">
-          <div class="skills-tree-spine-track"></div>
-          <div class="skills-tree-spine-fill"></div>
-          <div class="skills-tree-spine-top"></div>
-          <div class="skills-tree-spine-bottom"></div>
-
-          <div class="skills-categories-grid">
-            <!-- 01 // LANGUAGES -->
-            <div class="skills-category-card" data-category="lang">
-              <div class="category-rail">
-                <span class="category-num">01 · Languages</span>
-                <h4 class="category-title">Programming Languages</h4>
-                <p class="category-sub">6 Technologies</p>
-              </div>
-              <div class="category-branch-node"></div>
-              <div class="category-card-inner bento-card">
-                <div class="skills-tags">
-                  <span class="skill-tag lang"><span class="tag-pip"></span>Java</span>
-                  <span class="skill-tag lang"><span class="tag-pip"></span>C</span>
-                  <span class="skill-tag lang"><span class="tag-pip"></span>C++</span>
-                  <span class="skill-tag lang"><span class="tag-pip"></span>Python</span>
-                  <span class="skill-tag lang"><span class="tag-pip"></span>HTML5</span>
-                  <span class="skill-tag lang"><span class="tag-pip"></span>CSS3</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- 02 // BACKEND & FRAMEWORKS -->
-            <div class="skills-category-card" data-category="fw">
-              <div class="category-rail">
-                <span class="category-num">02 · Architecture</span>
-                <h4 class="category-title">Backend &amp; Frameworks</h4>
-                <p class="category-sub">Enterprise Backend</p>
-              </div>
-              <div class="category-branch-node"></div>
-              <div class="category-card-inner bento-card">
-                <div class="skills-tags">
-                  <span class="skill-tag fw"><span class="tag-pip"></span>Spring Boot</span>
-                  <span class="skill-tag fw"><span class="tag-pip"></span>Spring MVC</span>
-                  <span class="skill-tag fw"><span class="tag-pip"></span>Spring Security</span>
-                  <span class="skill-tag fw"><span class="tag-pip"></span>RESTful APIs</span>
-                  <span class="skill-tag fw"><span class="tag-pip"></span>Hibernate / JPA</span>
-                  <span class="skill-tag fw"><span class="tag-pip"></span>Project Lombok</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- 03 // DATABASES & DATA ACCESS -->
-            <div class="skills-category-card" data-category="db">
-              <div class="category-rail">
-                <span class="category-num">03 · Persistence</span>
-                <h4 class="category-title">Databases &amp; Data Access</h4>
-                <p class="category-sub">SQL &amp; NoSQL</p>
-              </div>
-              <div class="category-branch-node"></div>
-              <div class="category-card-inner bento-card">
-                <div class="skills-tags">
-                  <span class="skill-tag db"><span class="tag-pip"></span>MongoDB</span>
-                  <span class="skill-tag db"><span class="tag-pip"></span>MySQL</span>
-                  <span class="skill-tag db"><span class="tag-pip"></span>Spring Data MongoDB</span>
-                  <span class="skill-tag db"><span class="tag-pip"></span>DBRef Modeling</span>
-                  <span class="skill-tag db"><span class="tag-pip"></span>CRUD APIs</span>
-                  <span class="skill-tag db"><span class="tag-pip"></span>MongoDB Transactions</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- 04 // CORE CS CONCEPTS -->
-            <div class="skills-category-card" data-category="cs">
-              <div class="category-rail">
-                <span class="category-num">04 · Foundations</span>
-                <h4 class="category-title">Core CS Concepts</h4>
-                <p class="category-sub">Computer Science</p>
-              </div>
-              <div class="category-branch-node"></div>
-              <div class="category-card-inner bento-card">
-                <div class="skills-tags">
-                  <span class="skill-tag cs"><span class="tag-pip"></span>Data Structures &amp; Algorithms</span>
-                  <span class="skill-tag cs"><span class="tag-pip"></span>OOP</span>
-                  <span class="skill-tag cs"><span class="tag-pip"></span>Java Collections</span>
-                  <span class="skill-tag cs"><span class="tag-pip"></span>Multithreading &amp; Concurrency</span>
-                  <span class="skill-tag cs"><span class="tag-pip"></span>Exception Handling</span>
-                  <span class="skill-tag cs"><span class="tag-pip"></span>DBMS Architecture</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- 05 // DEVELOPER TOOLS -->
-            <div class="skills-category-card" data-category="tool">
-              <div class="category-rail">
-                <span class="category-num">05 · Workflow</span>
-                <h4 class="category-title">Developer Tools</h4>
-                <p class="category-sub">Tooling &amp; Systems</p>
-              </div>
-              <div class="category-branch-node"></div>
-              <div class="category-card-inner bento-card">
-                <div class="skills-tags">
-                  <span class="skill-tag tool"><span class="tag-pip"></span>Git</span>
-                  <span class="skill-tag tool"><span class="tag-pip"></span>GitHub</span>
-                  <span class="skill-tag tool"><span class="tag-pip"></span>Apache Maven</span>
-                  <span class="skill-tag tool"><span class="tag-pip"></span>Postman</span>
-                  <span class="skill-tag tool"><span class="tag-pip"></span>IntelliJ IDEA</span>
-                  <span class="skill-tag tool"><span class="tag-pip"></span>PowerShell</span>
-                  <span class="skill-tag tool"><span class="tag-pip"></span>Docker</span>
-                  <span class="skill-tag tool"><span class="tag-pip"></span>Kubernetes</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- 06 // CREATIVE ASSETS -->
-            <div class="skills-category-card" data-category="creative">
-              <div class="category-rail">
-                <span class="category-num">06 · Creative Suite</span>
-                <h4 class="category-title">Creative &amp; 3D Design</h4>
-                <p class="category-sub">3D &amp; Game Engines</p>
-              </div>
-              <div class="category-branch-node"></div>
-              <div class="category-card-inner bento-card">
-                <div class="skills-tags">
-                  <span class="skill-tag creative"><span class="tag-pip"></span>Blender 3D</span>
-                  <span class="skill-tag creative"><span class="tag-pip"></span>Unreal Engine 5</span>
-                  <span class="skill-tag creative"><span class="tag-pip"></span>Godot</span>
-                  <span class="skill-tag creative"><span class="tag-pip"></span>Adobe After Effects</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
       <div class="thread-end-node"></div>
     </div>
   </section>
@@ -2861,26 +2537,134 @@
   <p>&copy; 2026 Crafted by Psyko with creativity.</p>
 </footer>
 
+<!-- ── SIDE-SLIDE TECHNICAL SKILLS DRAWER ── -->
+<div class="skills-drawer-backdrop" id="skills-drawer-backdrop" aria-hidden="true"></div>
+<aside class="skills-drawer" id="skills-drawer" role="dialog" aria-modal="true" aria-labelledby="skills-drawer-title" aria-hidden="true">
+  <div class="skills-drawer-header">
+    <div>
+      <div class="skills-drawer-eyebrow">Full Stack // Matrix</div>
+      <h3 class="skills-drawer-title" id="skills-drawer-title">Technical Skills</h3>
+      <p class="skills-drawer-sub">Languages, backend frameworks, persistence, tooling &amp; 3D.</p>
+    </div>
+    <button class="skills-drawer-close" id="close-skills-drawer-btn" aria-label="Close technical skills drawer">
+      <span>ESC</span>
+      <span>✕</span>
+    </button>
+  </div>
+
+  <div class="skills-drawer-body" id="skills-drawer-body">
+    <!-- 01 // LANGUAGES -->
+    <div class="drawer-skill-group">
+      <div class="drawer-group-title-wrap">
+        <span class="category-num">01 · Languages</span>
+        <h4 class="category-title">Programming Languages</h4>
+        <span class="category-sub">6 Technologies</span>
+      </div>
+      <div class="skills-tags">
+        <span class="skill-tag lang"><span class="tag-pip"></span>Java</span>
+        <span class="skill-tag lang"><span class="tag-pip"></span>C</span>
+        <span class="skill-tag lang"><span class="tag-pip"></span>C++</span>
+        <span class="skill-tag lang"><span class="tag-pip"></span>Python</span>
+        <span class="skill-tag lang"><span class="tag-pip"></span>HTML5</span>
+        <span class="skill-tag lang"><span class="tag-pip"></span>CSS3</span>
+      </div>
+    </div>
+
+    <!-- 02 // BACKEND & FRAMEWORKS -->
+    <div class="drawer-skill-group">
+      <div class="drawer-group-title-wrap">
+        <span class="category-num">02 · Architecture</span>
+        <h4 class="category-title">Backend &amp; Frameworks</h4>
+        <span class="category-sub">Enterprise Backend</span>
+      </div>
+      <div class="skills-tags">
+        <span class="skill-tag fw"><span class="tag-pip"></span>Spring Boot</span>
+        <span class="skill-tag fw"><span class="tag-pip"></span>Spring MVC</span>
+        <span class="skill-tag fw"><span class="tag-pip"></span>Spring Security</span>
+        <span class="skill-tag fw"><span class="tag-pip"></span>RESTful APIs</span>
+        <span class="skill-tag fw"><span class="tag-pip"></span>Hibernate / JPA</span>
+        <span class="skill-tag fw"><span class="tag-pip"></span>Project Lombok</span>
+      </div>
+    </div>
+
+    <!-- 03 // DATABASES & DATA ACCESS -->
+    <div class="drawer-skill-group">
+      <div class="drawer-group-title-wrap">
+        <span class="category-num">03 · Persistence</span>
+        <h4 class="category-title">Databases &amp; Data Access</h4>
+        <span class="category-sub">SQL &amp; NoSQL</span>
+      </div>
+      <div class="skills-tags">
+        <span class="skill-tag db"><span class="tag-pip"></span>MongoDB</span>
+        <span class="skill-tag db"><span class="tag-pip"></span>MySQL</span>
+        <span class="skill-tag db"><span class="tag-pip"></span>Spring Data MongoDB</span>
+        <span class="skill-tag db"><span class="tag-pip"></span>DBRef Modeling</span>
+        <span class="skill-tag db"><span class="tag-pip"></span>CRUD APIs</span>
+        <span class="skill-tag db"><span class="tag-pip"></span>MongoDB Transactions</span>
+      </div>
+    </div>
+
+    <!-- 04 // CORE CS CONCEPTS -->
+    <div class="drawer-skill-group">
+      <div class="drawer-group-title-wrap">
+        <span class="category-num">04 · Foundations</span>
+        <h4 class="category-title">Core CS Concepts</h4>
+        <span class="category-sub">Computer Science</span>
+      </div>
+      <div class="skills-tags">
+        <span class="skill-tag cs"><span class="tag-pip"></span>Data Structures &amp; Algorithms</span>
+        <span class="skill-tag cs"><span class="tag-pip"></span>OOP</span>
+        <span class="skill-tag cs"><span class="tag-pip"></span>Java Collections</span>
+        <span class="skill-tag cs"><span class="tag-pip"></span>Multithreading &amp; Concurrency</span>
+        <span class="skill-tag cs"><span class="tag-pip"></span>Exception Handling</span>
+        <span class="skill-tag cs"><span class="tag-pip"></span>DBMS Architecture</span>
+      </div>
+    </div>
+
+    <!-- 05 // DEVELOPER TOOLS -->
+    <div class="drawer-skill-group">
+      <div class="drawer-group-title-wrap">
+        <span class="category-num">05 · Workflow</span>
+        <h4 class="category-title">Developer Tools</h4>
+        <span class="category-sub">Tooling &amp; Systems</span>
+      </div>
+      <div class="skills-tags">
+        <span class="skill-tag tool"><span class="tag-pip"></span>Git</span>
+        <span class="skill-tag tool"><span class="tag-pip"></span>GitHub</span>
+        <span class="skill-tag tool"><span class="tag-pip"></span>Apache Maven</span>
+        <span class="skill-tag tool"><span class="tag-pip"></span>Postman</span>
+        <span class="skill-tag tool"><span class="tag-pip"></span>IntelliJ IDEA</span>
+        <span class="skill-tag tool"><span class="tag-pip"></span>PowerShell</span>
+        <span class="skill-tag tool"><span class="tag-pip"></span>Docker</span>
+        <span class="skill-tag tool"><span class="tag-pip"></span>Kubernetes</span>
+      </div>
+    </div>
+
+    <!-- 06 // CREATIVE ASSETS -->
+    <div class="drawer-skill-group">
+      <div class="drawer-group-title-wrap">
+        <span class="category-num">06 · Creative Suite</span>
+        <h4 class="category-title">Creative &amp; 3D Design</h4>
+        <span class="category-sub">3D &amp; Game Engines</span>
+      </div>
+      <div class="skills-tags">
+        <span class="skill-tag creative"><span class="tag-pip"></span>Blender 3D</span>
+        <span class="skill-tag creative"><span class="tag-pip"></span>Unreal Engine 5</span>
+        <span class="skill-tag creative"><span class="tag-pip"></span>Godot</span>
+        <span class="skill-tag creative"><span class="tag-pip"></span>Adobe After Effects</span>
+      </div>
+    </div>
+  </div>
+</aside>
+
 <script>
 document.addEventListener('DOMContentLoaded', () => {
 
   let isUserScrolling = false;
   let scrollIdleTimer = null;
-  const activeHoveredCards = new Set();
-
-  const cancelAllCardHovers = () => {
-    if (activeHoveredCards.size === 0) return;
-    activeHoveredCards.forEach(c => {
-      if (typeof c._cancelHover === 'function') {
-        c._cancelHover();
-      }
-    });
-    activeHoveredCards.clear();
-  };
 
   window.addEventListener('scroll', () => {
     isUserScrolling = true;
-    cancelAllCardHovers();
     clearTimeout(scrollIdleTimer);
     scrollIdleTimer = setTimeout(() => {
       isUserScrolling = false;
@@ -3171,113 +2955,72 @@ document.addEventListener('DOMContentLoaded', () => {
     rafId = requestAnimationFrame(renderFrame);
   })();
 
-  // ── SKILLS SUB-THREAD SYSTEM (In-Timeline Dynamic Branching) ──
-  const threadMasonryWrapper = document.getElementById('thread-masonry-wrapper') || document.querySelector('.thread-masonry-wrapper');
-  const skillsSubthreadSystem = document.getElementById('skills-subthread-system');
+  // ── SIDE-SLIDE TECHNICAL SKILLS DRAWER ──
+  const skillsDrawer = document.getElementById('skills-drawer');
+  const skillsDrawerBackdrop = document.getElementById('skills-drawer-backdrop');
+  const skillsDrawerBody = document.getElementById('skills-drawer-body');
   const openSkillsFromBox = document.getElementById('open-skills-from-box');
-  const openSkillsFromResume = document.getElementById('open-skills-from-resume');
-  const returnFromSkillsBtn = document.getElementById('return-from-skills-btn');
+  const closeSkillsDrawerBtn = document.getElementById('close-skills-drawer-btn');
 
-  let isSubthreadBusy = false;
   let measurePositions = null;
   let updateScrollFormation = null;
 
-  const toggleSkillsSubthread = (enable) => {
-    if (!threadMasonryWrapper || isSubthreadBusy) return;
-    const isCurrentlyActive = threadMasonryWrapper.classList.contains('skills-mode-active');
-    const isActivating = (enable !== undefined) ? enable : !isCurrentlyActive;
-    if (isActivating === isCurrentlyActive) return;
+  const setDrawerOpen = (open) => {
+    if (!skillsDrawer || !skillsDrawerBackdrop) return;
+    const isOpen = skillsDrawer.classList.contains('is-open');
+    if (open === isOpen) return;
 
-    isSubthreadBusy = true;
+    if (open) {
+      const sbWidth = window.innerWidth - document.documentElement.clientWidth;
+      document.documentElement.style.overflow = 'hidden';
+      if (sbWidth > 0) document.body.style.paddingRight = `${sbWidth}px`;
 
-    if (isActivating) {
-      cancelAllCardHovers();
-      // Phase 1: Smooth, intentional parting dissolve of other timeline elements
-      threadMasonryWrapper.classList.add('skills-opening');
-
-      const btn = openSkillsFromBox;
-      if (btn) {
-        btn.classList.add('btn-pulse');
-        setTimeout(() => btn.classList.remove('btn-pulse'), 450);
-      }
-
-      const btnSpan = openSkillsFromBox ? openSkillsFromBox.querySelector('.explore-btn-text') : null;
-      const btnArrow = openSkillsFromBox ? openSkillsFromBox.querySelector('.arrow') : null;
-      if (btnSpan) btnSpan.textContent = '← Return to Main Timeline';
-      if (btnArrow) btnArrow.style.display = 'none';
-
-      // Smooth viewport alignment to frame the full-width Sub-Timeline cleanly
-      const rect = threadMasonryWrapper.getBoundingClientRect();
-      if (rect.top < 60 || rect.top > 180) {
-        const targetY = window.scrollY + rect.top - 96;
-        window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
-      }
-
-      // Phase 2: After 240ms parting dissolve, mount active sub-timeline and reveal rows
-      setTimeout(() => {
-        threadMasonryWrapper.classList.remove('skills-opening');
-        threadMasonryWrapper.classList.add('skills-mode-active');
-        if (skillsSubthreadSystem) skillsSubthreadSystem.setAttribute('aria-hidden', 'false');
-
-        setTimeout(() => {
-          if (measurePositions) measurePositions();
-          isSubthreadBusy = false;
-        }, 420);
-      }, 240);
+      if (skillsDrawerBody) skillsDrawerBody.scrollTop = 0;
+      skillsDrawerBackdrop.classList.add('is-open');
+      skillsDrawer.classList.add('is-open');
+      skillsDrawerBackdrop.setAttribute('aria-hidden', 'false');
+      skillsDrawer.setAttribute('aria-hidden', 'false');
+      if (openSkillsFromBox) openSkillsFromBox.setAttribute('aria-expanded', 'true');
+      if (closeSkillsDrawerBtn) closeSkillsDrawerBtn.focus({ preventScroll: true });
     } else {
-      cancelAllCardHovers();
-      // Smooth retract animation
-      threadMasonryWrapper.classList.add('skills-retracting');
-
-      const btnSpan = openSkillsFromBox ? openSkillsFromBox.querySelector('.explore-btn-text') : null;
-      const btnArrow = openSkillsFromBox ? openSkillsFromBox.querySelector('.arrow') : null;
-      if (btnSpan) btnSpan.textContent = 'Show more Skills';
-      if (btnArrow) btnArrow.style.display = '';
-
-      setTimeout(() => {
-        threadMasonryWrapper.classList.remove('skills-mode-active', 'skills-retracting');
-        if (skillsSubthreadSystem) skillsSubthreadSystem.setAttribute('aria-hidden', 'true');
-
-        // Phase 3: Smooth restoration of main timeline chapters
-        threadMasonryWrapper.classList.add('skills-restoring');
-        const allChapters = document.querySelectorAll('.timeline-chapter');
-        allChapters.forEach(ch => ch.classList.add('card-formed'));
-
-        setTimeout(() => {
-          threadMasonryWrapper.classList.remove('skills-restoring');
-          if (measurePositions) measurePositions();
-          if (updateScrollFormation) updateScrollFormation();
-          isSubthreadBusy = false;
-        }, 320);
-      }, 220);
+      skillsDrawer.classList.remove('is-open');
+      skillsDrawerBackdrop.classList.remove('is-open');
+      skillsDrawer.setAttribute('aria-hidden', 'true');
+      skillsDrawerBackdrop.setAttribute('aria-hidden', 'true');
+      document.documentElement.style.overflow = '';
+      document.body.style.paddingRight = '';
+      if (openSkillsFromBox) {
+        openSkillsFromBox.setAttribute('aria-expanded', 'false');
+        openSkillsFromBox.focus({ preventScroll: true });
+      }
     }
   };
 
   if (openSkillsFromBox) {
+    openSkillsFromBox.setAttribute('aria-controls', 'skills-drawer');
+    openSkillsFromBox.setAttribute('aria-expanded', 'false');
     openSkillsFromBox.addEventListener('click', (e) => {
       e.preventDefault();
-      toggleSkillsSubthread();
+      setDrawerOpen(true);
     });
   }
 
-  if (openSkillsFromResume) {
-    openSkillsFromResume.addEventListener('click', (e) => {
+  if (closeSkillsDrawerBtn) {
+    closeSkillsDrawerBtn.addEventListener('click', (e) => {
       e.preventDefault();
-      toggleSkillsSubthread(true);
+      setDrawerOpen(false);
     });
   }
 
-  if (returnFromSkillsBtn) {
-    returnFromSkillsBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      toggleSkillsSubthread(false);
+  if (skillsDrawerBackdrop) {
+    skillsDrawerBackdrop.addEventListener('click', () => {
+      setDrawerOpen(false);
     });
   }
 
-  // Escape key to return to timeline
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && threadMasonryWrapper && threadMasonryWrapper.classList.contains('skills-mode-active')) {
-      toggleSkillsSubthread(false);
+    if (e.key === 'Escape' && skillsDrawer && skillsDrawer.classList.contains('is-open')) {
+      setDrawerOpen(false);
     }
   });
 
@@ -3343,11 +3086,6 @@ document.addEventListener('DOMContentLoaded', () => {
     measurePositions();
 
     updateScrollFormation = () => {
-      if (threadWrapper.classList.contains('skills-mode-active') || threadWrapper.classList.contains('skills-opening')) {
-        ticking = false;
-        return;
-      }
-
       const scrollY = window.scrollY || window.pageYOffset || 0;
       const windowHeight = window.innerHeight;
       
@@ -3480,6 +3218,12 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', () => {
       activeRect = null;
     }, { passive: true });
+
+    if (skillsDrawerBody) {
+      skillsDrawerBody.addEventListener('scroll', () => {
+        activeRect = null;
+      }, { passive: true });
+    }
 
     window.addEventListener('resize', () => {
       activeRect = null;
