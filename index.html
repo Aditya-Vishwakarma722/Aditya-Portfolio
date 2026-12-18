@@ -65,11 +65,10 @@
   /* HEADER (AUTHENTIC & CLASSY) */
   .header {
     position: sticky; top: 0; z-index: 100;
-    background: rgba(9, 10, 18, 0.86);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    background: rgba(9, 10, 18, 0.94);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.075);
     padding: 0.9rem 2.5rem;
+    transform: translateZ(0);
   }
   .header-inner {
     max-width: 1200px;
@@ -598,8 +597,12 @@
     transition: opacity 0.28s ease;
   }
   @media (hover: hover) {
-    .thread-masonry-wrapper:has(.timeline-chapter:hover) .timeline-chapter:not(:hover) {
+    body:not(.is-scrolling) .thread-masonry-wrapper:has(.timeline-chapter:hover) .timeline-chapter:not(:hover) {
       opacity: 0.72;
+    }
+    body.is-scrolling .bento-card:hover::before,
+    body.is-scrolling .bento-card:hover::after {
+      opacity: 0 !important;
     }
   }
 
@@ -611,6 +614,11 @@
     text-align: right;
     align-self: start;
     pointer-events: auto;
+    transform: translate3d(0, 6px, 0);
+    transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .timeline-chapter.card-formed .chapter-rail {
+    transform: translate3d(0, 0, 0);
   }
   .chapter-era {
     display: inline-block;
@@ -695,9 +703,9 @@
     display: flex;
     flex-direction: column;
     gap: 1.15rem;
-    opacity: 0.22;
-    transform: translate3d(0, 18px, 0);
-    transition: opacity 0.44s cubic-bezier(0.16, 1, 0.3, 1), transform 0.46s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity: 0.3;
+    transform: translate3d(0, 14px, 0);
+    transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1), transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
     will-change: opacity, transform;
   }
   .timeline-chapter.card-formed .chapter-stage {
@@ -2609,12 +2617,104 @@ document.addEventListener('DOMContentLoaded', () => {
   let scrollIdleTimer = null;
 
   window.addEventListener('scroll', () => {
-    isUserScrolling = true;
+    if (!isUserScrolling) {
+      isUserScrolling = true;
+      document.body.classList.add('is-scrolling');
+    }
     clearTimeout(scrollIdleTimer);
     scrollIdleTimer = setTimeout(() => {
       isUserScrolling = false;
-    }, 100);
+      document.body.classList.remove('is-scrolling');
+    }, 120);
   }, { passive: true });
+
+  // ── FLUID 60FPS MOUSE-WHEEL GLIDE (Coarse Wheel Only; Preserves Trackpads, Touch & Drawer) ──
+  (function initSmoothWheelScroll() {
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+    if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return;
+
+    const skillsDrawerEl = document.getElementById('skills-drawer');
+    let targetY = window.scrollY || window.pageYOffset || 0;
+    let currentY = targetY;
+    let wheelRaf = null;
+    let lastTick = 0;
+    let lastWrittenY = -1;
+
+    const getMaxScroll = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+    const tickScroll = (now) => {
+      const dt = lastTick ? Math.min((now - lastTick) / 1000, 0.05) : 1 / 60;
+      lastTick = now;
+
+      // Stop smoothly if user dragged scrollbar or jumped externally
+      const realY = window.scrollY || window.pageYOffset || 0;
+      if (lastWrittenY >= 0 && Math.abs(realY - lastWrittenY) > 4) {
+        currentY = realY;
+        targetY = realY;
+        lastWrittenY = -1;
+        wheelRaf = null;
+        return;
+      }
+
+      const factor = 1 - Math.exp(-14 * dt);
+      currentY += (targetY - currentY) * factor;
+
+      if (Math.abs(targetY - currentY) < 0.45) {
+        currentY = targetY;
+        window.scrollTo({ top: Math.round(currentY), behavior: 'instant' });
+        lastWrittenY = -1;
+        wheelRaf = null;
+        return;
+      }
+
+      const nextY = Math.round(currentY);
+      lastWrittenY = nextY;
+      window.scrollTo({ top: nextY, behavior: 'instant' });
+      wheelRaf = requestAnimationFrame(tickScroll);
+    };
+
+    window.addEventListener('wheel', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (skillsDrawerEl && skillsDrawerEl.classList.contains('is-open')) return;
+      if (e.target && e.target.closest && e.target.closest('#skills-drawer')) return;
+      if (e.deltaX !== 0 && Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
+
+      // Ignore smooth high-resolution trackpad deltas so 1:1 native inertia stays crisp
+      const absY = Math.abs(e.deltaY);
+      if (e.deltaMode === 0 && absY < 45) {
+        if (wheelRaf) {
+          cancelAnimationFrame(wheelRaf);
+          wheelRaf = null;
+          lastWrittenY = -1;
+        }
+        return;
+      }
+
+      e.preventDefault();
+      const pixelDelta = e.deltaMode === 1 ? e.deltaY * 34 : (e.deltaMode === 2 ? e.deltaY * window.innerHeight * 0.85 : e.deltaY);
+      const realY = window.scrollY || window.pageYOffset || 0;
+      if (!wheelRaf) {
+        currentY = realY;
+        targetY = realY;
+      }
+      targetY = Math.max(0, Math.min(getMaxScroll(), targetY + pixelDelta * 1.05));
+      if (!wheelRaf) {
+        lastTick = 0;
+        wheelRaf = requestAnimationFrame(tickScroll);
+      }
+    }, { passive: false });
+
+    const cancelGlide = () => {
+      if (wheelRaf) {
+        cancelAnimationFrame(wheelRaf);
+        wheelRaf = null;
+        lastWrittenY = -1;
+      }
+    };
+    window.addEventListener('keydown', cancelGlide, { passive: true });
+    window.addEventListener('mousedown', cancelGlide, { passive: true });
+  })();
 
   // ── REACTBITS DOT GRID BACKGROUND (Cached-Texture + Spatial O(k) 2D Canvas) ──
   (function initDotGrid() {
@@ -2625,6 +2725,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const cacheCanvas = document.createElement('canvas');
     const cacheCtx = cacheCanvas.getContext('2d', { alpha: true });
+
+    const auraCanvas = document.createElement('canvas');
+    const auraCtx = auraCanvas.getContext('2d', { alpha: true });
 
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const TAU = Math.PI * 2;
@@ -2692,6 +2795,18 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
       cacheCtx.fill();
+
+      // Pre-bake cursor aura texture once so 60fps frames never re-create radial gradients
+      const auraR = Math.ceil(cfg.proximity * 1.15);
+      auraCanvas.width = auraR * 2;
+      auraCanvas.height = auraR * 2;
+      const auraGrad = auraCtx.createRadialGradient(auraR, auraR, 0, auraR, auraR, auraR);
+      auraGrad.addColorStop(0, 'rgba(136, 170, 255, 0.075)');
+      auraGrad.addColorStop(0.55, 'rgba(0, 255, 209, 0.025)');
+      auraGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      auraCtx.clearRect(0, 0, auraR * 2, auraR * 2);
+      auraCtx.fillStyle = auraGrad;
+      auraCtx.fillRect(0, 0, auraR * 2, auraR * 2);
     };
 
     const drawStaticGrid = () => {
@@ -2770,8 +2885,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
       activeMap.clear();
 
-      // Spatial O(k) cursor proximity pass
-      if (pointer.active) {
+      // Spatial O(k) cursor proximity pass (skip heavy hover pass while actively scrolling)
+      if (pointer.active && !isUserScrolling) {
         addWindowIndices(pointer.x, pointer.y, cfg.proximity, (idx) => {
           const d = dots[idx];
           const dx = pointer.x - d.x;
@@ -2847,16 +2962,11 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       }
 
-      // Subtle minimal cursor aura behind dots
-      if (pointer.active) {
+      // Subtle minimal cursor aura behind dots (pre-baked texture blit)
+      if (pointer.active && !isUserScrolling) {
         const auraR = cfg.proximity * 1.15;
         ctx.globalCompositeOperation = 'destination-over';
-        const aura = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, auraR);
-        aura.addColorStop(0, 'rgba(136, 170, 255, 0.075)');
-        aura.addColorStop(0.55, 'rgba(0, 255, 209, 0.025)');
-        aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
-        ctx.fillStyle = aura;
-        ctx.fillRect(pointer.x - auraR, pointer.y - auraR, auraR * 2, auraR * 2);
+        ctx.drawImage(auraCanvas, pointer.x - auraR, pointer.y - auraR, auraR * 2, auraR * 2);
         ctx.globalCompositeOperation = 'source-over';
       }
     };
@@ -2995,16 +3105,19 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (err) {}
   })();
 
-  // Scroll-Driven Tracing Beam & Chapter Formation Animation (100% GPU Compositor Driven)
+  // Scroll-Driven Tracing Beam & Chapter Formation Animation (60fps Exponential-Damped GPU Pipeline)
   const threadWrapper = document.querySelector('.thread-masonry-wrapper');
   const threadSpineFill = document.querySelector('.thread-spine-fill');
   const threadSpineHead = document.querySelector('.thread-spine-head');
   const allChapters = document.querySelectorAll('.timeline-chapter');
 
   if (threadWrapper && threadSpineFill) {
-    let ticking = false;
+    let beamRaf = null;
+    let lastBeamTime = 0;
     let threadTopDoc = 0;
     let threadHeightDoc = 1;
+    let currentProgress = -1;
+    let targetProgress = 0;
     let lastSpineScale = '';
     let lastSpineOpacity = '';
 
@@ -3030,24 +3143,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     measurePositions();
 
-    updateScrollFormation = () => {
-      const scrollY = window.scrollY || window.pageYOffset || 0;
-      const windowHeight = window.innerHeight;
-      
-      // Horizon where the glowing tracing beam head leads ahead of scroll
-      const horizonY = windowHeight * 0.78;
-      const relativeY = horizonY - (threadTopDoc - scrollY);
-      
-      const progress = Math.max(0, Math.min(1, relativeY / threadHeightDoc));
+    const applyBeamAndChapters = (progress, scrollY, windowHeight) => {
       const scaleStr = progress.toFixed(4);
-      const opStr = progress <= 0.005 ? '0' : '1';
+      const opStr = progress <= 0.004 ? '0' : '1';
 
       if (scaleStr !== lastSpineScale) {
         lastSpineScale = scaleStr;
         threadSpineFill.style.transform = `translate3d(-50%, 0, 0) scaleY(${scaleStr})`;
         if (threadSpineHead) {
           const headY = progress * threadHeightDoc;
-          threadSpineHead.style.transform = `translate3d(-50%, ${headY.toFixed(1)}px, 0) rotate(45deg)`;
+          threadSpineHead.style.transform = `translate3d(-50%, ${headY.toFixed(2)}px, 0) rotate(45deg)`;
         }
       }
       if (opStr !== lastSpineOpacity) {
@@ -3056,9 +3161,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (threadSpineHead) threadSpineHead.style.opacity = opStr;
       }
 
-      // Dual scroll-driven formation & retraction using pure algebraic offsets (ZERO layout reads)
-      const formThreshold = horizonY - 20;
-      const retractThreshold = horizonY + 70;
+      // Dual scroll-driven formation & gentle off-viewport retraction (ZERO layout reads)
+      const horizonY = windowHeight * 0.78;
+      const formThreshold = horizonY - 12;
+      const retractThreshold = windowHeight + 48;
 
       for (let i = 0; i < cachedChapters.length; i++) {
         const item = cachedChapters[i];
@@ -3076,19 +3182,55 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         }
       }
+    };
 
-      ticking = false;
+    const stepBeam = (now) => {
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      const windowHeight = window.innerHeight;
+      const horizonY = windowHeight * 0.78;
+      const relativeY = horizonY - (threadTopDoc - scrollY);
+      targetProgress = Math.max(0, Math.min(1, relativeY / threadHeightDoc));
+
+      if (currentProgress < 0) {
+        currentProgress = targetProgress;
+      } else {
+        const dt = lastBeamTime ? Math.min((now - lastBeamTime) / 1000, 0.05) : 1 / 60;
+        const lerp = 1 - Math.exp(-18 * dt);
+        currentProgress += (targetProgress - currentProgress) * lerp;
+      }
+      lastBeamTime = now;
+
+      const diff = Math.abs(targetProgress - currentProgress);
+      if (diff < 0.0005) {
+        currentProgress = targetProgress;
+        applyBeamAndChapters(currentProgress, scrollY, windowHeight);
+        beamRaf = null;
+        lastBeamTime = 0;
+        return;
+      }
+
+      applyBeamAndChapters(currentProgress, scrollY, windowHeight);
+      beamRaf = requestAnimationFrame(stepBeam);
+    };
+
+    updateScrollFormation = () => {
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      const windowHeight = window.innerHeight;
+      const horizonY = windowHeight * 0.78;
+      targetProgress = Math.max(0, Math.min(1, (horizonY - (threadTopDoc - scrollY)) / threadHeightDoc));
+      currentProgress = targetProgress;
+      applyBeamAndChapters(currentProgress, scrollY, windowHeight);
     };
 
     const onScroll = () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(updateScrollFormation);
+      if (!beamRaf) {
+        lastBeamTime = 0;
+        beamRaf = requestAnimationFrame(stepBeam);
       }
     };
 
     window.addEventListener('scroll', onScroll, { passive: true });
-    
+
     let resizeTimer = null;
     window.addEventListener('resize', () => {
       clearTimeout(resizeTimer);
@@ -3104,6 +3246,13 @@ document.addEventListener('DOMContentLoaded', () => {
         updateScrollFormation();
       }, 150);
     }, { passive: true });
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        measurePositions();
+        updateScrollFormation();
+      });
+    }
 
     window.addEventListener('load', () => {
       measurePositions();
